@@ -1,0 +1,34 @@
+Category,Kind
+Business Checking,Bank
+Business Savings,Bank
+Customer Invoices,Asset
+Equipment,Asset
+Business Credit Card,Credit Card
+Sales Tax,Liability
+Equipment Loan,Liability
+Owner Investment,Equity
+Owner Withdrawals,Equity
+Retained Earnings,Equity
+Sales Income,Income
+Interest Earned,Income
+Materials & Parts,Expense
+Marketing,Expense
+Card Processing,Expense
+Bank Fees,Expense
+Memberships,Expense
+Car & Truck,Expense
+Insurance,Expense
+Accountant,Expense
+Meals,Expense
+Office Stuff,Expense
+Payroll,Expense
+Payroll Taxes,Expense
+Rent,Expense
+Repairs,Expense
+Shop Supplies,Expense
+Apps & Software,Expense
+Phone & Internet,Expense
+Utilities,Expense
+Licenses,Expense
+Other,Expense
+Uncategorized,Expense

@@ -1,0 +1,13 @@
+JournalDate,EntryNo,Account,Description,Amount
+01-Jan-2026,10001,201 · Visa,Shell,(80.66)
+01-Jan-2026,10001,604 · Vehicle,Shell,80.66
+01-Jan-2026,10002,101 · Checking,Lakeshore Dental Lab,"(1,698.12)"
+01-Jan-2026,10002,502 · Subs,Lakeshore Dental Lab,"1,698.12"
+01-Jan-2026,10003,101 · Checking,Maple Grove Realty,"(5,700.00)"
+01-Jan-2026,10003,611 · Occupancy,Maple Grove Realty,"5,700.00"
+01-Jan-2026,10004,101 · Checking,CardPoint deposit,"5,141.42"
+01-Jan-2026,10004,401 · Fees,CardPoint deposit,"(5,141.42)"
+01-Jan-2026,10005,201 · Visa,Staples,(133.67)
+01-Jan-2026,10005,608 · Office,Staples,133.67
+04-Jan-2026,10006,201 · Visa,Amazon,(78.83)
+04-Jan-2026,10006,613 · Supplies,Amazon,78.83

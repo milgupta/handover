@@ -1,0 +1,10 @@
+Acct No,Acct Name,Debit,Credit
+1010,Operating Account,"49,714.00",
+1020,Reserve Savings,"33,607.00",
+1030,Accounts Receivable,"4,926.00",
+1040,Furniture & Equipment,"36,524.00",
+1050,Accumulated Depreciation,,"7,198.00"
+2010,Corporate Card,,"1,859.86"
+2020,Note Payable - Bank,,"52,622.00"
+3010,Owner's Capital,,"54,032.14"
+3030,Retained Earnings,,"9,059.00"

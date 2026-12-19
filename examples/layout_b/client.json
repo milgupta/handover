@@ -1,0 +1,23 @@
+{
+  "id": "c02",
+  "name": "Maple Grove Dental",
+  "industry": "dental practice",
+  "sector": "professional",
+  "bank_accounts": [
+    {
+      "slug": "checking",
+      "ledger_account": "101",
+      "kind": "bank"
+    },
+    {
+      "slug": "savings",
+      "ledger_account": "102",
+      "kind": "bank"
+    },
+    {
+      "slug": "card",
+      "ledger_account": "201",
+      "kind": "card"
+    }
+  ]
+}

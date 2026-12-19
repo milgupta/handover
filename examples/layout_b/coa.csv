@@ -1,0 +1,35 @@
+Account,Class
+101 · Checking,BANK
+102 · Savings,BANK
+103 · A/R,OCA
+104 · Equip,FA
+105 · Accum Depr,FA
+201 · Visa,CCARD
+202 · Bank Loan,LTL
+301 · Capital,EQ
+302 · Draws,EQ
+303 · RE,EQ
+401 · Fees,INC
+402 · Int Inc,INC
+501 · Materials,EXP
+502 · Subs,EXP
+601 · Ads,EXP
+602 · CC Fees,EXP
+603 · Bank Chgs,EXP
+604 · Vehicle,EXP
+605 · Ins,EXP
+606 · Acctg & Legal,EXP
+607 · M&E,EXP
+608 · Office,EXP
+609 · Wages,EXP
+610 · PR Taxes,EXP
+611 · Occupancy,EXP
+612 · R&M,EXP
+613 · Supplies,EXP
+614 · Software,EXP
+615 · Telecom,EXP
+616 · Utils,EXP
+617 · Tax & Lic,EXP
+618 · Misc,EXP
+619 · Depr,EXP
+620 · Suspense,EXP

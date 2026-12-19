@@ -1,0 +1,23 @@
+{
+  "id": "c01",
+  "name": "Kowalski Auto Repair",
+  "industry": "auto repair shop",
+  "sector": "trades",
+  "bank_accounts": [
+    {
+      "slug": "checking",
+      "ledger_account": "1010",
+      "kind": "bank"
+    },
+    {
+      "slug": "savings",
+      "ledger_account": "1020",
+      "kind": "bank"
+    },
+    {
+      "slug": "card",
+      "ledger_account": "2010",
+      "kind": "card"
+    }
+  ]
+}

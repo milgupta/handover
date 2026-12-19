@@ -1,0 +1,20 @@
+[
+  {"name": "bank service fee", "any": ["SERVICE FEE", "MAINTENANCE FEE", "OVERDRAFT", "NSF FEE", "WIRE FEE"], "code": 6100, "confidence": 0.95, "kind": "bank_fee", "direction": "out"},
+  {"name": "interest earned", "any": ["INTEREST PAID", "INTEREST EARNED"], "code": 4910, "confidence": 0.95, "direction": "in"},
+  {"name": "payroll tax", "any": ["PAYROLL TAX", "TAX IMPOUND"], "code": 6510, "confidence": 0.85, "direction": "out"},
+  {"name": "payroll", "any": ["PAYROLL"], "code": 6500, "confidence": 0.80, "direction": "out"},
+  {"name": "consumer merchant", "any": ["NETFLIX", "PELOTON", "TICKETMASTER", "SEPHORA", "SPOTIFY", "HULU", "PLAYSTATION"], "code": 3100, "confidence": 0.60, "kind": "personal", "direction": "out"},
+  {"name": "restaurant words", "any": ["CAFE", "GRILL", "PIZZA", "DINER", "RESTAURANT", "BISTRO", "TAQUERIA"], "code": 6400, "confidence": 0.60, "direction": "out"},
+  {"name": "fuel words", "any": ["FUEL", "GAS STATION", "PETROLEUM", "OIL"], "code": 6200, "confidence": 0.60, "direction": "out"},
+  {"name": "utility words", "any": ["ENERGY", "ELECTRIC", "WATER DEPT", "UTILITIES"], "code": 6850, "confidence": 0.70, "direction": "out"},
+  {"name": "telecom words", "any": ["WIRELESS", "TELECOM", "BROADBAND", "INTERNET"], "code": 6750, "confidence": 0.70, "direction": "out"},
+  {"name": "insurance words", "any": ["INSURANCE", "INS", "MUTUAL"], "code": 6250, "confidence": 0.70, "direction": "out"},
+  {"name": "hardware words", "any": ["HARDWARE", "LUMBER"], "code": 6650, "confidence": 0.50, "direction": "out"},
+  {"name": "landlord words", "any": ["PROPERTIES", "REALTY", "PROPERTY MGMT"], "code": 6550, "confidence": 0.65, "direction": "out"},
+  {"name": "advertising words", "any": ["ADS", "SIGNS", "PRINT SHOP", "ADVERTISING"], "code": 6000, "confidence": 0.55, "direction": "out"},
+  {"name": "software words", "any": ["SOFTWARE", "WORKSPACE", "CLOUD"], "code": 6700, "confidence": 0.65, "direction": "out"},
+  {"name": "postage words", "any": ["USPS", "POSTAGE"], "code": 6450, "confidence": 0.60, "direction": "out"},
+  {"name": "loan payment", "any": ["LOAN PMT", "LOAN PAYMENT"], "code": 2500, "confidence": 0.75, "direction": "out"},
+  {"name": "government words", "any": ["DEPT OF TREASURY", "STATE OF", "CO CLERK"], "code": 6900, "confidence": 0.50, "direction": "out"},
+  {"name": "towing", "any": ["TOWING"], "code": 6200, "confidence": 0.50, "direction": "out"}
+]

@@ -1,0 +1,37 @@
+Acct No,Account Name,Type
+1010,Operating Account,Asset
+1020,Reserve Savings,Asset
+1030,Accounts Receivable,Asset
+1040,Furniture & Equipment,Asset
+1050,Accumulated Depreciation,Asset
+2010,Corporate Card,Liability
+2020,Note Payable - Bank,Liability
+3010,Owner's Capital,Equity
+3020,Owner's Draw,Equity
+3030,Retained Earnings,Equity
+4010,Service Revenue,Revenue
+4020,Interest Income,Revenue
+5010,Cost of Goods Sold,Cost of Sales
+5020,Subcontractor Expense,Cost of Sales
+6010,Advertising & Promotion,Expense
+6020,Merchant Account Fees,Expense
+6030,Bank Service Charges,Expense
+6040,Dues & Subscriptions,Expense
+6050,Auto Exp,Expense
+6060,Insurance Expense,Expense
+6070,Professional Fees,Expense
+6080,Meals & Entertainment,Expense
+6090,Office Supplies,Expense
+6100,Salaries & Wages,Expense
+6110,Payroll Tax Expense,Expense
+6120,Rent Expense,Expense
+6130,Repairs & Maintenance,Expense
+6140,General Expense,Expense
+6150,Shop Supplies,Expense
+6160,Computer & Software,Expense
+6170,Telephone & Internet,Expense
+6180,Utilities,Expense
+6190,Licenses & Permits,Expense
+6200,Miscellaneous,Expense
+6210,Depreciation Expense,Expense
+6220,Ask My Accountant,Expense

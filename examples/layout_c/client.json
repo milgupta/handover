@@ -1,0 +1,23 @@
+{
+  "id": "c03",
+  "name": "Third Street Bakery",
+  "industry": "bakery",
+  "sector": "food",
+  "bank_accounts": [
+    {
+      "slug": "checking",
+      "ledger_account": "Business Checking",
+      "kind": "bank"
+    },
+    {
+      "slug": "savings",
+      "ledger_account": "Business Savings",
+      "kind": "bank"
+    },
+    {
+      "slug": "card",
+      "ledger_account": "Business Credit Card",
+      "kind": "card"
+    }
+  ]
+}

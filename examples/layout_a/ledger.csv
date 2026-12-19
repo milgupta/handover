@@ -1,0 +1,13 @@
+Txn Date,Ref,Acct No,Acct Name,Payee/Memo,Debit,Credit
+01/01/2026,JE-00001,1010,Operating Account,Packard Road Properties,,"3,200.00"
+01/01/2026,JE-00001,6120,Rent Expense,Packard Road Properties,"3,200.00",
+01/01/2026,JE-00002,1010,Operating Account,CardPoint deposit,"7,525.22",
+01/01/2026,JE-00002,4010,Service Revenue,CardPoint deposit,,"7,525.22"
+01/01/2026,JE-00003,1010,Operating Account,CardPoint deposit,"6,869.62",
+01/01/2026,JE-00003,4010,Service Revenue,CardPoint deposit,,"6,869.62"
+01/02/2026,JE-00004,2010,Corporate Card,Amazon,,260.23
+01/02/2026,JE-00004,6090,Office Supplies,Amazon,260.23,
+01/03/2026,JE-00005,1010,Operating Account,CardPoint deposit,"7,141.73",
+01/03/2026,JE-00005,4010,Service Revenue,CardPoint deposit,,"7,141.73"
+01/03/2026,JE-00006,2010,Corporate Card,Google Ads,,109.44
+01/03/2026,JE-00006,6010,Advertising & Promotion,Google Ads,109.44,
