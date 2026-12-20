@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>handover review</title>
+<script>if (new URLSearchParams(location.search).has("light")) document.documentElement.classList.add("light");</script>
+<script>window.HANDOVER_STATIC = true; document.documentElement.classList.add('light');</script>
+<style>
+  :root {
+    --bg: #f3f4f6; --panel: #ffffff; --ink: #111111; --muted: #6b7280; --line: #e6e8ec;
+    --accent: #2563eb; --accent-soft: #e8f0fe; --btn: #151515; --btn-ink: #ffffff;
+    --err: #b42318; --err-soft: #fdecea; --warn: #92600a; --warn-soft: #fdf3d8;
+    --ok: #17703f; --ok-soft: #e3f4ea; --chip: #f1f3f6;
+    --ai: #5b34b0; --ai-soft: #f1ebfc; --ai-line: #d9c9f5;
+    --sky-a: #c9dcf6; --sky-b: #dfe9f8; --sky-c: #f3f4f6; --cloud: rgba(255,255,255,.75);
+    --shadow: 0 1px 2px rgba(16,24,40,.04), 0 8px 24px rgba(16,24,40,.06);
+    --sans: "Instrument Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not(.light) {
+      --bg: #0f1114; --panel: #181b20; --ink: #ececec; --muted: #9aa3af; --line: #2a2f37;
+      --accent: #8ab4ff; --accent-soft: #1c2a44; --btn: #f2f2f2; --btn-ink: #111111;
+      --err: #ff9a8f; --err-soft: #3b2220; --warn: #e8bd62; --warn-soft: #382d1a;
+      --ok: #7fd3a0; --ok-soft: #1b3226; --chip: #23272e;
+      --ai: #c9b2ff; --ai-soft: #2a2141; --ai-line: #45366b;
+      --sky-a: #1b2740; --sky-b: #172033; --sky-c: #0f1114; --cloud: rgba(255,255,255,.05);
+      --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body { margin: 0; color: var(--ink); font: 14.5px/1.55 var(--sans); position: relative; min-height: 100vh; }
+  /* Soft sky panel behind the top of the page. */
+  body::before { content: ""; position: absolute; z-index: -1; top: 10px; left: 12px; right: 12px; height: 400px; border-radius: 28px;
+    background:
+      radial-gradient(42% 60% at 14% 34%, var(--cloud), transparent 70%),
+      radial-gradient(36% 52% at 84% 22%, var(--cloud), transparent 70%),
+      radial-gradient(30% 40% at 58% 78%, var(--cloud), transparent 72%),
+      linear-gradient(180deg, var(--sky-a) 0%, var(--sky-b) 52%, var(--sky-c) 100%); }
+  .em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+
+  :root { --surface: var(--panel); --text: var(--ink); --accent-text: var(--btn-ink); --good: var(--ok); --bad: var(--err); }
+  header { position: sticky; top: 14px; z-index: 5; margin: 14px auto 0; width: calc(100% - 48px); max-width: 1120px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+  .bar { padding: 12px 18px; display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+  .brand { font-weight: 600; font-size: 17px; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+  .brand::before { content: ""; width: 16px; height: 16px; border-radius: 50%; border: 4px solid var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); flex: none; }
+  .brand small { font-weight: 400; color: var(--muted); font-size: 13px; font-family: var(--serif); font-style: italic; }
+  nav { display: flex; gap: 6px; margin-left: auto; }
+  nav a { color: var(--ink); font-weight: 500; padding: 7px 13px; border-radius: 10px; }
+  nav a:hover { background: var(--chip); text-decoration: none; }
+  nav a:last-child { background: var(--btn); color: var(--btn-ink); }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  main { max-width: 1120px; margin: 0 auto; padding: 44px 24px 64px; }
+  h1 { font-size: clamp(30px, 4.2vw, 44px); line-height: 1.08; font-weight: 400; letter-spacing: -0.035em; margin: 0 0 10px; }
+  h2 { font-size: 20px; font-weight: 500; letter-spacing: -0.02em; margin: 44px 0 14px; }
+  h2 .count { color: var(--muted); font-weight: 400; margin-left: 8px; font-family: var(--serif); font-style: italic; font-size: 16px; letter-spacing: 0; }
+  p.lede { color: var(--muted); margin: 0 0 28px; max-width: 64ch; font-family: var(--serif); font-size: 17px; line-height: 1.55; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-bottom: 8px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 18px 20px; box-shadow: var(--shadow); }
+  .card .n { font-size: 34px; font-weight: 400; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.15; }
+  .card .l { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; overflow-x: auto; box-shadow: var(--shadow); }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; padding: 12px 18px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  tbody tr { transition: background .12s; } tbody tr:hover { background: var(--chip); }
+  th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; white-space: nowrap; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td a { font-weight: 500; }
+  .status { font-weight: 600; white-space: nowrap; font-size: 12px; letter-spacing: 0; vertical-align: middle; border-radius: 999px; padding: 3px 11px; display: inline-block; }
+  .status.Ready { color: var(--ok); background: var(--ok-soft); } .status.Blocked { color: var(--err); background: var(--err-soft); } .status.Needs { color: var(--warn); background: var(--warn-soft); }
+  .chip { display: inline-block; background: var(--chip); border-radius: 999px; padding: 2px 10px; font-size: 12px; color: var(--muted); white-space: nowrap; font-weight: 500; }
+  .item { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 20px 22px; margin-bottom: 14px; box-shadow: var(--shadow); }
+  .item h3 { margin: 10px 0 4px; font-size: 17px; font-weight: 500; letter-spacing: -0.015em; overflow-wrap: anywhere; }
+  .item .detail { color: var(--muted); margin: 0 0 12px; }
+  .why { background: var(--accent-soft); border-radius: 14px; padding: 12px 16px; margin: 14px 0 4px; font-family: var(--serif); font-size: 15.5px; }
+  .why .label { font: 600 11px var(--sans); text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 2px; }
+  .evidence { font: 12px/1.6 var(--mono); color: var(--muted); overflow-wrap: anywhere; margin-top: 4px; }
+  .conf { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .meter { width: 90px; height: 6px; background: var(--chip); border-radius: 3px; overflow: hidden; }
+  .meter i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+  button { font: 500 14px var(--sans); border-radius: 10px; padding: 8px 15px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; transition: border-color .15s, transform .05s; }
+  button:hover { border-color: var(--muted); } button:active { transform: translateY(1px); }
+  button.primary { background: var(--btn); color: var(--btn-ink); border-color: var(--btn); }
+  button:disabled { opacity: 0.5; cursor: default; }
+  select { font: 14px var(--sans); padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); max-width: 240px; }
+  label.scope { font-size: 13px; color: var(--muted); display: inline-flex; gap: 6px; align-items: center; }
+  ul.blockers { margin: 0; padding: 16px 20px 16px 38px; }
+  ul.blockers li { margin: 3px 0; }
+  .grid td, .grid th { padding: 8px 8px; text-align: center; font-size: 13px; }
+  .grid td:first-child, .grid th:first-child { text-align: left; white-space: nowrap; padding-left: 18px; }
+  .ok { color: var(--ok); } .open { color: var(--err); font-weight: 600; }
+  .mono { font-family: var(--mono); font-size: 12px; overflow-wrap: anywhere; }
+  .muted { color: var(--muted); }
+  .empty { color: var(--muted); padding: 20px; margin: 0; }
+  #toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); background: var(--btn); color: var(--btn-ink);
+    padding: 12px 20px; border-radius: 14px; font-weight: 500; opacity: 0; transition: opacity 0.2s; pointer-events: none; max-width: 90vw; box-shadow: 0 12px 32px rgba(16,24,40,.25); }
+  #toast.show { opacity: 1; }
+  footer { max-width: 1120px; margin: 0 auto; padding: 0 24px 40px; color: var(--muted); font-size: 13px; }
+  @media (max-width: 640px) { main { padding-left: 14px; padding-right: 14px; } th, td { padding: 9px 11px; } nav { margin-left: 0; } }
+  /* UX */
+  tr.go { cursor: pointer; }
+  .tabs { position: sticky; top: 78px; z-index: 4; display: flex; gap: 4px; flex-wrap: wrap; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 14px; padding: 4px; margin: 22px 0 0; box-shadow: var(--shadow); width: fit-content; max-width: 100%; }
+  .tabs a { color: var(--muted); font-weight: 500; font-size: 13.5px; padding: 6px 12px; border-radius: 10px; }
+  .tabs a:hover { background: var(--chip); color: var(--ink); text-decoration: none; }
+  .tabs a b { font-weight: 600; color: var(--accent); margin-left: 4px; }
+  h2 { scroll-margin-top: 140px; }
+  .item { transition: opacity .22s ease, transform .22s ease; }
+  .item.leaving { opacity: 0; transform: translateX(14px); }
+  .item:hover { border-color: #cfd5de; }
+  .back { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; color: var(--muted); }
+  @media (prefers-reduced-motion: no-preference) {
+    main > * { animation: rise .35s ease both; }
+    main.quiet > * { animation: none; }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  }
+  /* Plain-language layer */
+  .explain { font-family: var(--serif); font-size: 17px; line-height: 1.6; color: var(--muted); max-width: 62ch; margin: 0 0 26px; }
+  .cards { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+  .card .l { font-size: 14px; } .card .s { color: var(--muted); font-size: 12.5px; margin-top: 6px; }
+  .card.good .n { color: var(--ok); } .card.wait .n { color: var(--warn); } .card.stop .n { color: var(--err); }
+  .sure { font-size: 13px; color: var(--muted); }
+  details.more { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); margin-top: 14px; overflow: hidden; }
+  details.more > summary { cursor: pointer; padding: 16px 20px; font-weight: 500; }
+  details.more > summary small { color: var(--muted); font-weight: 400; margin-left: 8px; }
+  details.more[open] > summary { border-bottom: 1px solid var(--line); }
+  details.more .panel { border: 0; border-radius: 0; box-shadow: none; }
+  details.ev { margin-top: 6px; } details.ev summary { cursor: pointer; font: 500 12px var(--sans); color: var(--accent); }
+  /* Optional AI layer: only rendered when the server sends ai fields. */
+  .aiband { background: var(--panel); border: 1px solid var(--ai-line); border-left: 4px solid var(--ai); border-radius: 20px; padding: 18px 22px; box-shadow: var(--shadow); margin: 0 0 22px; }
+  .aiband .label, .why.ai .label { font: 600 11px var(--sans); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ai); margin-bottom: 4px; }
+  .aiband p { margin: 0; max-width: 68ch; font-family: var(--serif); font-size: 16px; line-height: 1.55; }
+  .aiband ul { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 14px 0 0; padding: 0; }
+  .aiband li { color: var(--muted); font-size: 13.5px; }
+  .aiband li b { color: var(--ink); font-weight: 500; font-size: 20px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; margin-right: 6px; }
+  .airow { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+  .why.ai { background: var(--ai-soft); margin-top: 10px; }
+  .meter.ai i { background: var(--ai); }
+  .pill { display: inline-block; border-radius: 999px; padding: 3px 11px; font-size: 12px; font-weight: 600; }
+  .pill.agree { color: var(--ok); background: var(--ok-soft); } .pill.differ { color: var(--warn); background: var(--warn-soft); }
+  button.ai { background: var(--ai-soft); color: var(--ai); border-color: var(--ai-line); }
+  button.ai:hover { border-color: var(--ai); }
+  .tag { display: block; width: fit-content; margin-top: 12px; font-size: 12px; color: var(--muted); font-family: var(--serif); font-style: italic; }
+  .todo { list-style: none; margin: 0; padding: 8px 20px; } .todo li { padding: 9px 0; border-bottom: 1px solid var(--line); } .todo li:last-child { border-bottom: 0; }
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand">handover<small>moving a bought firm&rsquo;s clients onto one system</small></div>
+  <nav aria-label="Main"><a href="#/">All clients</a><a href="#/audit">History of changes</a></nav>
+</div></header>
+<main id="app" aria-live="polite"><p class="empty">Loading.</p></main>
+<footer><span id="static-note"></span>Independent student project on made-up data. Not affiliated with any company. The tool only acts by itself when it is very sure. Everything else waits for a person.</footer>
+<div id="toast" role="status"></div>
+<script>
+"use strict";
+const app = document.getElementById("app");
+let accounts = [];
+
+function h(tag, attrs, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(attrs || {})) {
+    if (key === "class") node.className = value;
+    else if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
+    else if (value !== false && value !== null && value !== undefined) node.setAttribute(key, value === true ? "" : value);
+  }
+  for (const child of children.flat()) {
+    if (child === null || child === undefined || child === false) continue;
+    node.append(child instanceof Node ? child : document.createTextNode(String(child)));
+  }
+  return node;
+}
+function show(...nodes) { app.replaceChildren(...nodes.flat().filter(node => node !== null && node !== false)); }
+const money = cents => (cents < 0 ? "-" : "") + "$" + (Math.abs(cents) / 100).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const pct = value => Math.round(value * 100) + "%";
+const statusClass = status => "status " + status.split(" ")[0];
+
+// Hosted demo: there is no server, so answers come from saved files and clicks
+// are remembered only until the page is reloaded.
+const STATIC = !!window.HANDOVER_STATIC;
+const handled = {review: new Set(), questions: new Set()};
+async function staticApi(path, body) {
+  if (body) {
+    const [, , kind, id] = path.split("/");
+    handled[kind === "review" ? "review" : "questions"].add(Number(id));
+    return {cleared: 1};
+  }
+  const file = path === "/api/firm" ? "data/firm.json" : path === "/api/accounts" ? "data/accounts.json"
+    : path === "/api/audit" ? "data/audit.json" : "data/clients/" + path.split("/").pop() + ".json";
+  const data = await (await fetch(file)).json();
+  if (data.review) {
+    const before = data.review.length;
+    data.review = data.review.filter(item => !handled.review.has(item.id));
+    data.questions = data.questions.filter(q => !handled.questions.has(q.id));
+    data.client.open_review -= before - data.review.length;
+  }
+  return data;
+}
+async function api(path, body) {
+  if (STATIC) return staticApi(path, body);
+  const options = body ? {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)} : {};
+  const response = await fetch(path, options);
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || response.statusText);
+  return data;
+}
+function toast(message) {
+  const node = document.getElementById("toast");
+  node.textContent = STATIC ? message.replace("Recorded in the audit log.", "(Public demo: not saved.)") : message;
+  node.classList.add("show");
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => node.classList.remove("show"), 3500);
+}
+const KIND = {miscategorized: "Probably filed under the wrong category", duplicate: "Looks like it was entered twice", personal_expense: "Looks like a personal expense",
+  one_sided_transfer: "A transfer recorded on only one side", unrecorded_fee: "A bank fee nobody recorded", categorization: "Needs a category",
+  mapping: "Old account name needs matching", unmatched_ledger: "Recorded, but the bank never saw it", opening_imbalance: "Starting balances do not add up"};
+const kindLabel = kind => KIND[kind] || (kind.charAt(0).toUpperCase() + kind.slice(1)).replaceAll("_", " ");
+function plainStatus(c) {
+  if (c.status === "Ready") return "Ready to move";
+  if (c.status === "Blocked") return "Blocked: books do not add up";
+  if (c.status === "Needs client") return "Waiting on the client";
+  return "Accountant needs to check";
+}
+function leave(node) { node.classList.add("leaving"); return new Promise(done => setTimeout(done, 230)); }
+function jump(id) { return event => { event.preventDefault(); const t = document.getElementById(id); if (t) t.scrollIntoView({behavior: "smooth", block: "start"}); }; }
+function card(number, label, sub, tone) { return h("div", {class: "card " + (tone || "")}, h("div", {class: "n"}, number), h("div", {class: "l"}, label), sub ? h("div", {class: "s"}, sub) : null); }
+function confidence(value) {
+  return h("span", {class: "conf", title: "How sure the tool is"}, h("span", {class: "meter"}, h("i", {style: `width:${Math.round(value * 100)}%`})), pct(value) + " sure");
+}
+const isNum = value => typeof value === "number" && isFinite(value);
+const hasAi = item => !!(item && item.ai && typeof item.ai === "object" && item.ai.suggestion_name);
+function aiBand(ai) {
+  if (!ai || !ai.enabled) return null;
+  const fact = (value, label) => isNum(value) ? h("li", null, h("b", null, value), label) : null;
+  const facts = [fact(ai.proposals, "answers proposed"), fact(ai.auto_applied_by_agreement, "applied because both agreed"),
+    fact(ai.sent_to_review_with_suggestion, "waiting for a person, with a suggestion")].filter(Boolean);
+  return h("div", {class: "aiband"}, h("div", {class: "label"}, "Help from an AI model"),
+    h("p", null, "An AI model (Claude) looked at everything the rules could not settle and proposed an answer for each. It only acted alone where it and the rules independently agreed. Everything else is waiting below with its suggestion attached."),
+    facts.length ? h("ul", null, facts) : null);
+}
+function aiSuggestion(ai) {
+  const sure = isNum(ai.confidence) ? Math.max(0, Math.min(1, ai.confidence)) : null;
+  return [
+    h("div", {class: "airow"}, h("span", null, h("strong", null, "Claude suggests: "), ai.suggestion_name),
+      sure === null ? null : h("span", {class: "conf", title: "How sure Claude is"}, h("span", {class: "meter ai"}, h("i", {style: `width:${Math.round(sure * 100)}%`})), pct(sure) + " sure"),
+      ai.agrees_with_rules === true ? h("span", {class: "pill agree"}, "Rules and Claude agree") : null,
+      ai.agrees_with_rules === false ? h("span", {class: "pill differ"}, "Rules and Claude disagree, so a person decides") : null),
+    ai.reason ? h("div", {class: "why ai"}, h("div", {class: "label"}, "Claude\u2019s reasoning"), ai.reason) : null];
+}
+
+async function renderFirm() {
+  const firm = await api("/api/firm");
+  const counts = firm.status_counts;
+  const autoShare = firm.uncategorized_lines ? pct(firm.auto_handled / firm.uncategorized_lines) : "n/a";
+  show(
+    h("h1", null, "Day one after the deal, ", h("span", {class: "em"}, "client by client.")),
+    h("p", {class: "muted", style: "margin:0 0 6px;font-weight:500"}, firm.firm),
+    h("p", {class: "explain"}, "When one accounting firm buys another, every client\u2019s books have to move to the new system without a single mistake. This tool moves them, finishes the safe parts by itself, and hands a person only what needs a human decision."),
+    aiBand(firm.ai),
+    h("div", {class: "cards"},
+      card(autoShare, "of the backlog handled automatically", "Unrecorded bank transactions the tool filed by itself, because it was very sure."),
+      card(counts["Ready"], "clients ready to move", "Nothing left to check.", "good"),
+      card(counts["Needs accountant"] + counts["Needs client"], "clients waiting on a person", `${firm.open_review} things for an accountant, ${firm.open_questions} quick questions for clients.`, "wait"),
+      card(counts["Blocked"], "blocked for safety", "Their books do not add up, so the tool refuses to move them.", "stop")),
+    h("h2", null, "Clients"),
+    h("div", {class: "panel"}, h("table", null,
+      h("thead", null, h("tr", null, ["Client", "Kind of business", "Where it stands"].map(t => h("th", null, t)),
+        ["For the accountant", "For the client"].map(t => h("th", {class: "num"}, t)))),
+      h("tbody", null, firm.clients.map(c => h("tr", {class: "go", onclick: () => { location.hash = `#/client/${c.id}`; }},
+        h("td", null, h("a", {href: `#/client/${c.id}`}, c.name)), h("td", null, c.industry),
+        h("td", null, h("span", {class: statusClass(c.status)}, plainStatus(c))),
+        h("td", {class: "num"}, c.open_review ? c.open_review + " to check" : "\u2713"),
+        h("td", {class: "num"}, c.open_questions ? c.open_questions + " to ask" : "\u2713")))))),
+    h("p", {class: "muted", style: "margin-top:16px"}, firm.audit.ok
+      ? `Every change is logged and the log is tamper-proof (${firm.audit.entries} entries verified).` : `The change log was tampered with at entry ${firm.audit.broken_at}.`));
+}
+
+function reviewCard(item, clientId) {
+  const picker = h("select", {"aria-label": "Choose a different category"},
+    h("option", {value: ""}, "Change category to..."),
+    accounts.map(a => h("option", {value: a.code}, `${a.code} ${a.name}`)));
+  const scope = item.payee_scope ? h("input", {type: "checkbox", checked: true}) : null;
+  const act = async (action, code) => {
+    try {
+      const body = {action, code, scope: scope ? (scope.checked ? "payee" : "item") : null};
+      const result = await api(`/api/review/${item.id}`, body);
+      toast(result.cleared > 1 ? `Done. That one decision cleared ${result.cleared} items.` : "Done. Recorded in the audit log.");
+      await leave(box);
+      renderClient(clientId, true);
+    } catch (error) { toast(error.message); }
+  };
+  const ai = hasAi(item) ? item.ai : null;
+  const box = h("div", {class: "item"},
+    h("span", {class: "chip"}, kindLabel(item.kind)),
+    item.siblings > 1 ? h("span", {class: "chip", style: "margin-left:6px"}, `${item.siblings} transactions from this payee`) : null,
+    h("h3", null, item.title), h("p", {class: "detail"}, item.detail),
+    h("div", null, h("strong", null, "The tool suggests: "), item.suggestion_name, " ", confidence(item.confidence)),
+    h("div", {class: "why"}, h("div", {class: "label"}, "Why"), item.reason,
+      h("details", {class: "ev"}, h("summary", null, "Show where this comes from"), h("div", {class: "evidence"}, item.evidence.join("  |  ")))),
+    ai ? aiSuggestion(ai) : null,
+    h("div", {class: "actions"},
+      item.can_approve ? h("button", {class: "primary", onclick: () => act("approve", null)}, item.approve_label) : null,
+      ai ? h("button", {class: "ai", onclick: () => act("approve_ai", null)}, "Use Claude\u2019s answer") : null,
+      item.can_change ? picker : null,
+      item.can_change ? h("button", {onclick: () => picker.value ? act("change", Number(picker.value)) : toast("Pick a category first.")}, "Apply change") : null,
+      item.can_dismiss ? h("button", {onclick: () => act("dismiss", null)}, "Dismiss") : null,
+      scope ? h("label", {class: "scope"}, scope, "Do the same for everything from this payee") : null));
+  return box;
+}
+
+function questionCard(question, clientId) {
+  const answer = async index => {
+    try {
+      const result = await api(`/api/questions/${question.id}`, {option: index});
+      toast(result.cleared > 1 ? `Answer recorded. It cleared ${result.cleared} items.` : "Answer recorded.");
+      await leave(box);
+      renderClient(clientId, true);
+    } catch (error) { toast(error.message); }
+  };
+  const box = h("div", {class: "item"},
+    question.transactions > 1 ? h("span", {class: "chip"}, `One answer settles ${question.transactions} transactions`) : null,
+    h("h3", null, question.text),
+    h("div", {class: "actions"}, question.options.map((option, index) =>
+      h("button", {class: index === 0 ? "primary" : "", onclick: () => answer(index)}, option.label))),
+    question.ai_worded === true ? h("span", {class: "tag"}, "worded by Claude") : null);
+  return box;
+}
+
+function reconciliationGrid(rows) {
+  const months = [...new Set(rows.map(r => r.month))].sort();
+  const names = [...new Set(rows.map(r => r.account))];
+  const cell = (name, month) => {
+    const r = rows.find(x => x.account === name && x.month === month);
+    if (!r) return h("td", null, "");
+    const open = r.unmatched_bank + r.unmatched_ledger;
+    const tip = `Statement ending ${money(r.end_cents)}; explained ${money(r.reconciled_balance_cents)}; unexplained ${money(r.difference_cents)}`;
+    return h("td", {title: tip}, r.status === "reconciled" ? h("span", {class: "ok"}, "ok") : h("span", {class: "open"}, open + " open"));
+  };
+  return h("div", {class: "panel"}, h("table", {class: "grid"},
+    h("thead", null, h("tr", null, h("th", null, "Account"), months.map(m => h("th", null, m.slice(5))))),
+    h("tbody", null, names.map(name => h("tr", null, h("td", null, name), months.map(m => cell(name, m)))))));
+}
+
+async function renderClient(id, keepScroll) {
+  const y = window.scrollY;
+  app.classList.toggle("quiet", !!keepScroll);
+  const data = await api(`/api/clients/${id}`);
+  const c = data.client;
+  const aiCount = data.review.filter(hasAi).length;
+  const mappingRows = data.mappings.map(m => h("tr", null,
+    h("td", null, [m.number, m.name].filter(Boolean).join(" ")), h("td", null, h("span", {class: "chip"}, m.legacy_type || "none")),
+    h("td", null, `${m.std_code} ${m.std_name}`), h("td", null, confidence(m.confidence)),
+    h("td", null, h("span", {class: "chip"}, m.status)), h("td", {class: "muted"}, m.reason)));
+  show(
+    h("p", null, h("a", {class: "back", href: "#/"}, "\u2190 All clients")),
+    h("h1", null, c.name, " ", h("span", {class: statusClass(c.status), style: "font-size:13px;margin-left:8px"}, plainStatus(c))),
+    h("p", {class: "lede"}, `A ${c.industry}. ` + (c.decisions_total ? `The tool filed ${c.auto_handled} of ${c.decisions_total} unrecorded bank transactions by itself. ` : "") + `What is left: ${c.open_review} for the accountant and ${data.questions.length} for the client.` + (aiCount ? ` Claude has attached a suggestion to ${aiCount} of them.` : "")),
+    h("div", {class: "tabs", role: "navigation", "aria-label": "Sections"},
+      h("a", {href: "#", onclick: jump("s-review")}, "For the accountant", h("b", null, c.open_review)),
+      h("a", {href: "#", onclick: jump("s-questions")}, "For the client", h("b", null, data.questions.length)),
+      h("a", {href: "#", onclick: jump("s-more")}, "The details")),
+    h("h2", null, "What is left before this client can move"),
+    h("div", {class: "panel"}, c.blockers.length ? h("ul", {class: "todo"}, c.blockers.map(b => h("li", null, b)))
+      : h("p", {class: "empty"}, "Nothing. This client is ready to move.")),
+    h("h2", {id: "s-review"}, "For the accountant to check", h("span", {class: "count"}, `${c.open_review} open` + (c.open_review > data.review.length ? `, showing the first ${data.review.length}` : ""))),
+    data.review.length ? data.review.map(item => reviewCard(item, id)) : h("div", {class: "panel"}, h("p", {class: "empty"}, "Nothing to check.")),
+    h("h2", {id: "s-questions"}, "Quick questions for the client", h("span", {class: "count"}, `${data.questions.length} open`)),
+    data.questions.length ? data.questions.map(q => questionCard(q, id)) : h("div", {class: "panel"}, h("p", {class: "empty"}, "No open questions.")),
+    h("h2", {id: "s-more"}, "The details", h("span", {class: "count"}, "for anyone who wants to check the work")),
+    h("details", {class: "more"}, h("summary", null, "Do the books match the bank, month by month?", h("small", null, "ok means every transaction is accounted for")),
+      reconciliationGrid(data.reconciliation)),
+    h("details", {class: "more"}, h("summary", null, "Safety checks", h("small", null, "if any of these fail, the client cannot be moved")),
+      h("div", {class: "panel"}, h("table", null, h("tbody", null, c.invariants.map(i => h("tr", null,
+        h("td", null, i.name.replaceAll("_", " ")), h("td", null, i.passed ? h("span", {class: "ok"}, "passed") : h("span", {class: "open"}, "FAILED")),
+        h("td", {class: "muted"}, i.detail))))))),
+    h("details", {class: "more"}, h("summary", null, "How the old account names were matched", h("small", null, `${data.mappings.length} accounts, least sure first`)),
+      h("div", {class: "panel"}, h("table", null,
+        h("thead", null, h("tr", null, ["Old account", "Old type", "Matched to", "How sure", "Status", "Why"].map(t => h("th", null, t)))),
+        h("tbody", null, mappingRows)))));
+  if (keepScroll) window.scrollTo(0, y);
+}
+
+async function renderAudit() {
+  const data = await api("/api/audit");
+  const verify = data.verify;
+  show(
+    h("h1", null, "History of ", h("span", {class: "em"}, "every change.")),
+    h("p", {class: "lede"}, "Every decision, by the tool or by a person, is written down here. Each entry is locked to the one before it, so nobody can quietly edit or delete the past."),
+    h("div", {class: "cards"}, card(verify.entries, "changes on record"),
+      h("div", {class: "card"}, h("div", {class: "n " + (verify.ok ? "ok" : "open")}, verify.ok ? "Untouched" : "Tampered"),
+        h("div", {class: "l"}, verify.ok ? "The record has not been altered" : `First altered entry: ${verify.broken_at}`))),
+    h("h2", null, "Most recent entries"),
+    h("div", {class: "panel"}, h("table", null,
+      h("thead", null, h("tr", null, ["#", "When (UTC)", "Who", "Action", "Subject", "Before", "After", "Reason", "Hash"].map(t => h("th", null, t)))),
+      h("tbody", null, data.entries.map(e => h("tr", null,
+        h("td", {class: "num"}, e.seq), h("td", {class: "mono"}, e.ts.replace("T", " ").replace("+00:00", "")), h("td", null, e.actor),
+        h("td", null, h("span", {class: "chip"}, e.action)), h("td", {class: "mono"}, e.subject),
+        h("td", {class: "mono"}, e.before === "null" ? "" : e.before), h("td", {class: "mono"}, e.after === "null" ? "" : e.after),
+        h("td", {class: "muted"}, e.reason), h("td", {class: "mono", title: e.hash}, e.hash.slice(0, 10))))))));
+}
+
+async function route() {
+  const hash = location.hash || "#/";
+  try {
+    if (!accounts.length) accounts = await api("/api/accounts");
+    const client = hash.match(/^#\/client\/([\w-]+)$/);
+    if (client) await renderClient(client[1]);
+    else if (hash === "#/audit") await renderAudit();
+    else await renderFirm();
+  } catch (error) {
+    show(h("p", {class: "empty"}, "Could not load: " + error.message));
+  }
+}
+if (STATIC) document.getElementById("static-note").append("Public demo: your clicks work but are not saved, and reset when you reload. ",
+  h("a", {href: "https://github.com/milgupta/handover"}, "Code on GitHub"), ". ");
+window.addEventListener("hashchange", () => { app.classList.remove("quiet"); window.scrollTo(0, 0); route(); });
+route();
+</script>
+</body>
+</html>

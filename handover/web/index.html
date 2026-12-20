@@ -157,7 +157,7 @@
   <nav aria-label="Main"><a href="#/">All clients</a><a href="#/audit">History of changes</a></nav>
 </div></header>
 <main id="app" aria-live="polite"><p class="empty">Loading.</p></main>
-<footer>Independent student project on made-up data. Not affiliated with any company. The tool only acts by itself when it is very sure. Everything else waits for a person.</footer>
+<footer><span id="static-note"></span>Independent student project on made-up data. Not affiliated with any company. The tool only acts by itself when it is very sure. Everything else waits for a person.</footer>
 <div id="toast" role="status"></div>
 <script>
 "use strict";
@@ -182,7 +182,29 @@ const money = cents => (cents < 0 ? "-" : "") + "$" + (Math.abs(cents) / 100).to
 const pct = value => Math.round(value * 100) + "%";
 const statusClass = status => "status " + status.split(" ")[0];
 
+// Hosted demo: there is no server, so answers come from saved files and clicks
+// are remembered only until the page is reloaded.
+const STATIC = !!window.HANDOVER_STATIC;
+const handled = {review: new Set(), questions: new Set()};
+async function staticApi(path, body) {
+  if (body) {
+    const [, , kind, id] = path.split("/");
+    handled[kind === "review" ? "review" : "questions"].add(Number(id));
+    return {cleared: 1};
+  }
+  const file = path === "/api/firm" ? "data/firm.json" : path === "/api/accounts" ? "data/accounts.json"
+    : path === "/api/audit" ? "data/audit.json" : "data/clients/" + path.split("/").pop() + ".json";
+  const data = await (await fetch(file)).json();
+  if (data.review) {
+    const before = data.review.length;
+    data.review = data.review.filter(item => !handled.review.has(item.id));
+    data.questions = data.questions.filter(q => !handled.questions.has(q.id));
+    data.client.open_review -= before - data.review.length;
+  }
+  return data;
+}
 async function api(path, body) {
+  if (STATIC) return staticApi(path, body);
   const options = body ? {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)} : {};
   const response = await fetch(path, options);
   const data = await response.json();
@@ -191,7 +213,7 @@ async function api(path, body) {
 }
 function toast(message) {
   const node = document.getElementById("toast");
-  node.textContent = message;
+  node.textContent = STATIC ? message.replace("Recorded in the audit log.", "(Public demo: not saved.)") : message;
   node.classList.add("show");
   clearTimeout(toast.timer);
   toast.timer = setTimeout(() => node.classList.remove("show"), 3500);
@@ -396,6 +418,8 @@ async function route() {
     show(h("p", {class: "empty"}, "Could not load: " + error.message));
   }
 }
+if (STATIC) document.getElementById("static-note").append("Public demo: your clicks work but are not saved, and reset when you reload. ",
+  h("a", {href: "https://github.com/milgupta/handover"}, "Code on GitHub"), ". ");
 window.addEventListener("hashchange", () => { app.classList.remove("quiet"); window.scrollTo(0, 0); route(); });
 route();
 </script>

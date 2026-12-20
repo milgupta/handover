@@ -5,6 +5,9 @@ ledger per client, a review queue for the accountant, plain-language questions f
 and a cutover readiness report come out. An AI model reads unfamiliar files and proposes answers for what the
 rules cannot settle; code and people decide.
 
+**Try it in your browser: [milgupta.github.io/handover](https://milgupta.github.io/handover/)** (the review app on the
+demo firm, with Claude's saved suggestions; no install, clicks are not saved).
+
 **This is an independent student project that runs on synthetic data. It is not Numica's system, it uses no Numica
 code or data, and I am not affiliated with Numica.** It is my guess at one problem a company like that has, built
 so I could find out how hard the problem actually is.
