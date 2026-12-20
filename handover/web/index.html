@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>handover review</title>
+<script>if (new URLSearchParams(location.search).has("light")) document.documentElement.classList.add("light");</script>
 <style>
   :root {
     --bg: #f3f4f6; --panel: #ffffff; --ink: #111111; --muted: #6b7280; --line: #e6e8ec;
@@ -17,7 +18,7 @@
     --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
   @media (prefers-color-scheme: dark) {
-    :root {
+    :root:not(.light) {
       --bg: #0f1114; --panel: #181b20; --ink: #ececec; --muted: #9aa3af; --line: #2a2f37;
       --accent: #8ab4ff; --accent-soft: #1c2a44; --btn: #f2f2f2; --btn-ink: #111111;
       --err: #ff9a8f; --err-soft: #3b2220; --warn: #e8bd62; --warn-soft: #382d1a;
