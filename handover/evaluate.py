@@ -13,12 +13,13 @@ from __future__ import annotations
 
 import csv
 import json
+import shutil
 import sqlite3
 import tempfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from . import learn, pipeline, readiness, store
+from . import ai, learn, pipeline, readiness, store
 
 CHECKPOINTS = (0, 10, 25, 50, 100, 200, 400, 800)
 SEEDED_KINDS = ("duplicate", "one_sided_transfer", "unrecorded_fee", "miscategorized", "personal_expense",
@@ -208,6 +209,107 @@ def _work_review_queue(conn: sqlite3.Connection, truth: Truth, curve: list[dict]
             curve.append(_snapshot(conn, truth, str(answered)))
 
 
+def _tally(pairs: list[tuple[bool, bool]]) -> dict:
+    """n / correct / accuracy over (included, correct) pairs."""
+    n = sum(1 for included, _ in pairs if included)
+    correct = sum(1 for included, right in pairs if included and right)
+    return {"n": n, "correct": correct, "accuracy": _ratio(correct, n)}
+
+
+def _routing(conn: sqlite3.Connection) -> dict:
+    """Who handles each unbooked line. 'escalated' lines are with the accountant."""
+    counts = Counter({r["status"]: r["n"] for r in conn.execute("SELECT status, COUNT(*) AS n FROM decisions GROUP BY status")})
+    return {"auto": counts["auto"], "review": counts["review"] + counts["escalated"], "client": counts["client"]}
+
+
+def _one_click(conn: sqlite3.Connection, truth: Truth) -> dict:
+    """Open client questions, and how many offer the right answer as a button."""
+    questions = conn.execute("SELECT * FROM questions WHERE status = 'open' ORDER BY id").fetchall()
+    answerable = sum(1 for q in questions
+                     if json.loads(q["options"])[_oracle_answer(conn, q, truth)]["code"] is not None)
+    return {"open": len(questions), "right_answer_offered": answerable,
+            "ai_worded": sum(1 for q in questions if q["ai_worded"])}
+
+
+def score_ai(conn: sqlite3.Connection, before: sqlite3.Connection, truth: Truth, threshold: float) -> dict:
+    """Claude's proposals against the answer key, and what the agreement gate did with them.
+
+    `before` is the same run without the AI stage, for the with/without comparison.
+    """
+    summary = store.ai_summary(conn)
+    rows = conn.execute(
+        "SELECT p.*, b.source_file, b.source_row FROM ai_proposals p JOIN decisions d ON d.id = p.ref_id"
+        " JOIN bank_lines b ON b.id = d.bank_line_id WHERE p.kind = 'categorization' ORDER BY p.id").fetchall()
+    scored = []
+    for row in rows:
+        right = truth.bank[(row["client_id"], row["source_file"], row["source_row"])]
+        scored.append({"claude": row["code"], "rules": row["rules_code"], "confidence": row["confidence"],
+                       "gate": row["gate"], "claude_ok": row["code"] == right,
+                       "rules_ok": row["rules_code"] is not None and row["rules_code"] == right})
+    both = [s for s in scored if s["rules"] is not None and s["claude"] is not None]
+    disagree = [s for s in both if s["claude"] != s["rules"]]
+    categorization = {
+        "lines_sent": len(scored),
+        "no_account_proposed": sum(1 for s in scored if s["claude"] is None),
+        "all": _tally([(True, s["claude_ok"]) for s in scored]),
+        "rules_had_guess": _tally([(s["rules"] is not None, s["claude_ok"]) for s in scored]),
+        "rules_on_same_lines": _tally([(s["rules"] is not None, s["rules_ok"]) for s in scored]),
+        "rules_had_none": _tally([(s["rules"] is None, s["claude_ok"]) for s in scored]),
+        "claude_confident": _tally([(s["claude"] is not None and s["confidence"] >= threshold, s["claude_ok"]) for s in scored]),
+        "claude_unsure": _tally([(s["claude"] is not None and s["confidence"] < threshold, s["claude_ok"]) for s in scored]),
+        "gate_auto_applied": _tally([(s["gate"] == "auto", s["claude_ok"]) for s in scored]),
+        "agree_but_unsure": _tally([(s in both and s["claude"] == s["rules"] and s["gate"] != "auto", s["claude_ok"]) for s in scored]),
+        "disagree": {"n": len(disagree), "claude_right": sum(s["claude_ok"] for s in disagree),
+                     "rules_right": sum(s["rules_ok"] for s in disagree),
+                     "neither": sum(not s["claude_ok"] and not s["rules_ok"] for s in disagree)},
+    }
+    maps = conn.execute("SELECT * FROM ai_proposals WHERE kind = 'mapping' ORDER BY id").fetchall()
+    truth_of = lambda row: truth.mapping[(row["client_id"], row["ref_key"])]  # noqa: E731
+    mapping = {
+        "accounts_sent": len(maps),
+        "claude": _tally([(True, m["code"] == truth_of(m)) for m in maps]),
+        "rules_best_guess": _tally([(True, m["rules_code"] == truth_of(m)) for m in maps]),
+        "agree": _tally([(m["code"] == m["rules_code"], m["code"] == truth_of(m)) for m in maps]),
+    }
+    settled = [(r["status"] == "auto", truth.bank[(r["client_id"], r["source_file"], r["source_row"])] == r["final_code"])
+               for r in _decision_rows(conn)]
+    questions_before, questions_after = _one_click(before, truth), _one_click(conn, truth)
+    usage = Counter()
+    for path in sorted(ai.cache_dir_for(conn).glob("*.json")):
+        saved = json.loads(path.read_text(encoding="utf-8"))
+        usage.update({"requests": 1, "input_tokens": saved.get("input_tokens", 0),
+                      "output_tokens": saved.get("output_tokens", 0)})
+    return {
+        **summary, "gate": "rules and Claude name the same account and Claude's confidence >= threshold",
+        "categorization": categorization, "mapping": mapping,
+        "routing_without_ai": _routing(before), "routing_with_ai": _routing(conn),
+        "all_auto_with_ai": _tally(settled),
+        "client_questions": {"without_ai": questions_before, "with_ai": questions_after,
+                             "removed": questions_before["open"] - questions_after["open"]},
+        "open_review_items": {"without_ai": readiness.firm_summary(before)["open_review"],
+                              "with_ai": readiness.firm_summary(conn)["open_review"]},
+        "cached_usage": dict(usage),
+    }
+
+
+def evaluate_ai(db_path: Path, scratch: Path, truth: Truth, threshold: float) -> dict:
+    """Score the AI stage on a copy of a finished run, using cached model answers only (no network)."""
+    folder = scratch / "ai"
+    folder.mkdir()
+    shutil.copy(db_path, folder / "handover.db")
+    conn, before = store.connect(folder / "handover.db"), store.connect(db_path)
+    try:
+        notes: list[str] = []
+        ai.run_stage(conn, offline=True, log=notes.append)
+        if not store.ai_summary(conn)["enabled"]:
+            return {"enabled": False, "note": "no cached model answers for this data; run `python -m handover ai` "
+                    "with credentials to create them"}
+        return {**score_ai(conn, before, truth, threshold), "skipped": notes}
+    finally:
+        conn.close()
+        before.close()
+
+
 def evaluate(run_dir: Path) -> dict:
     """Re-run the pipeline on <run>/input, score it against <run>/truth and write <run>/out/eval.json."""
     truth = Truth(run_dir / "truth")
@@ -219,7 +321,9 @@ def evaluate(run_dir: Path) -> dict:
         threshold = float(store.get_meta(conn, "threshold", "0.80"))
         conn.close()
     with tempfile.TemporaryDirectory(dir=out_dir if out_dir.exists() else None) as scratch:
-        conn = store.connect(pipeline.run(run_dir / "input", Path(scratch), threshold))
+        db_path = pipeline.run(run_dir / "input", Path(scratch), threshold)
+        ai_result = evaluate_ai(db_path, Path(scratch), truth, threshold)
+        conn = store.connect(db_path)
         result = {
             "threshold": threshold,
             "seed": json.loads((run_dir / "truth" / "summary.json").read_text(encoding="utf-8"))["seed"],
@@ -234,6 +338,7 @@ def evaluate(run_dir: Path) -> dict:
             "status_counts": readiness.firm_summary(conn)["status_counts"],
         }
         result["learning_curve"] = learning_curve(conn, truth)
+        result["ai"] = ai_result
         conn.close()
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "eval.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
@@ -281,4 +386,52 @@ def format_table(result: dict) -> str:
     for point in result["learning_curve"]:
         lines.append(f"  {point['answered']:<30}{point['open_review']:>12}{point['open_questions']:>16}"
                      f"{point['settled']:>9}{_pct(point['settled_accuracy']):>14}{point['status_counts']['Ready']:>7}")
+    lines += ["", *format_ai(result.get("ai"), result["threshold"])]
     return "\n".join(lines)
+
+
+def format_ai(section: dict | None, threshold: float) -> list[str]:
+    """The AI part of the table: what Claude proposed for the lines the rules left open, and what the gate did."""
+    if not section or not section.get("enabled"):
+        return ["AI STAGE  not scored: " + (section or {}).get("note", "the AI stage has not been run")]
+    cat, mapping = section["categorization"], section["mapping"]
+
+    def row(label: str, t: dict) -> str:
+        return f"  {label:<44}{t['n']:>5}{t['correct']:>9}{_pct(t['accuracy']):>10}"
+
+    lines = [
+        f"AI STAGE  ({section['model']}; proposals for the {cat['lines_sent']} lines the rules did not settle; "
+        "cached answers)",
+        f"{'CLAUDE CATEGORIZATION PROPOSALS':<46}{'n':>5}{'correct':>9}{'accuracy':>10}",
+        row("all lines sent", cat["all"]),
+        row("rules had a below-threshold guess", cat["rules_had_guess"]),
+        row("  the rules' guess on those same lines", cat["rules_on_same_lines"]),
+        row("rules had no guess", cat["rules_had_none"]),
+        row(f"Claude confidence >= {threshold:.2f}", cat["claude_confident"]),
+        row(f"Claude confidence < {threshold:.2f}", cat["claude_unsure"]),
+        f"  {'no account proposed':<44}{cat['no_account_proposed']:>5}",
+        f"{'AGREEMENT GATE':<46}{'n':>5}{'correct':>9}{'accuracy':>10}",
+        row(f"applied: agree and Claude >= {threshold:.2f}", cat["gate_auto_applied"]),
+        row("agree, Claude unsure (to accountant)", cat["agree_but_unsure"]),
+        f"  {'disagree (to accountant)':<44}{cat['disagree']['n']:>5}   Claude right {cat['disagree']['claude_right']}, "
+        f"rules right {cat['disagree']['rules_right']}, neither {cat['disagree']['neither']}",
+        row("all auto-applied lines, rules + gate", section["all_auto_with_ai"]),
+        f"{'MAPPINGS SENT TO REVIEW (none auto-applied)':<46}{'n':>5}{'correct':>9}{'accuracy':>10}",
+        row("Claude's proposal", mapping["claude"]),
+        row("rules' best guess", mapping["rules_best_guess"]),
+        row("where the two agree", mapping["agree"]),
+    ]
+    total = sum(section["routing_without_ai"].values())
+    for label, key in (("without AI", "routing_without_ai"), ("with AI", "routing_with_ai")):
+        r = section[key]
+        lines.append(f"ROUTING {label:<11}" + ", ".join(
+            f"{name} {r[k]} ({_pct(_ratio(r[k], total)).strip()})"
+            for name, k in (("auto", "auto"), ("accountant review", "review"), ("client question", "client"))))
+    q = section["client_questions"]
+    lines.append(f"CLIENT QUESTIONS   {q['without_ai']['open']} without AI, {q['with_ai']['open']} with AI "
+                 f"({q['removed']} removed); right answer offered as a button: {q['without_ai']['right_answer_offered']} "
+                 f"of {q['without_ai']['open']} before, {q['with_ai']['right_answer_offered']} of {q['with_ai']['open']} "
+                 f"after; {q['with_ai']['ai_worded']} reworded by Claude")
+    items = section["open_review_items"]
+    lines.append(f"ACCOUNTANT QUEUE   {items['without_ai']} open review items without AI, {items['with_ai']} with AI")
+    return lines

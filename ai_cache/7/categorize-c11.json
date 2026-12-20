@@ -1,0 +1,44 @@
+{
+  "kind": "categorize",
+  "client": "c11",
+  "request_sha256": "c59246fb20283d15a03232f6d7441bc535474c2e5287a9468560b4c8cbf1497d",
+  "model": "claude-opus-5-5",
+  "seconds": 5.2,
+  "input_tokens": 3165,
+  "output_tokens": 431,
+  "request": "Client: Mighty Good Roasters. Business: coffee roaster.\n\nStandard chart of accounts (code | name | type | in plain words):\n  1000 | Checking | asset | a transfer from your checking account\n  1010 | Savings | asset | a transfer to or from savings\n  1100 | Accounts Receivable | asset | a customer invoice\n  1200 | Inventory | asset | inventory\n  1300 | Prepaid Expenses | asset | a prepayment\n  1500 | Equipment | asset | equipment\n  1510 | Vehicles | asset | a vehicle purchase\n  1590 | Accumulated Depreciation | asset | depreciation\n  2000 | Accounts Payable | liability | a vendor bill\n  2100 | Credit Card Payable | liability | a credit card payment\n  2200 | Payroll Liabilities | liability | payroll withholding\n  2300 | Sales Tax Payable | liability | a sales tax payment\n  2400 | Customer Deposits | liability | a customer deposit\n  2500 | Loan Payable | liability | a loan payment\n  3000 | Owner Equity | equity | money you put into the business\n  3100 | Owner Draws | equity | a personal purchase or owner draw\n  3200 | Retained Earnings | equity | retained earnings\n  3900 | Opening Balance Equity | equity | an opening balance\n  4000 | Sales Revenue | income | sales income\n  4100 | Service Revenue | income | income for services\n  4900 | Other Income | income | other income\n  4910 | Interest Income | income | bank interest\n  5000 | Cost of Goods Sold | cogs | materials or goods for resale\n  5100 | Subcontractors | cogs | subcontracted work\n  6000 | Advertising | expense | advertising\n  6050 | Merchant Fees | expense | card processing fees\n  6100 | Bank Fees | expense | a bank fee\n  6150 | Dues and Subscriptions | expense | a membership or subscription\n  6200 | Vehicle Expense | expense | fuel or vehicle costs\n  6250 | Insurance | expense | insurance\n  6300 | Interest Expense | expense | loan interest\n  6350 | Professional Fees | expense | accounting or legal fees\n  6400 | Meals | expense | a business meal\n  6450 | Office Supplies | expense | office supplies\n  6500 | Wages | expense | payroll\n  6510 | Payroll Taxes | expense | payroll taxes\n  6550 | Rent | expense | rent\n  6600 | Repairs and Maintenance | expense | repairs or maintenance\n  6650 | Shop Supplies | expense | shop supplies\n  6700 | Software | expense | software\n  6750 | Telephone and Internet | expense | phone or internet service\n  6800 | Travel | expense | business travel\n  6850 | Utilities | expense | utilities\n  6900 | Taxes and Licenses | expense | a license, permit or tax\n  6990 | Miscellaneous Expense | expense | a miscellaneous expense\n  7000 | Depreciation Expense | expense | depreciation\n  9000 | Ask My Accountant | expense | something for your accountant to look at\n\nAccounts this client's existing books use most, by number of bank transactions: Sales Revenue (4000) x89, Office Supplies (6450) x63, Cost of Goods Sold (5000) x48, Vehicle Expense (6200) x26, Payroll Taxes (6510) x26, Wages (6500) x24, Software (6700) x24, Telephone and Internet (6750) x24, Checking (1000) x23, Owner Draws (3100) x19, Repairs and Maintenance (6600) x18, Meals (6400) x16\n\nAmounts are signed: negative is money leaving the account (or a card charge), positive is money coming in (or a card refund or payment).\n\nStatement lines with no ledger entry:\nL1\n  date: 2026-02-09\n  account: Checking (bank)\n  description: CHECK 3759\n  payee after cleanup: CHECK\n  amount: -$772.00\n  this client's past bookings of this payee: not applicable (no payee on the statement)\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: not applicable\nL2\n  date: 2026-05-26\n  account: Visa (card)\n  description: LAKELAND TOWING #4621 CHELSEA MI\n  payee after cleanup: LAKELAND TOWING\n  amount: -$253.71\n  this client's past bookings of this payee: none\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: none\nL3\n  date: 2026-06-25\n  account: Visa (card)\n  description: RECURRING PAYMENT J MILLER CONSULTING #0725 PLYMOUTH MI CARD 4821\n  payee after cleanup: J MILLER CONSULTING\n  amount: -$944.77\n  this client's past bookings of this payee: none\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: none\nL4\n  date: 2026-07-11\n  account: Visa (card)\n  description: POS PURCHASE RIVERBEND SUPPLY SALINE MI\n  payee after cleanup: RIVERBEND SUPPLY SALINE\n  amount: -$154.02\n  this client's past bookings of this payee: none\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: none\nL5\n  date: 2026-12-25\n  account: Visa (card)\n  description: USPS PO ANN ARBOR MI CARD 4821\n  payee after cleanup: USPS PO ANN ARBOR\n  amount: -$9.82\n  this client's past bookings of this payee: none for this exact payee; the similar payee 'USPS PO': Office Supplies (6450) x4\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: auto repair shop: Office Supplies (6450) x1; veterinary clinic: Office Supplies (6450) x1",
+  "response": {
+    "decisions": [
+      {
+        "line_id": "L1",
+        "account_code": null,
+        "confidence": 0.1,
+        "reason": "Paper check 3759 for $772.00 with no payee and no past booking of this amount, so there is nothing to identify what it paid for; the check image or stub is needed."
+      },
+      {
+        "line_id": "L2",
+        "account_code": 6200,
+        "confidence": 0.6,
+        "reason": "A towing company charge is most likely a vehicle cost, and this roaster books vehicle costs regularly (26 times), but neither this client nor other clients have booked this payee before."
+      },
+      {
+        "line_id": "L3",
+        "account_code": 6350,
+        "confidence": 0.5,
+        "reason": "The name suggests a recurring monthly consulting fee, which fits professional fees, but this payee has never been booked by this client or others and the type of consulting is unknown."
+      },
+      {
+        "line_id": "L4",
+        "account_code": 6650,
+        "confidence": 0.35,
+        "reason": "A local supply store purchase could be shop supplies, but the name does not say what it sells (it could be packaging, hardware or farm supply) and the payee has no booking history."
+      },
+      {
+        "line_id": "L5",
+        "account_code": 6450,
+        "confidence": 0.85,
+        "reason": "This client booked the similar USPS PO payee to Office Supplies 4 times, and other clients book USPS the same way; the small amount fits postage."
+      }
+    ]
+  }
+}

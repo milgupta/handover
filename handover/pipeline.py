@@ -13,6 +13,7 @@ import json
 import sqlite3
 from collections import Counter
 from pathlib import Path
+from typing import Callable
 
 from . import audit, categorize, coa, ingest, queues, readiness, reconcile, store, validate
 
@@ -53,14 +54,21 @@ def _store_bundle(conn: sqlite3.Connection, bundle: ingest.ClientBundle) -> None
                  "legacy exports read into the normalized schema")
 
 
-def run(input_dir: Path, out_dir: Path, threshold: float = 0.80) -> Path:
-    """Run the whole pipeline over `input_dir` and return the path of the run database."""
+def run(input_dir: Path, out_dir: Path, threshold: float = 0.80, ai_stage: bool = False,
+        ai_offline: bool = False, ai_cache: Path | None = None, log: Callable[[str], None] | None = None) -> Path:
+    """Run the whole pipeline over `input_dir` and return the path of the run database.
+
+    With `ai_stage`, Claude then proposes answers for what the rules left open (see ai.py for the
+    gate). It is off by default, and the deterministic result is the same either way up to that point.
+    """
     out_dir.mkdir(parents=True, exist_ok=True)
     db_path = out_dir / "handover.db"
     db_path.unlink(missing_ok=True)
     conn = store.connect(db_path)
     firm_file = input_dir / "firm.json"
-    firm = json.loads(firm_file.read_text(encoding="utf-8"))["firm"] if firm_file.exists() else "Acquired firm"
+    about = json.loads(firm_file.read_text(encoding="utf-8")) if firm_file.exists() else {}
+    firm = about.get("firm", "Acquired firm")
+    store.set_meta(conn, "seed", str(about.get("seed", "")))
     store.set_meta(conn, "input_dir", str(input_dir.resolve()))
     store.set_meta(conn, "threshold", f"{threshold:.2f}")
     store.set_meta(conn, "firm", firm)
@@ -93,6 +101,17 @@ def run(input_dir: Path, out_dir: Path, threshold: float = 0.80) -> Path:
         audit.append(conn, "pipeline", "validate", client, None, {"failed": failed},
                      "migration invariants checked")
         queues.sync(conn, client, cascade.memory.top_codes(client, 2))
+
+    if ai_stage:
+        from . import ai  # imported here so the core never depends on the optional stage
+
+        result = ai.run_stage(conn, ai_cache, ai_offline, log)
+        audit.append(conn, "pipeline", "ai.stage", firm, None,
+                     {k: result[k] for k in ("model", "proposals", "auto_applied_by_agreement",
+                                             "sent_to_review_with_suggestion", "questions_removed")},
+                     "optional AI stage: proposals recorded and gated")
+        if log:
+            log(ai.describe(result))
 
     readiness.write_reports(conn, out_dir)
     audit.append(conn, "pipeline", "run.end", firm, None, queues.open_counts(conn), "reports written")

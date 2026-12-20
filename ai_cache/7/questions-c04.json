@@ -1,0 +1,24 @@
+{
+  "kind": "questions",
+  "client": "c04",
+  "request_sha256": "9027a60663e5c9ba8ff3a2590f1361bcbc95f9bb139680a23c05a2437fbe179c",
+  "model": "claude-opus-5-5",
+  "seconds": 2.9,
+  "input_tokens": 1035,
+  "output_tokens": 108,
+  "request": "Client: Bergstrom Builders. Business: general contractor.\n\nQuestions to word:\nQ1\n  payee as cleaned up: WOLVERINE UNIFORM CHELSEA\n  transactions: 1, total -$85.91 (negative is money out)\n    2026-10-27 | WOLVERINE UNIFORM CHELSEA MI | -$85.91\n  current template wording: On Oct 27 you paid $85.91 to 'WOLVERINE UNIFORM CHELSEA'. What was this for?\n  buttons, in order:\n    1. books it to Cost of Goods Sold (materials or goods for resale). Template label: Materials or goods for resale\n    2. books it to Office Supplies (office supplies). Template label: Office supplies\n    3. books it to Owner Draws (a personal purchase or owner draw). Template label: It was personal\n    4. the owner cannot say or it is none of the other buttons; the accountant follows up. Template label: Something else",
+  "response": {
+    "questions": [
+      {
+        "question_id": "Q1",
+        "text": "On Oct 27, $85.91 went to WOLVERINE UNIFORM CHELSEA MI. What was this purchase for?",
+        "option_labels": [
+          "Materials or goods for resale",
+          "Office supplies",
+          "Personal purchase",
+          "Something else / not sure"
+        ]
+      }
+    ]
+  }
+}

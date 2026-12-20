@@ -1,0 +1,193 @@
+{
+  "kind": "questions",
+  "client": "c08",
+  "request_sha256": "a4a1ea42f9e1e61d0a349385d70a05792201e2b4f18a6851dbdd33d99ad53558",
+  "model": "claude-opus-5-5",
+  "seconds": 18.2,
+  "input_tokens": 5649,
+  "output_tokens": 2234,
+  "request": "Client: Greenway Lawn & Landscape. Business: landscaping.\n\nQuestions to word:\nQ1\n  payee as cleaned up: HOME DEPOT\n  transactions: 1, total -$127.68 (negative is money out)\n    2026-10-01 | THE HOME DEPOT | -$127.68\n  current template wording: On Oct 1 you paid $127.68 to 'HOME DEPOT'. Was this materials or goods for resale?\n  buttons, in order:\n    1. books it to Cost of Goods Sold (materials or goods for resale). Template label: Yes\n    2. books it to Office Supplies (office supplies). Template label: No, it was office supplies\n    3. the owner cannot say or it is none of the other buttons; the accountant follows up. Template label: Something else\nQ2\n  payee as cleaned up: WOLVERINE UNIFORM\n  transactions: 1, total -$121.44 (negative is money out)\n    2026-10-01 | RECURRING PAYMENT WOLVERINE UNIFORM #1366 DEXTER MI CARD 4821 | -$121.44\n  current template wording: On Oct 1 you paid $121.44 to 'WOLVERINE UNIFORM'. What was this for?\n  buttons, in order:\n    1. books it to Vehicle Expense (fuel or vehicle costs). Template label: Fuel or vehicle costs\n    2. books it to Office Supplies (office supplies). Template label: Office supplies\n    3. books it to Owner Draws (a personal purchase or owner draw). Template label: It was personal\n    4. the owner cannot say or it is none of the other buttons; the accountant follows up. Template label: Something else\nQ3\n  payee as cleaned up: CHECK\n  transactions: 1, total -$1,943.00 (negative is money out)\n    2026-10-20 | CHECK 3882 | -$1,943.00\n  current template wording: On Oct 20 check 3882 cleared for $1,943.00. What was this for?\n  buttons, in order:\n    1. books it to Vehicle Expense (fuel or vehicle costs). Template label: Fuel or vehicle costs\n    2. books it to Office Supplies (office supplies). Template label: Office supplies\n    3. books it to Owner Draws (a personal purchase or owner draw). Template label: It was personal\n    4. the owner cannot say or it is none of the other buttons; the accountant follows up. Template label: Something else\nQ4\n  payee as cleaned up: HOME DEPOT\n  transactions: 1, total -$180.48 (negative is money out)\n    2026-10-20 | THE HOME DEPOT #7799 | -$180.48\n  current template wording: On Oct 20 you paid $180.48 to 'HOME DEPOT'. Was this materials or goods for resale?\n  buttons, in order:\n    1. books it to Cost of Goods Sold (materials or goods for resale). Template label: Yes\n    2. books it to Office Supplies (office supplies). Template label: No, it was office supplies\n    3. the owner cannot say or it is none of the other buttons; the accountant follows up. Template label: Something else\nQ5\n  payee as cleaned up: CHECK\n  transactions: 1, total -$1,136.00 (negative is money out)\n    2026-10-28 | CHECK 3883 | -$1,136.00\n  current template wording: On Oct 28 check 3883 cleared for $1,136.00. What was this for?\n  buttons, in order:\n    1. books it to Vehicle Expense (fuel or vehicle costs). Template label: Fuel or vehicle costs\n    2. books it to Office Supplies (office supplies). Template label: Office supplies\n    3. books it to Owner Draws (a personal purchase or owner draw). Template label: It was personal\n    4. the owner cannot say or it is none of the other buttons; the accountant follows up. Template label: Something else\nQ6\n  payee as cleaned up: HOME DEPOT\n  transactions: 1, total -$346.87 (negative is money out)\n    2026-10-28 | POS PURCHASE THE HOME DEPOT #1886 DEXTER MI | -$346.87\n  current template wording: On Oct 28 you paid $346.87 to 'HOME DEPOT'. Was this materials or goods for resale?\n  buttons, in order:\n    1. books it to Cost of Goods Sold (materials or goods for resale). Template label: Yes\n    2. books it to Office Supplies (office supplies). Template label: No, it was office supplies\n    3. the owner cannot say or it is none of the other buttons; the accountant follows up. Template label: Something else\nQ7\n  payee as cleaned up: J MILLER CONSULTING\n  transactions: 2, total -$1,956.03 (negative is money out)\n    2026-10-30 | POS PURCHASE J MILLER CONSULTING #7363 CHELSEA MI | -$951.71\n    2026-12-05 | J MILLER CONSULTING #4694 PLYMOUTH MI | -$1,004.32\n  current template wording: You paid 'J MILLER CONSULTING' 2 times between Oct 30 and Dec 5, $1,956.03 in total. What was this for?\n  buttons, in order:\n    1. books it to Vehicle Expense (fuel or vehicle costs). Template label: Fuel or vehicle costs\n    2. books it to Office Supplies (office supplies). Template label: Office supplies\n    3. books it to Owner Draws (a personal purchase or owner draw). Template label: It was personal\n    4. the owner cannot say or it is none of the other buttons; the accountant follows up. Template label: Something else\nQ8\n  payee as cleaned up: HURON POWER EQUIPMENT\n  transactions: 1, total -$939.92 (negative is money out)\n    2026-10-31 | POS PURCHASE HURON POWER EQUIPMENT | -$939.92\n  current template wording: On Oct 31 you paid $939.92 to 'HURON POWER EQUIPMENT'. Was this equipment?\n  buttons, in order:\n    1. books it to Equipment (equipment). Template label: Yes\n    2. books it to Repairs and Maintenance (repairs or maintenance). Template label: No, it was repairs or maintenance\n    3. the owner cannot say or it is none of the other buttons; the accountant follows up. Template label: Something else\nQ9\n  payee as cleaned up: HOME DEPOT\n  transactions: 1, total -$36.84 (negative is money out)\n    2026-11-06 | THE HOME DEPOT #0928 CARD 4821 | -$36.84\n  current template wording: On Nov 6 you paid $36.84 to 'HOME DEPOT'. Was this materials or goods for resale?\n  buttons, in order:\n    1. books it to Cost of Goods Sold (materials or goods for resale). Template label: Yes\n    2. books it to Office Supplies (office supplies). Template label: No, it was office supplies\n    3. the owner cannot say or it is none of the other buttons; the accountant follows up. Template label: Something else\nQ10\n  payee as cleaned up: CHECK\n  transactions: 1, total -$750.00 (negative is money out)\n    2026-11-07 | CHECK 3884 | -$750.00\n  current template wording: On Nov 7 check 3884 cleared for $750.00. What was this for?\n  buttons, in order:\n    1. books it to Vehicle Expense (fuel or vehicle costs). Template label: Fuel or vehicle costs\n    2. books it to Office Supplies (office supplies). Template label: Office supplies\n    3. books it to Owner Draws (a personal purchase or owner draw). Template label: It was personal\n    4. the owner cannot say or it is none of the other buttons; the accountant follows up. Template label: Something else\nQ11\n  payee as cleaned up: NORTHSIDE HARDWARE\n  transactions: 1, total -$30.01 (negative is money out)\n    2026-11-10 | POS PURCHASE NORTHSIDE HARDWARE | -$30.01\n  current template wording: On Nov 10 you paid $30.01 to 'NORTHSIDE HARDWARE'. Was this shop supplies?\n  buttons, in order:\n    1. books it to Shop Supplies (shop supplies). Template label: Yes\n    2. books it to Equipment (equipment). Template label: No, it was equipment\n    3. the owner cannot say or it is none of the other buttons; the accountant follows up. Template label: Something else\nQ12\n  payee as cleaned up: ACME FIRE PROTECTION\n  transactions: 1, total -$153.18 (negative is money out)\n    2026-11-14 | POS PURCHASE ACME FIRE PROTECTION | -$153.18\n  current template wording: On Nov 14 you paid $153.18 to 'ACME FIRE PROTECTION'. What was this for?\n  buttons, in order:\n    1. books it to Vehicle Expense (fuel or vehicle costs). Template label: Fuel or vehicle costs\n    2. books it to Office Supplies (office supplies). Template label: Office supplies\n    3. books it to Owner Draws (a personal purchase or owner draw). Template label: It was personal\n    4. the owner cannot say or it is none of the other buttons; the accountant follows up. Template label: Something else\nQ13\n  payee as cleaned up: HOME DEPOT\n  transactions: 1, total -$54.69 (negative is money out)\n    2026-11-15 | RECURRING PAYMENT THE HOME DEPOT #6083 ANN ARBOR MI CARD 4821 | -$54.69\n  current template wording: On Nov 15 you paid $54.69 to 'HOME DEPOT'. Was this materials or goods for resale?\n  buttons, in order:\n    1. books it to Cost of Goods Sold (materials or goods for resale). Template label: Yes\n    2. books it to Office Supplies (office supplies). Template label: No, it was office supplies\n    3. the owner cannot say or it is none of the other buttons; the accountant follows up. Template label: Something else\nQ14\n  payee as cleaned up: HOME DEPOT\n  transactions: 1, total -$125.69 (negative is money out)\n    2026-11-22 | THE HOME DEPOT #8766 YPSILANTI MI | -$125.69\n  current template wording: On Nov 22 you paid $125.69 to 'HOME DEPOT'. Was this materials or goods for resale?\n  buttons, in order:\n    1. books it to Cost of Goods Sold (materials or goods for resale). Template label: Yes\n    2. books it to Office Supplies (office supplies). Template label: No, it was office supplies\n    3. the owner cannot say or it is none of the other buttons; the accountant follows up. Template label: Something else\nQ15\n  payee as cleaned up: CHECK\n  transactions: 1, total -$260.00 (negative is money out)\n    2026-12-07 | CHECK 3885 | -$260.00\n  current template wording: On Dec 7 check 3885 cleared for $260.00. What was this for?\n  buttons, in order:\n    1. books it to Vehicle Expense (fuel or vehicle costs). Template label: Fuel or vehicle costs\n    2. books it to Office Supplies (office supplies). Template label: Office supplies\n    3. books it to Owner Draws (a personal purchase or owner draw). Template label: It was personal\n    4. the owner cannot say or it is none of the other buttons; the accountant follows up. Template label: Something else\nQ16\n  payee as cleaned up: HOME DEPOT\n  transactions: 1, total -$480.75 (negative is money out)\n    2026-12-12 | THE HOME DEPOT | -$480.75\n  current template wording: On Dec 12 you paid $480.75 to 'HOME DEPOT'. Was this materials or goods for resale?\n  buttons, in order:\n    1. books it to Cost of Goods Sold (materials or goods for resale). Template label: Yes\n    2. books it to Office Supplies (office supplies). Template label: No, it was office supplies\n    3. the owner cannot say or it is none of the other buttons; the accountant follows up. Template label: Something else\nQ17\n  payee as cleaned up: CHECK\n  transactions: 1, total -$692.00 (negative is money out)\n    2026-12-20 | CHECK 3886 | -$692.00\n  current template wording: On Dec 20 check 3886 cleared for $692.00. What was this for?\n  buttons, in order:\n    1. books it to Vehicle Expense (fuel or vehicle costs). Template label: Fuel or vehicle costs\n    2. books it to Office Supplies (office supplies). Template label: Office supplies\n    3. books it to Owner Draws (a personal purchase or owner draw). Template label: It was personal\n    4. the owner cannot say or it is none of the other buttons; the accountant follows up. Template label: Something else\nQ18\n  payee as cleaned up: HURON POWER EQUIPMENT DEXTER\n  transactions: 1, total -$953.56 (negative is money out)\n    2026-12-21 | RECURRING PAYMENT HURON POWER EQUIPMENT DEXTER MI | -$953.56\n  current template wording: On Dec 21 you paid $953.56 to 'HURON POWER EQUIPMENT DEXTER'. Was this equipment?\n  buttons, in order:\n    1. books it to Equipment (equipment). Template label: Yes\n    2. books it to Repairs and Maintenance (repairs or maintenance). Template label: No, it was repairs or maintenance\n    3. the owner cannot say or it is none of the other buttons; the accountant follows up. Template label: Something else\nQ19\n  payee as cleaned up: HOME DEPOT CHELSEA\n  transactions: 1, total -$334.85 (negative is money out)\n    2026-12-25 | THE HOME DEPOT CHELSEA MI CARD 4821 12/25 | -$334.85\n  current template wording: On Dec 25 you paid $334.85 to 'HOME DEPOT CHELSEA'. Was this materials or goods for resale?\n  buttons, in order:\n    1. books it to Cost of Goods Sold (materials or goods for resale). Template label: Yes\n    2. books it to Office Supplies (office supplies). Template label: No, it was office supplies\n    3. the owner cannot say or it is none of the other buttons; the accountant follows up. Template label: Something else",
+  "response": {
+    "questions": [
+      {
+        "question_id": "Q1",
+        "text": "On Oct 1 you paid $127.68 at THE HOME DEPOT. What was this purchase?",
+        "option_labels": [
+          "Materials for jobs or resale",
+          "Office supplies",
+          "Not sure or something else"
+        ]
+      },
+      {
+        "question_id": "Q2",
+        "text": "On Oct 1 a recurring payment of $121.44 went to WOLVERINE UNIFORM (Dexter, MI, card 4821). What was this for?",
+        "option_labels": [
+          "Fuel or vehicle costs",
+          "Office supplies",
+          "Personal purchase",
+          "Not sure or something else"
+        ]
+      },
+      {
+        "question_id": "Q3",
+        "text": "Check 3882 for $1,943.00 cleared on Oct 20. What was this check for?",
+        "option_labels": [
+          "Fuel or vehicle costs",
+          "Office supplies",
+          "Personal purchase",
+          "Not sure or something else"
+        ]
+      },
+      {
+        "question_id": "Q4",
+        "text": "On Oct 20 you paid $180.48 at THE HOME DEPOT #7799. What was this purchase?",
+        "option_labels": [
+          "Materials for jobs or resale",
+          "Office supplies",
+          "Not sure or something else"
+        ]
+      },
+      {
+        "question_id": "Q5",
+        "text": "Check 3883 for $1,136.00 cleared on Oct 28. What was this check for?",
+        "option_labels": [
+          "Fuel or vehicle costs",
+          "Office supplies",
+          "Personal purchase",
+          "Not sure or something else"
+        ]
+      },
+      {
+        "question_id": "Q6",
+        "text": "On Oct 28 you paid $346.87 at THE HOME DEPOT #1886 in Dexter, MI. What was this purchase?",
+        "option_labels": [
+          "Materials for jobs or resale",
+          "Office supplies",
+          "Not sure or something else"
+        ]
+      },
+      {
+        "question_id": "Q7",
+        "text": "You paid J MILLER CONSULTING twice: $951.71 on Oct 30 (Chelsea, MI) and $1,004.32 on Dec 5 (Plymouth, MI), $1,956.03 total. What were these for?",
+        "option_labels": [
+          "Fuel or vehicle costs",
+          "Office supplies",
+          "Personal purchase",
+          "Not sure or something else"
+        ]
+      },
+      {
+        "question_id": "Q8",
+        "text": "On Oct 31 you paid $939.92 at HURON POWER EQUIPMENT. Was this buying equipment, or a repair or service?",
+        "option_labels": [
+          "Buying equipment",
+          "Repair or maintenance",
+          "Not sure or something else"
+        ]
+      },
+      {
+        "question_id": "Q9",
+        "text": "On Nov 6 you paid $36.84 at THE HOME DEPOT #0928 (card 4821). What was this purchase?",
+        "option_labels": [
+          "Materials for jobs or resale",
+          "Office supplies",
+          "Not sure or something else"
+        ]
+      },
+      {
+        "question_id": "Q10",
+        "text": "Check 3884 for $750.00 cleared on Nov 7. What was this check for?",
+        "option_labels": [
+          "Fuel or vehicle costs",
+          "Office supplies",
+          "Personal purchase",
+          "Not sure or something else"
+        ]
+      },
+      {
+        "question_id": "Q11",
+        "text": "On Nov 10 you paid $30.01 at NORTHSIDE HARDWARE. Was this shop supplies or a piece of equipment?",
+        "option_labels": [
+          "Shop supplies",
+          "Equipment",
+          "Not sure or something else"
+        ]
+      },
+      {
+        "question_id": "Q12",
+        "text": "On Nov 14 you paid $153.18 to ACME FIRE PROTECTION. What was this for?",
+        "option_labels": [
+          "Fuel or vehicle costs",
+          "Office supplies",
+          "Personal purchase",
+          "Not sure or something else"
+        ]
+      },
+      {
+        "question_id": "Q13",
+        "text": "On Nov 15 a recurring payment of $54.69 went to THE HOME DEPOT #6083 in Ann Arbor, MI (card 4821). What was this for?",
+        "option_labels": [
+          "Materials for jobs or resale",
+          "Office supplies",
+          "Not sure or something else"
+        ]
+      },
+      {
+        "question_id": "Q14",
+        "text": "On Nov 22 you paid $125.69 at THE HOME DEPOT #8766 in Ypsilanti, MI. What was this purchase?",
+        "option_labels": [
+          "Materials for jobs or resale",
+          "Office supplies",
+          "Not sure or something else"
+        ]
+      },
+      {
+        "question_id": "Q15",
+        "text": "Check 3885 for $260.00 cleared on Dec 7. What was this check for?",
+        "option_labels": [
+          "Fuel or vehicle costs",
+          "Office supplies",
+          "Personal purchase",
+          "Not sure or something else"
+        ]
+      },
+      {
+        "question_id": "Q16",
+        "text": "On Dec 12 you paid $480.75 at THE HOME DEPOT. What was this purchase?",
+        "option_labels": [
+          "Materials for jobs or resale",
+          "Office supplies",
+          "Not sure or something else"
+        ]
+      },
+      {
+        "question_id": "Q17",
+        "text": "Check 3886 for $692.00 cleared on Dec 20. What was this check for?",
+        "option_labels": [
+          "Fuel or vehicle costs",
+          "Office supplies",
+          "Personal purchase",
+          "Not sure or something else"
+        ]
+      },
+      {
+        "question_id": "Q18",
+        "text": "On Dec 21 a recurring payment of $953.56 went to HURON POWER EQUIPMENT in Dexter, MI. Was this buying equipment, or a repair or service?",
+        "option_labels": [
+          "Buying equipment",
+          "Repair or maintenance",
+          "Not sure or something else"
+        ]
+      },
+      {
+        "question_id": "Q19",
+        "text": "On Dec 25 you paid $334.85 at THE HOME DEPOT in Chelsea, MI (card 4821). What was this purchase?",
+        "option_labels": [
+          "Materials for jobs or resale",
+          "Office supplies",
+          "Not sure or something else"
+        ]
+      }
+    ]
+  }
+}

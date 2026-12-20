@@ -11,6 +11,7 @@
     --accent: #2563eb; --accent-soft: #e8f0fe; --btn: #151515; --btn-ink: #ffffff;
     --err: #b42318; --err-soft: #fdecea; --warn: #92600a; --warn-soft: #fdf3d8;
     --ok: #17703f; --ok-soft: #e3f4ea; --chip: #f1f3f6;
+    --ai: #5b34b0; --ai-soft: #f1ebfc; --ai-line: #d9c9f5;
     --sky-a: #c9dcf6; --sky-b: #dfe9f8; --sky-c: #f3f4f6; --cloud: rgba(255,255,255,.75);
     --shadow: 0 1px 2px rgba(16,24,40,.04), 0 8px 24px rgba(16,24,40,.06);
     --sans: "Instrument Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -23,6 +24,7 @@
       --accent: #8ab4ff; --accent-soft: #1c2a44; --btn: #f2f2f2; --btn-ink: #111111;
       --err: #ff9a8f; --err-soft: #3b2220; --warn: #e8bd62; --warn-soft: #382d1a;
       --ok: #7fd3a0; --ok-soft: #1b3226; --chip: #23272e;
+      --ai: #c9b2ff; --ai-soft: #2a2141; --ai-line: #45366b;
       --sky-a: #1b2740; --sky-b: #172033; --sky-c: #0f1114; --cloud: rgba(255,255,255,.05);
       --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
     }
@@ -131,6 +133,21 @@
   details.more[open] > summary { border-bottom: 1px solid var(--line); }
   details.more .panel { border: 0; border-radius: 0; box-shadow: none; }
   details.ev { margin-top: 6px; } details.ev summary { cursor: pointer; font: 500 12px var(--sans); color: var(--accent); }
+  /* Optional AI layer: only rendered when the server sends ai fields. */
+  .aiband { background: var(--panel); border: 1px solid var(--ai-line); border-left: 4px solid var(--ai); border-radius: 20px; padding: 18px 22px; box-shadow: var(--shadow); margin: 0 0 22px; }
+  .aiband .label, .why.ai .label { font: 600 11px var(--sans); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ai); margin-bottom: 4px; }
+  .aiband p { margin: 0; max-width: 68ch; font-family: var(--serif); font-size: 16px; line-height: 1.55; }
+  .aiband ul { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 14px 0 0; padding: 0; }
+  .aiband li { color: var(--muted); font-size: 13.5px; }
+  .aiband li b { color: var(--ink); font-weight: 500; font-size: 20px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; margin-right: 6px; }
+  .airow { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+  .why.ai { background: var(--ai-soft); margin-top: 10px; }
+  .meter.ai i { background: var(--ai); }
+  .pill { display: inline-block; border-radius: 999px; padding: 3px 11px; font-size: 12px; font-weight: 600; }
+  .pill.agree { color: var(--ok); background: var(--ok-soft); } .pill.differ { color: var(--warn); background: var(--warn-soft); }
+  button.ai { background: var(--ai-soft); color: var(--ai); border-color: var(--ai-line); }
+  button.ai:hover { border-color: var(--ai); }
+  .tag { display: block; width: fit-content; margin-top: 12px; font-size: 12px; color: var(--muted); font-family: var(--serif); font-style: italic; }
   .todo { list-style: none; margin: 0; padding: 8px 20px; } .todo li { padding: 9px 0; border-bottom: 1px solid var(--line); } .todo li:last-child { border-bottom: 0; }
 </style>
 </head>
@@ -195,6 +212,26 @@ function card(number, label, sub, tone) { return h("div", {class: "card " + (ton
 function confidence(value) {
   return h("span", {class: "conf", title: "How sure the tool is"}, h("span", {class: "meter"}, h("i", {style: `width:${Math.round(value * 100)}%`})), pct(value) + " sure");
 }
+const isNum = value => typeof value === "number" && isFinite(value);
+const hasAi = item => !!(item && item.ai && typeof item.ai === "object" && item.ai.suggestion_name);
+function aiBand(ai) {
+  if (!ai || !ai.enabled) return null;
+  const fact = (value, label) => isNum(value) ? h("li", null, h("b", null, value), label) : null;
+  const facts = [fact(ai.proposals, "answers proposed"), fact(ai.auto_applied_by_agreement, "applied because both agreed"),
+    fact(ai.sent_to_review_with_suggestion, "waiting for a person, with a suggestion")].filter(Boolean);
+  return h("div", {class: "aiband"}, h("div", {class: "label"}, "Help from an AI model"),
+    h("p", null, "An AI model (Claude) looked at everything the rules could not settle and proposed an answer for each. It only acted alone where it and the rules independently agreed. Everything else is waiting below with its suggestion attached."),
+    facts.length ? h("ul", null, facts) : null);
+}
+function aiSuggestion(ai) {
+  const sure = isNum(ai.confidence) ? Math.max(0, Math.min(1, ai.confidence)) : null;
+  return [
+    h("div", {class: "airow"}, h("span", null, h("strong", null, "Claude suggests: "), ai.suggestion_name),
+      sure === null ? null : h("span", {class: "conf", title: "How sure Claude is"}, h("span", {class: "meter ai"}, h("i", {style: `width:${Math.round(sure * 100)}%`})), pct(sure) + " sure"),
+      ai.agrees_with_rules === true ? h("span", {class: "pill agree"}, "Rules and Claude agree") : null,
+      ai.agrees_with_rules === false ? h("span", {class: "pill differ"}, "Rules and Claude disagree, so a person decides") : null),
+    ai.reason ? h("div", {class: "why ai"}, h("div", {class: "label"}, "Claude\u2019s reasoning"), ai.reason) : null];
+}
 
 async function renderFirm() {
   const firm = await api("/api/firm");
@@ -204,6 +241,7 @@ async function renderFirm() {
     h("h1", null, "Day one after the deal, ", h("span", {class: "em"}, "client by client.")),
     h("p", {class: "muted", style: "margin:0 0 6px;font-weight:500"}, firm.firm),
     h("p", {class: "explain"}, "When one accounting firm buys another, every client\u2019s books have to move to the new system without a single mistake. This tool moves them, finishes the safe parts by itself, and hands a person only what needs a human decision."),
+    aiBand(firm.ai),
     h("div", {class: "cards"},
       card(autoShare, "of the backlog handled automatically", "Unrecorded bank transactions the tool filed by itself, because it was very sure."),
       card(counts["Ready"], "clients ready to move", "Nothing left to check.", "good"),
@@ -236,6 +274,7 @@ function reviewCard(item, clientId) {
       renderClient(clientId, true);
     } catch (error) { toast(error.message); }
   };
+  const ai = hasAi(item) ? item.ai : null;
   const box = h("div", {class: "item"},
     h("span", {class: "chip"}, kindLabel(item.kind)),
     item.siblings > 1 ? h("span", {class: "chip", style: "margin-left:6px"}, `${item.siblings} transactions from this payee`) : null,
@@ -243,8 +282,10 @@ function reviewCard(item, clientId) {
     h("div", null, h("strong", null, "The tool suggests: "), item.suggestion_name, " ", confidence(item.confidence)),
     h("div", {class: "why"}, h("div", {class: "label"}, "Why"), item.reason,
       h("details", {class: "ev"}, h("summary", null, "Show where this comes from"), h("div", {class: "evidence"}, item.evidence.join("  |  ")))),
+    ai ? aiSuggestion(ai) : null,
     h("div", {class: "actions"},
       item.can_approve ? h("button", {class: "primary", onclick: () => act("approve", null)}, item.approve_label) : null,
+      ai ? h("button", {class: "ai", onclick: () => act("approve_ai", null)}, "Use Claude\u2019s answer") : null,
       item.can_change ? picker : null,
       item.can_change ? h("button", {onclick: () => picker.value ? act("change", Number(picker.value)) : toast("Pick a category first.")}, "Apply change") : null,
       item.can_dismiss ? h("button", {onclick: () => act("dismiss", null)}, "Dismiss") : null,
@@ -265,7 +306,8 @@ function questionCard(question, clientId) {
     question.transactions > 1 ? h("span", {class: "chip"}, `One answer settles ${question.transactions} transactions`) : null,
     h("h3", null, question.text),
     h("div", {class: "actions"}, question.options.map((option, index) =>
-      h("button", {class: index === 0 ? "primary" : "", onclick: () => answer(index)}, option.label))));
+      h("button", {class: index === 0 ? "primary" : "", onclick: () => answer(index)}, option.label))),
+    question.ai_worded === true ? h("span", {class: "tag"}, "worded by Claude") : null);
   return box;
 }
 
@@ -289,6 +331,7 @@ async function renderClient(id, keepScroll) {
   app.classList.toggle("quiet", !!keepScroll);
   const data = await api(`/api/clients/${id}`);
   const c = data.client;
+  const aiCount = data.review.filter(hasAi).length;
   const mappingRows = data.mappings.map(m => h("tr", null,
     h("td", null, [m.number, m.name].filter(Boolean).join(" ")), h("td", null, h("span", {class: "chip"}, m.legacy_type || "none")),
     h("td", null, `${m.std_code} ${m.std_name}`), h("td", null, confidence(m.confidence)),
@@ -296,7 +339,7 @@ async function renderClient(id, keepScroll) {
   show(
     h("p", null, h("a", {class: "back", href: "#/"}, "\u2190 All clients")),
     h("h1", null, c.name, " ", h("span", {class: statusClass(c.status), style: "font-size:13px;margin-left:8px"}, plainStatus(c))),
-    h("p", {class: "lede"}, `A ${c.industry}. ` + (c.decisions_total ? `The tool filed ${c.auto_handled} of ${c.decisions_total} unrecorded bank transactions by itself. ` : "") + `What is left: ${c.open_review} for the accountant and ${data.questions.length} for the client.`),
+    h("p", {class: "lede"}, `A ${c.industry}. ` + (c.decisions_total ? `The tool filed ${c.auto_handled} of ${c.decisions_total} unrecorded bank transactions by itself. ` : "") + `What is left: ${c.open_review} for the accountant and ${data.questions.length} for the client.` + (aiCount ? ` Claude has attached a suggestion to ${aiCount} of them.` : "")),
     h("div", {class: "tabs", role: "navigation", "aria-label": "Sections"},
       h("a", {href: "#", onclick: jump("s-review")}, "For the accountant", h("b", null, c.open_review)),
       h("a", {href: "#", onclick: jump("s-questions")}, "For the client", h("b", null, data.questions.length)),

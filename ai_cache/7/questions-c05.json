@@ -1,0 +1,33 @@
+{
+  "kind": "questions",
+  "client": "c05",
+  "request_sha256": "91467b72f173d3415af1a9538841c675eb4cfe137dbde34197a2056a1841a124",
+  "model": "claude-opus-5-5",
+  "seconds": 3.5,
+  "input_tokens": 1247,
+  "output_tokens": 197,
+  "request": "Client: Indigo Thread Studio. Business: textile studio.\n\nQuestions to word:\nQ1\n  payee as cleaned up: CHECK\n  transactions: 1, total -$1,273.00 (negative is money out)\n    2026-05-09 | CHECK 2638 | -$1,273.00\n  current template wording: On May 9 check 2638 cleared for $1,273.00. What was this for?\n  buttons, in order:\n    1. books it to Cost of Goods Sold (materials or goods for resale). Template label: Materials or goods for resale\n    2. books it to Office Supplies (office supplies). Template label: Office supplies\n    3. books it to Owner Draws (a personal purchase or owner draw). Template label: It was personal\n    4. the owner cannot say or it is none of the other buttons; the accountant follows up. Template label: Something else\nQ2\n  payee as cleaned up: KERRYTOWN CAFE\n  transactions: 1, total -$30.39 (negative is money out)\n    2026-06-18 | KERRYTOWN CAFE #9935 PLYMOUTH MI | -$30.39\n  current template wording: On Jun 18 you paid $30.39 to 'KERRYTOWN CAFE'. Was this a business meal?\n  buttons, in order:\n    1. books it to Meals (a business meal). Template label: Yes\n    2. books it to Owner Draws (a personal purchase or owner draw). Template label: No, it was a personal purchase or owner draw\n    3. the owner cannot say or it is none of the other buttons; the accountant follows up. Template label: Something else",
+  "response": {
+    "questions": [
+      {
+        "question_id": "Q1",
+        "text": "Check 2638 for $1,273.00 cleared on May 9, 2026. What was it for?",
+        "option_labels": [
+          "Materials or goods for resale",
+          "Office supplies",
+          "Personal or owner draw",
+          "Something else / not sure"
+        ]
+      },
+      {
+        "question_id": "Q2",
+        "text": "On June 18, 2026 you paid $30.39 at KERRYTOWN CAFE #9935 in Plymouth, MI. Was this a business meal or personal?",
+        "option_labels": [
+          "Business meal",
+          "Personal or owner draw",
+          "Something else / not sure"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "kind": "categorize",
+  "client": "c10",
+  "request_sha256": "a975b32229f287a2657188fe2b630f4fa155254d55ad5a58c0b42de57b501aa1",
+  "model": "claude-opus-5-5",
+  "seconds": 5.0,
+  "input_tokens": 3220,
+  "output_tokens": 406,
+  "request": "Client: Huron Valley Veterinary. Business: veterinary clinic.\n\nStandard chart of accounts (code | name | type | in plain words):\n  1000 | Checking | asset | a transfer from your checking account\n  1010 | Savings | asset | a transfer to or from savings\n  1100 | Accounts Receivable | asset | a customer invoice\n  1200 | Inventory | asset | inventory\n  1300 | Prepaid Expenses | asset | a prepayment\n  1500 | Equipment | asset | equipment\n  1510 | Vehicles | asset | a vehicle purchase\n  1590 | Accumulated Depreciation | asset | depreciation\n  2000 | Accounts Payable | liability | a vendor bill\n  2100 | Credit Card Payable | liability | a credit card payment\n  2200 | Payroll Liabilities | liability | payroll withholding\n  2300 | Sales Tax Payable | liability | a sales tax payment\n  2400 | Customer Deposits | liability | a customer deposit\n  2500 | Loan Payable | liability | a loan payment\n  3000 | Owner Equity | equity | money you put into the business\n  3100 | Owner Draws | equity | a personal purchase or owner draw\n  3200 | Retained Earnings | equity | retained earnings\n  3900 | Opening Balance Equity | equity | an opening balance\n  4000 | Sales Revenue | income | sales income\n  4100 | Service Revenue | income | income for services\n  4900 | Other Income | income | other income\n  4910 | Interest Income | income | bank interest\n  5000 | Cost of Goods Sold | cogs | materials or goods for resale\n  5100 | Subcontractors | cogs | subcontracted work\n  6000 | Advertising | expense | advertising\n  6050 | Merchant Fees | expense | card processing fees\n  6100 | Bank Fees | expense | a bank fee\n  6150 | Dues and Subscriptions | expense | a membership or subscription\n  6200 | Vehicle Expense | expense | fuel or vehicle costs\n  6250 | Insurance | expense | insurance\n  6300 | Interest Expense | expense | loan interest\n  6350 | Professional Fees | expense | accounting or legal fees\n  6400 | Meals | expense | a business meal\n  6450 | Office Supplies | expense | office supplies\n  6500 | Wages | expense | payroll\n  6510 | Payroll Taxes | expense | payroll taxes\n  6550 | Rent | expense | rent\n  6600 | Repairs and Maintenance | expense | repairs or maintenance\n  6650 | Shop Supplies | expense | shop supplies\n  6700 | Software | expense | software\n  6750 | Telephone and Internet | expense | phone or internet service\n  6800 | Travel | expense | business travel\n  6850 | Utilities | expense | utilities\n  6900 | Taxes and Licenses | expense | a license, permit or tax\n  6990 | Miscellaneous Expense | expense | a miscellaneous expense\n  7000 | Depreciation Expense | expense | depreciation\n  9000 | Ask My Accountant | expense | something for your accountant to look at\n\nAccounts this client's existing books use most, by number of bank transactions: Service Revenue (4100) x80, Cost of Goods Sold (5000) x69, Office Supplies (6450) x42, Subcontractors (5100) x35, Wages (6500) x26, Payroll Taxes (6510) x25, Checking (1000) x24, Vehicle Expense (6200) x24, Telephone and Internet (6750) x24, Owner Draws (3100) x23, Repairs and Maintenance (6600) x19, Shop Supplies (6650) x19\n\nAmounts are signed: negative is money leaving the account (or a card charge), positive is money coming in (or a card refund or payment).\n\nStatement lines with no ledger entry:\nL1\n  date: 2026-03-07\n  account: Corporate Card (card)\n  description: NORTHSIDE HARDWARE #8752 CHELSEA MI\n  payee after cleanup: NORTHSIDE HARDWARE\n  amount: -$117.69\n  this client's past bookings of this payee: none\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: none\nL2\n  date: 2026-07-11\n  account: Corporate Card (card)\n  description: POS PURCHASE AMAZON MKTPLACE #5538\n  payee after cleanup: AMAZON MARKETPLACE\n  amount: -$349.28\n  this client's past bookings of this payee: Office Supplies (6450) x9, Shop Supplies (6650) x6, Equipment (1500) x3, Owner Draws (3100) x3\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: auto repair shop: Office Supplies (6450) x12, Owner Draws (3100) x5; dental practice: Office Supplies (6450) x14, Owner Draws (3100) x6; bakery: Office Supplies (6450) x9, Shop Supplies (6650) x7; general contractor: Office Supplies (6450) x8, Shop Supplies (6650) x6; textile studio: Office Supplies (6450) x16, Equipment (1500) x5; small manufacturer: Office Supplies (6450) x12, Equipment (1500) x4\nL3\n  date: 2026-10-02\n  account: Corporate Card (card)\n  description: POS PURCHASE J MILLER CONSULTING #5921 DEXTER MI CARD 4821\n  payee after cleanup: J MILLER CONSULTING\n  amount: -$880.04\n  this client's past bookings of this payee: none\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: none\nL4\n  date: 2026-11-20\n  account: Corporate Card (card)\n  description: RECURRING PAYMENT LAKELAND TOWING #9907\n  payee after cleanup: LAKELAND TOWING\n  amount: -$169.98\n  this client's past bookings of this payee: none\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: none",
+  "response": {
+    "decisions": [
+      {
+        "line_id": "L1",
+        "account_code": 6600,
+        "confidence": 0.45,
+        "reason": "Hardware store purchase with no prior bookings by this client or other clients; for a vet clinic this is most likely repair/maintenance items, but it could also be shop supplies or personal, so it needs a look."
+      },
+      {
+        "line_id": "L2",
+        "account_code": 6450,
+        "confidence": 0.5,
+        "reason": "This client has booked Amazon Marketplace mostly to Office Supplies (9 times), but also to Shop Supplies (6), Equipment (3) and Owner Draws (3), so this $349.28 order could easily belong elsewhere."
+      },
+      {
+        "line_id": "L3",
+        "account_code": 6350,
+        "confidence": 0.35,
+        "reason": "A consulting firm nobody in the books has seen before; it could be professional advice (Professional Fees) or contracted work (Subcontractors, which this client uses often), so the accountant should confirm what the service was."
+      },
+      {
+        "line_id": "L4",
+        "account_code": 6200,
+        "confidence": 0.4,
+        "reason": "A towing company with no history at this client or others; towing is usually a vehicle cost, but a recurring towing charge is unusual for a vet clinic and could be personal, so it needs review."
+      }
+    ]
+  }
+}

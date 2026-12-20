@@ -1,4 +1,4 @@
-"""Command line interface: synth, run, evaluate, serve, review, audit verify, demo."""
+"""Command line interface: synth, run, ai, evaluate, serve, review, audit verify, demo."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import sqlite3
 from pathlib import Path
 from typing import Callable
 
-from . import audit, evaluate, learn, pipeline, readiness, server, store, synth
+from . import ai, audit, evaluate, learn, pipeline, readiness, server, store, synth
 from .coa import name_of
 
 DEFAULT_RUN = Path("runs") / "demo"
@@ -31,10 +31,25 @@ def cmd_synth(args: argparse.Namespace) -> int:
 
 def cmd_run(args: argparse.Namespace) -> int:
     """Run the pipeline and print each client's readiness."""
-    db_path = pipeline.run(args.run / "input", args.run / "out", args.threshold)
+    db_path = pipeline.run(args.run / "input", args.run / "out", args.threshold, ai_stage=args.ai,
+                           ai_offline=args.offline, log=print)
     conn = store.connect(db_path)
     print(readiness.text_summary(readiness.firm_summary(conn)))
     print(f"\nReport: {args.run / 'out' / 'report.html'}")
+    return 0
+
+
+def cmd_ai(args: argparse.Namespace) -> int:
+    """Run the optional AI stage on an existing run: Claude proposes, the gate decides, the rest waits for a person."""
+    conn = _db(args.run)
+    result = ai.run_stage(conn, offline=args.offline, log=print)
+    audit.append(conn, "pipeline", "ai.stage", store.get_meta(conn, "firm", "Acquired firm"), None,
+                 {k: result[k] for k in ("model", "proposals", "auto_applied_by_agreement",
+                                         "sent_to_review_with_suggestion", "questions_removed")},
+                 "optional AI stage: proposals recorded and gated")
+    conn.commit()
+    readiness.write_reports(conn, args.run / "out")
+    print(ai.describe(result))
     return 0
 
 
@@ -83,15 +98,24 @@ def cmd_review(args: argparse.Namespace) -> int:
         params: tuple = ()
         if args.client:
             query, params = query + " AND client_id = ?", (args.client,)
-        for row in conn.execute(query + " ORDER BY weight DESC, confidence DESC, id LIMIT ?", params + (args.limit,)):
+        rows = conn.execute(query + " ORDER BY weight DESC, confidence DESC, id LIMIT ?", params + (args.limit,)).fetchall()
+        for row in rows:
             print(f"#{row['id']:<5} {row['client_id']} {row['kind']:<19} {row['confidence']:.2f}  {row['title']}"
                   f"  -> {name_of(row['suggestion'])}")
             print(f"       why: {row['reason']}")
+            proposal = ai.proposal_for(conn, row)
+            if proposal:
+                print(f"       claude ({proposal['confidence']:.2f}): {proposal['suggestion_name']}. {proposal['reason']}")
         return 0
     if args.id is None:
-        raise SystemExit("review approve/change/dismiss needs an item id")
+        raise SystemExit("review approve/approve-ai/change/dismiss needs an item id")
     try:
-        result = learn.resolve_review(conn, args.id, args.action, args.code, actor="reviewer-cli", scope=args.scope)
+        if args.action == "approve-ai":
+            result = ai.approve_ai(conn, args.id, actor="reviewer-cli", scope=args.scope)
+        else:
+            result = learn.resolve_review(conn, args.id, args.action, args.code, actor="reviewer-cli", scope=args.scope)
+            ai.apply_wordings(conn)
+            conn.commit()
     except ValueError as error:
         raise SystemExit(str(error)) from error
     readiness.write_reports(conn, args.run / "out")
@@ -118,11 +142,16 @@ def build_parser() -> argparse.ArgumentParser:
     demo.add_argument("--seed", type=int, default=7)
     for command in (run, demo):
         command.add_argument("--threshold", type=float, default=0.80, help="auto-accept confidence (default 0.80)")
+        command.add_argument("--ai", action="store_true", help="also run the optional AI stage (Claude proposes, "
+                             "a gate and a person decide)")
+    stage = add("ai", cmd_ai, "run the optional AI stage on an existing run")
+    for command in (run, demo, stage):
+        command.add_argument("--offline", action="store_true", help="AI stage: use cached answers only, never the network")
     add("evaluate", cmd_evaluate, "score the run against <run>/truth")
     add("serve", cmd_serve, "start the local review app").add_argument("--port", type=int, default=8765)
     add("audit", cmd_audit, "audit log tools").add_argument("action", choices=["verify"])
     review = add("review", cmd_review, "list or resolve review items from the terminal")
-    review.add_argument("action", choices=["list", "approve", "change", "dismiss"])
+    review.add_argument("action", choices=["list", "approve", "approve-ai", "change", "dismiss"])
     review.add_argument("id", type=int, nargs="?")
     review.add_argument("--code", type=int, help="standard account code for 'change'")
     review.add_argument("--scope", choices=["payee", "item"], help="apply to the whole payee or this item only")

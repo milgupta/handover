@@ -1,0 +1,33 @@
+{
+  "kind": "questions",
+  "client": "c07",
+  "request_sha256": "70d6dfe4b4522c4134d13934b08f02cf76e23f57ffd78fed9493284f42a4935b",
+  "model": "claude-opus-5-5",
+  "seconds": 3.3,
+  "input_tokens": 1256,
+  "output_tokens": 184,
+  "request": "Client: Casa Lupita. Business: restaurant.\n\nQuestions to word:\nQ1\n  payee as cleaned up: AMAZON MARKETPLACE\n  transactions: 1, total -$114.73 (negative is money out)\n    2026-05-05 | AMAZON MKTPLACE #5215 | -$114.73\n  current template wording: On May 5 you paid $114.73 to 'AMAZON MARKETPLACE'. Was this office supplies?\n  buttons, in order:\n    1. books it to Office Supplies (office supplies). Template label: Yes\n    2. books it to Equipment (equipment). Template label: No, it was equipment\n    3. the owner cannot say or it is none of the other buttons; the accountant follows up. Template label: Something else\nQ2\n  payee as cleaned up: RIVERBEND SUPPLY\n  transactions: 1, total -$111.10 (negative is money out)\n    2026-09-23 | RECURRING PAYMENT RIVERBEND SUPPLY #3921 | -$111.10\n  current template wording: On Sep 23 you paid $111.10 to 'RIVERBEND SUPPLY'. What was this for?\n  buttons, in order:\n    1. books it to Cost of Goods Sold (materials or goods for resale). Template label: Materials or goods for resale\n    2. books it to Office Supplies (office supplies). Template label: Office supplies\n    3. books it to Owner Draws (a personal purchase or owner draw). Template label: It was personal\n    4. the owner cannot say or it is none of the other buttons; the accountant follows up. Template label: Something else",
+  "response": {
+    "questions": [
+      {
+        "question_id": "Q1",
+        "text": "On May 5, $114.73 went to AMAZON MKTPLACE #5215. What did you buy?",
+        "option_labels": [
+          "Office supplies",
+          "Equipment",
+          "Something else / not sure"
+        ]
+      },
+      {
+        "question_id": "Q2",
+        "text": "On Sep 23, $111.10 went to RIVERBEND SUPPLY as a recurring payment. What was it for?",
+        "option_labels": [
+          "Food or ingredients for the restaurant",
+          "Office supplies",
+          "Personal purchase",
+          "Something else / not sure"
+        ]
+      }
+    ]
+  }
+}

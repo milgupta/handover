@@ -1,0 +1,202 @@
+Kowalski Auto Repair - General Ledger Detail,,,,,,,
+
+Posted,Voucher,GL Account,Narrative,Value,DC,Running Bal,Clerk
+01.01.2026,V00001,1010 · Operating Account,Packard Road Properties,"3,200.00",CR,"-3,200.00",JT
+01.01.2026,V00001,6120 · Rent Expense,Packard Road Properties,"3,200.00",DR,0.00,MK
+01.01.2026,V00002,1010 · Operating Account,CardPoint deposit,"7,525.22",DR,"7,525.22",MK
+01.01.2026,V00002,4010 · Service Revenue,CardPoint deposit,"7,525.22",CR,0.00,JT
+01.01.2026,V00003,1010 · Operating Account,CardPoint deposit,"6,869.62",DR,"6,869.62",MK
+01.01.2026,V00003,4010 · Service Revenue,CardPoint deposit,"6,869.62",CR,0.00,MK
+02.01.2026,V00004,2010 · Corporate Card,Amazon,260.23,CR,-260.23,JT
+02.01.2026,V00004,6090 · Office Supplies,Amazon,260.23,DR,0.00,MK
+03.01.2026,V00005,1010 · Operating Account,CardPoint deposit,"7,141.73",DR,"7,141.73",MK
+03.01.2026,V00005,4010 · Service Revenue,CardPoint deposit,"7,141.73",CR,0.00,JT
+03.01.2026,V00006,2010 · Corporate Card,Google Ads,109.44,CR,-109.44,MK
+03.01.2026,V00006,6010 · Advertising & Promotion,Google Ads,109.44,DR,0.00,MK
+04.01.2026,V00007,2010 · Corporate Card,Amazon,166.12,CR,-166.12,JT
+04.01.2026,V00007,6090 · Office Supplies,Amazon,166.12,DR,0.00,MK
+04.01.2026,V00008,2010 · Corporate Card,Grainger,362.47,CR,-362.47,MK
+04.01.2026,V00008,6140 · General Expense,Grainger,362.47,DR,0.00,JT
+05.01.2026,V00009,1010 · Operating Account,Card payment,"1,859.86",CR,"-1,859.86",MK
+05.01.2026,V00009,2010 · Corporate Card,Card payment,"1,859.86",DR,0.00,MK
+06.01.2026,V00010,2010 · Corporate Card,Speedway,47.06,CR,-47.06,JT
+06.01.2026,V00010,6050 · Auto Exp,Speedway,47.06,DR,0.00,MK
+07.01.2026,V00011,1010 · Operating Account,Hartland Mutual,725.75,CR,-725.75,MK
+07.01.2026,V00011,6060 · Insurance Expense,Hartland Mutual,725.75,DR,0.00,JT
+07.01.2026,V00012,2010 · Corporate Card,Staples,136.53,CR,-136.53,MK
+07.01.2026,V00012,6090 · Office Supplies,Staples,136.53,DR,0.00,MK
+07.01.2026,V00013,1010 · Operating Account,Great Lakes Parts Supply,401.51,CR,-401.51,JT
+07.01.2026,V00013,5010 · Cost of Goods Sold,Great Lakes Parts Supply,401.51,DR,0.00,MK
+07.01.2026,V00014,1010 · Operating Account,Great Lakes Parts Supply,"1,341.55",CR,"-1,341.55",MK
+07.01.2026,V00014,5010 · Cost of Goods Sold,Great Lakes Parts Supply,"1,341.55",DR,0.00,JT
+09.01.2026,V00015,1010 · Operating Account,NAPA Auto Parts,347.50,CR,-347.50,MK
+09.01.2026,V00015,5010 · Cost of Goods Sold,NAPA Auto Parts,347.50,DR,0.00,MK
+09.01.2026,V00016,1010 · Operating Account,PayWell Payroll,"5,121.84",CR,"-5,121.84",JT
+09.01.2026,V00016,6100 · Salaries & Wages,PayWell Payroll,"5,121.84",DR,0.00,MK
+09.01.2026,V00017,1010 · Operating Account,PayWell Tax,"1,126.80",CR,"-1,126.80",MK
+09.01.2026,V00017,6110 · Payroll Tax Expense,PayWell Tax,"1,126.80",DR,0.00,JT
+10.01.2026,V00018,1010 · Operating Account,DTE Energy,216.33,CR,-216.33,MK
+10.01.2026,V00018,6180 · Utilities,DTE Energy,216.33,DR,0.00,MK
+10.01.2026,V00019,1010 · Operating Account,Owner draw,"4,800.00",CR,"-4,800.00",JT
+10.01.2026,V00019,3020 · Owner's Draw,Owner draw,"4,800.00",DR,0.00,MK
+13.01.2026,V00020,1010 · Operating Account,CardPoint fees,188.71,CR,-188.71,MK
+13.01.2026,V00020,6020 · Merchant Account Fees,CardPoint fees,188.71,DR,0.00,JT
+13.01.2026,V00021,1010 · Operating Account,NAPA Auto Parts,778.98,CR,-778.98,MK
+13.01.2026,V00021,5010 · Cost of Goods Sold,NAPA Auto Parts,778.98,DR,0.00,MK
+13.01.2026,V00022,2010 · Corporate Card,Costco Wholesale,394.88,CR,-394.88,JT
+13.01.2026,V00022,6150 · Shop Supplies,Costco Wholesale,394.88,DR,0.00,MK
+15.01.2026,V00023,2010 · Corporate Card,USPS,26.09,CR,-26.09,MK
+15.01.2026,V00023,6090 · Office Supplies,USPS,26.09,DR,0.00,JT
+15.01.2026,V00024,1010 · Operating Account,First Lakes Bank,510.00,CR,-510.00,MK
+15.01.2026,V00024,2020 · Note Payable - Bank,First Lakes Bank,510.00,DR,0.00,MK
+15.01.2026,V00025,1010 · Operating Account,Owner draw,"3,700.00",CR,"-3,700.00",JT
+15.01.2026,V00025,3020 · Owner's Draw,Owner draw,"3,700.00",DR,0.00,MK
+16.01.2026,V00026,1010 · Operating Account,R. Alvarez Handyman,"2,375.00",CR,"-2,375.00",MK
+16.01.2026,V00026,6130 · Repairs & Maintenance,R. Alvarez Handyman,"2,375.00",DR,0.00,JT
+20.01.2026,V00027,2010 · Corporate Card,Snap-on Tools,383.65,CR,-383.65,MK
+20.01.2026,V00027,6150 · Shop Supplies,Snap-on Tools,383.65,DR,0.00,MK
+20.01.2026,V00028,2010 · Corporate Card,Shell,48.87,CR,-48.87,JT
+20.01.2026,V00028,6050 · Auto Exp,Shell,48.87,DR,0.00,MK
+21.01.2026,V00029,1010 · Operating Account,CardPoint deposit,"6,567.55",DR,"6,567.55",MK
+21.01.2026,V00029,4010 · Service Revenue,CardPoint deposit,"6,567.55",CR,0.00,JT
+23.01.2026,V00030,1010 · Operating Account,PayWell Payroll,"5,038.42",CR,"-5,038.42",MK
+23.01.2026,V00030,6100 · Salaries & Wages,PayWell Payroll,"5,038.42",DR,0.00,MK
+23.01.2026,V00031,1010 · Operating Account,PayWell Tax,"1,108.45",CR,"-1,108.45",JT
+23.01.2026,V00031,6110 · Payroll Tax Expense,PayWell Tax,"1,108.45",DR,0.00,MK
+23.01.2026,V00032,1010 · Operating Account,CardPoint deposit,"6,009.99",DR,"6,009.99",MK
+23.01.2026,V00032,4010 · Service Revenue,CardPoint deposit,"6,009.99",CR,0.00,JT
+,,Total January 2026,,"68,890.15",,,
+
+01.02.2026,V00049,1010 · Operating Account,Great Lakes Parts Supply,481.43,CR,-481.43,MK
+01.02.2026,V00049,5010 · Cost of Goods Sold,Great Lakes Parts Supply,481.43,DR,0.00,MK
+01.02.2026,V00050,1010 · Operating Account,Packard Road Properties,"3,200.00",CR,"-3,200.00",JT
+01.02.2026,V00050,6120 · Rent Expense,Packard Road Properties,"3,200.00",DR,0.00,MK
+01.02.2026,V00051,1010 · Operating Account,K. Brandt contract labor,"2,337.00",CR,"-2,337.00",MK
+01.02.2026,V00051,5020 · Subcontractor Expense,K. Brandt contract labor,"2,337.00",DR,0.00,JT
+01.02.2026,V00052,1010 · Operating Account,CardPoint deposit,"8,594.17",DR,"8,594.17",MK
+01.02.2026,V00052,4010 · Service Revenue,CardPoint deposit,"8,594.17",CR,0.00,MK
+02.02.2026,V00053,1010 · Operating Account,NAPA Auto Parts,891.14,CR,-891.14,JT
+02.02.2026,V00053,5010 · Cost of Goods Sold,NAPA Auto Parts,891.14,DR,0.00,MK
+03.02.2026,V00054,1010 · Operating Account,Comcast Business,178.42,CR,-178.42,MK
+03.02.2026,V00054,6170 · Telephone & Internet,Comcast Business,178.42,DR,0.00,JT
+03.02.2026,V00055,1010 · Operating Account,NAPA Auto Parts,126.61,CR,-126.61,MK
+03.02.2026,V00055,5010 · Cost of Goods Sold,NAPA Auto Parts,126.61,DR,0.00,MK
+03.02.2026,V00056,1010 · Operating Account,CardPoint deposit,"5,256.86",DR,"5,256.86",JT
+03.02.2026,V00056,4010 · Service Revenue,CardPoint deposit,"5,256.86",CR,0.00,MK
+04.02.2026,V00057,2010 · Corporate Card,Blue Heron Cafe,57.60,CR,-57.60,MK
+04.02.2026,V00057,6080 · Meals & Entertainment,Blue Heron Cafe,57.60,DR,0.00,JT
+05.02.2026,V00058,1010 · Operating Account,Card payment,"2,403.91",CR,"-2,403.91",MK
+05.02.2026,V00058,2010 · Corporate Card,Card payment,"2,403.91",DR,0.00,MK
+05.02.2026,V00059,1010 · Operating Account,CardPoint deposit,"5,827.11",DR,"5,827.11",JT
+05.02.2026,V00059,4010 · Service Revenue,CardPoint deposit,"5,827.11",CR,0.00,MK
+06.02.2026,V00060,2010 · Corporate Card,Costco Wholesale,413.50,CR,-413.50,MK
+06.02.2026,V00060,6090 · Office Supplies,Costco Wholesale,413.50,DR,0.00,JT
+06.02.2026,V00061,1010 · Operating Account,PayWell Payroll,"5,343.49",CR,"-5,343.49",MK
+06.02.2026,V00061,6100 · Salaries & Wages,PayWell Payroll,"5,343.49",DR,0.00,MK
+06.02.2026,V00062,1010 · Operating Account,PayWell Tax,"1,175.56",CR,"-1,175.56",JT
+06.02.2026,V00062,6110 · Payroll Tax Expense,PayWell Tax,"1,175.56",DR,0.00,MK
+07.02.2026,V00063,2010 · Corporate Card,Snap-on Tools,212.05,CR,-212.05,MK
+07.02.2026,V00063,6150 · Shop Supplies,Snap-on Tools,212.05,DR,0.00,JT
+09.02.2026,V00064,1010 · Operating Account,NAPA Auto Parts,786.69,CR,-786.69,MK
+09.02.2026,V00064,5010 · Cost of Goods Sold,NAPA Auto Parts,786.69,DR,0.00,MK
+09.02.2026,V00065,1010 · Operating Account,CardPoint deposit,"6,711.77",DR,"6,711.77",JT
+09.02.2026,V00065,4010 · Service Revenue,CardPoint deposit,"6,711.77",CR,0.00,MK
+09.02.2026,V00066,2010 · Corporate Card,Grainger,368.17,CR,-368.17,MK
+09.02.2026,V00066,6140 · General Expense,Grainger,368.17,DR,0.00,JT
+10.02.2026,V00067,1010 · Operating Account,Great Lakes Parts Supply,"1,151.26",CR,"-1,151.26",MK
+10.02.2026,V00067,5010 · Cost of Goods Sold,Great Lakes Parts Supply,"1,151.26",DR,0.00,MK
+10.02.2026,V00068,1010 · Operating Account,CardPoint deposit,"6,077.60",DR,"6,077.60",JT
+10.02.2026,V00068,4010 · Service Revenue,CardPoint deposit,"6,077.60",CR,0.00,MK
+12.02.2026,V00069,2010 · Corporate Card,Google Workspace,57.99,CR,-57.99,MK
+12.02.2026,V00069,6160 · Computer & Software,Google Workspace,57.99,DR,0.00,JT
+12.02.2026,V00070,1010 · Operating Account,Owner draw,"2,600.00",CR,"-2,600.00",MK
+12.02.2026,V00070,3020 · Owner's Draw,Owner draw,"2,600.00",DR,0.00,MK
+15.02.2026,V00071,1010 · Operating Account,First Lakes Bank,510.00,CR,-510.00,JT
+15.02.2026,V00071,2020 · Note Payable - Bank,First Lakes Bank,510.00,DR,0.00,MK
+16.02.2026,V00072,1010 · Operating Account,Hartland Mutual,327.08,CR,-327.08,MK
+16.02.2026,V00072,6060 · Insurance Expense,Hartland Mutual,327.08,DR,0.00,JT
+16.02.2026,V00073,1010 · Operating Account,Harbor & Pine CPAs,350.00,CR,-350.00,MK
+16.02.2026,V00073,6070 · Professional Fees,Harbor & Pine CPAs,350.00,DR,0.00,MK
+18.02.2026,V00074,2010 · Corporate Card,Staples,144.46,CR,-144.46,JT
+18.02.2026,V00074,6090 · Office Supplies,Staples,144.46,DR,0.00,MK
+18.02.2026,V00075,2010 · Corporate Card,Speedway,35.41,CR,-35.41,MK
+18.02.2026,V00075,6050 · Auto Exp,Speedway,35.41,DR,0.00,JT
+18.02.2026,V00076,1010 · Operating Account,Great Lakes Parts Supply,"1,099.84",CR,"-1,099.84",MK
+18.02.2026,V00076,5010 · Cost of Goods Sold,Great Lakes Parts Supply,"1,099.84",DR,0.00,MK
+19.02.2026,V00077,1010 · Operating Account,Tom's Snow Removal,"2,237.00",CR,"-2,237.00",JT
+19.02.2026,V00077,6130 · Repairs & Maintenance,Tom's Snow Removal,"2,237.00",DR,0.00,MK
+20.02.2026,V00078,2010 · Corporate Card,Amazon,347.43,CR,-347.43,MK
+20.02.2026,V00078,3020 · Owner's Draw,Amazon,347.43,DR,0.00,JT
+20.02.2026,V00079,1010 · Operating Account,PayWell Payroll,"5,342.13",CR,"-5,342.13",MK
+20.02.2026,V00079,6100 · Salaries & Wages,PayWell Payroll,"5,342.13",DR,0.00,MK
+20.02.2026,V00080,1010 · Operating Account,PayWell Tax,"1,175.26",CR,"-1,175.26",JT
+20.02.2026,V00080,6110 · Payroll Tax Expense,PayWell Tax,"1,175.26",DR,0.00,MK
+,,Total February 2026,,"65,820.94",,,
+
+01.03.2026,V00095,1010 · Operating Account,Packard Road Properties,"3,200.00",CR,"-3,200.00",MK
+01.03.2026,V00095,6120 · Rent Expense,Packard Road Properties,"3,200.00",DR,0.00,JT
+01.03.2026,V00096,1010 · Operating Account,CardPoint deposit,"3,808.03",DR,"3,808.03",MK
+01.03.2026,V00096,4010 · Service Revenue,CardPoint deposit,"3,808.03",CR,0.00,MK
+01.03.2026,V00097,1010 · Operating Account,CardPoint deposit,"5,265.09",DR,"5,265.09",JT
+01.03.2026,V00097,4010 · Service Revenue,CardPoint deposit,"5,265.09",CR,0.00,MK
+02.03.2026,V00098,1010 · Operating Account,CardPoint deposit,"7,402.33",DR,"7,402.33",MK
+02.03.2026,V00098,4010 · Service Revenue,CardPoint deposit,"7,402.33",CR,0.00,JT
+04.03.2026,V00099,1010 · Operating Account,Comcast Business,229.76,CR,-229.76,MK
+04.03.2026,V00099,6170 · Telephone & Internet,Comcast Business,229.76,DR,0.00,MK
+04.03.2026,V00100,2010 · Corporate Card,Speedway,73.27,CR,-73.27,JT
+04.03.2026,V00100,6050 · Auto Exp,Speedway,73.27,DR,0.00,MK
+05.03.2026,V00101,1010 · Operating Account,Hartland Mutual,718.13,CR,-718.13,MK
+05.03.2026,V00101,6060 · Insurance Expense,Hartland Mutual,718.13,DR,0.00,JT
+05.03.2026,V00102,1010 · Operating Account,Card payment,"2,453.06",CR,"-2,453.06",MK
+05.03.2026,V00102,2010 · Corporate Card,Card payment,"2,453.06",DR,0.00,MK
+06.03.2026,V00103,1010 · Operating Account,PayWell Payroll,"5,090.26",CR,"-5,090.26",JT
+06.03.2026,V00103,6100 · Salaries & Wages,PayWell Payroll,"5,090.26",DR,0.00,MK
+06.03.2026,V00104,1010 · Operating Account,PayWell Tax,"1,119.85",CR,"-1,119.85",MK
+06.03.2026,V00104,6110 · Payroll Tax Expense,PayWell Tax,"1,119.85",DR,0.00,JT
+07.03.2026,V00105,1010 · Operating Account,DTE Energy,353.30,CR,-353.30,MK
+07.03.2026,V00105,6180 · Utilities,DTE Energy,353.30,DR,0.00,MK
+07.03.2026,V00106,1010 · Operating Account,NAPA Auto Parts,258.52,CR,-258.52,JT
+07.03.2026,V00106,5010 · Cost of Goods Sold,NAPA Auto Parts,258.52,DR,0.00,MK
+08.03.2026,V00107,1010 · Operating Account,NAPA Auto Parts,753.99,CR,-753.99,MK
+08.03.2026,V00107,5010 · Cost of Goods Sold,NAPA Auto Parts,753.99,DR,0.00,JT
+08.03.2026,V00108,2010 · Corporate Card,Grainger,88.93,CR,-88.93,MK
+08.03.2026,V00108,6140 · General Expense,Grainger,88.93,DR,0.00,MK
+09.03.2026,V00109,2010 · Corporate Card,Amazon,239.29,CR,-239.29,JT
+09.03.2026,V00109,3020 · Owner's Draw,Amazon,239.29,DR,0.00,MK
+10.03.2026,V00110,1010 · Operating Account,NAPA Auto Parts,320.19,CR,-320.19,MK
+10.03.2026,V00110,5010 · Cost of Goods Sold,NAPA Auto Parts,320.19,DR,0.00,JT
+10.03.2026,V00111,1010 · Operating Account,NAPA Auto Parts,885.89,CR,-885.89,MK
+10.03.2026,V00111,5010 · Cost of Goods Sold,NAPA Auto Parts,885.89,DR,0.00,MK
+11.03.2026,V00112,1010 · Operating Account,CardPoint fees,273.64,CR,-273.64,JT
+11.03.2026,V00112,6020 · Merchant Account Fees,CardPoint fees,273.64,DR,0.00,MK
+11.03.2026,V00113,2010 · Corporate Card,Costco Wholesale,445.55,CR,-445.55,MK
+11.03.2026,V00113,6090 · Office Supplies,Costco Wholesale,445.55,DR,0.00,JT
+12.03.2026,V00114,1010 · Operating Account,Owner draw,"2,400.00",CR,"-2,400.00",MK
+12.03.2026,V00114,3020 · Owner's Draw,Owner draw,"2,400.00",DR,0.00,MK
+12.03.2026,V00115,1010 · Operating Account,CardPoint deposit,"3,623.38",DR,"3,623.38",JT
+12.03.2026,V00115,4010 · Service Revenue,CardPoint deposit,"3,623.38",CR,0.00,MK
+13.03.2026,V00116,2010 · Corporate Card,Google Ads,288.49,CR,-288.49,MK
+13.03.2026,V00116,6010 · Advertising & Promotion,Google Ads,288.49,DR,0.00,JT
+14.03.2026,V00117,1010 · Operating Account,Great Lakes Parts Supply,353.49,CR,-353.49,MK
+14.03.2026,V00117,5010 · Cost of Goods Sold,Great Lakes Parts Supply,353.49,DR,0.00,MK
+15.03.2026,V00118,1010 · Operating Account,Great Lakes Parts Supply,"1,148.45",CR,"-1,148.45",JT
+15.03.2026,V00118,5010 · Cost of Goods Sold,Great Lakes Parts Supply,"1,148.45",DR,0.00,MK
+15.03.2026,V00119,1010 · Operating Account,First Lakes Bank,510.00,CR,-510.00,MK
+15.03.2026,V00119,2020 · Note Payable - Bank,First Lakes Bank,510.00,DR,0.00,JT
+16.03.2026,V00120,2010 · Corporate Card,Google Workspace,99.56,CR,-99.56,MK
+16.03.2026,V00120,6160 · Computer & Software,Google Workspace,99.56,DR,0.00,MK
+18.03.2026,V00121,1010 · Operating Account,CardPoint deposit,"4,334.67",DR,"4,334.67",JT
+18.03.2026,V00121,4010 · Service Revenue,CardPoint deposit,"4,334.67",CR,0.00,MK
+18.03.2026,V00122,1010 · Operating Account,K. Brandt contract labor,"1,876.00",CR,"-1,876.00",MK
+18.03.2026,V00122,5020 · Subcontractor Expense,K. Brandt contract labor,"1,876.00",DR,0.00,JT
+19.03.2026,V00123,1010 · Operating Account,Great Lakes Parts Supply,"1,243.27",CR,"-1,243.27",MK
+19.03.2026,V00123,5010 · Cost of Goods Sold,Great Lakes Parts Supply,"1,243.27",DR,0.00,MK
+20.03.2026,V00124,1010 · Operating Account,PayWell Payroll,"5,067.66",CR,"-5,067.66",JT
+20.03.2026,V00124,6100 · Salaries & Wages,PayWell Payroll,"5,067.66",DR,0.00,MK
+20.03.2026,V00125,1010 · Operating Account,PayWell Tax,"1,114.88",CR,"-1,114.88",MK
+20.03.2026,V00125,6110 · Payroll Tax Expense,PayWell Tax,"1,114.88",DR,0.00,JT
+22.03.2026,V00126,2010 · Corporate Card,USPS,50.19,CR,-50.19,MK
+22.03.2026,V00126,6090 · Office Supplies,USPS,50.19,DR,0.00,MK
+,,Total March 2026,,"55,089.12",,,
+
+,,Grand Total,,"189,800.21",,,

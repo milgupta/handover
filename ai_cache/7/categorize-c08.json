@@ -1,0 +1,272 @@
+{
+  "kind": "categorize",
+  "client": "c08",
+  "request_sha256": "33126831dae9f2ecd79dea0ab8b7b439b0fda79801025e585fd2ffe437972ac8",
+  "model": "claude-opus-5-5",
+  "seconds": 29.6,
+  "input_tokens": 10506,
+  "output_tokens": 3915,
+  "request": "Client: Greenway Lawn & Landscape. Business: landscaping.\n\nStandard chart of accounts (code | name | type | in plain words):\n  1000 | Checking | asset | a transfer from your checking account\n  1010 | Savings | asset | a transfer to or from savings\n  1100 | Accounts Receivable | asset | a customer invoice\n  1200 | Inventory | asset | inventory\n  1300 | Prepaid Expenses | asset | a prepayment\n  1500 | Equipment | asset | equipment\n  1510 | Vehicles | asset | a vehicle purchase\n  1590 | Accumulated Depreciation | asset | depreciation\n  2000 | Accounts Payable | liability | a vendor bill\n  2100 | Credit Card Payable | liability | a credit card payment\n  2200 | Payroll Liabilities | liability | payroll withholding\n  2300 | Sales Tax Payable | liability | a sales tax payment\n  2400 | Customer Deposits | liability | a customer deposit\n  2500 | Loan Payable | liability | a loan payment\n  3000 | Owner Equity | equity | money you put into the business\n  3100 | Owner Draws | equity | a personal purchase or owner draw\n  3200 | Retained Earnings | equity | retained earnings\n  3900 | Opening Balance Equity | equity | an opening balance\n  4000 | Sales Revenue | income | sales income\n  4100 | Service Revenue | income | income for services\n  4900 | Other Income | income | other income\n  4910 | Interest Income | income | bank interest\n  5000 | Cost of Goods Sold | cogs | materials or goods for resale\n  5100 | Subcontractors | cogs | subcontracted work\n  6000 | Advertising | expense | advertising\n  6050 | Merchant Fees | expense | card processing fees\n  6100 | Bank Fees | expense | a bank fee\n  6150 | Dues and Subscriptions | expense | a membership or subscription\n  6200 | Vehicle Expense | expense | fuel or vehicle costs\n  6250 | Insurance | expense | insurance\n  6300 | Interest Expense | expense | loan interest\n  6350 | Professional Fees | expense | accounting or legal fees\n  6400 | Meals | expense | a business meal\n  6450 | Office Supplies | expense | office supplies\n  6500 | Wages | expense | payroll\n  6510 | Payroll Taxes | expense | payroll taxes\n  6550 | Rent | expense | rent\n  6600 | Repairs and Maintenance | expense | repairs or maintenance\n  6650 | Shop Supplies | expense | shop supplies\n  6700 | Software | expense | software\n  6750 | Telephone and Internet | expense | phone or internet service\n  6800 | Travel | expense | business travel\n  6850 | Utilities | expense | utilities\n  6900 | Taxes and Licenses | expense | a license, permit or tax\n  6990 | Miscellaneous Expense | expense | a miscellaneous expense\n  7000 | Depreciation Expense | expense | depreciation\n  9000 | Ask My Accountant | expense | something for your accountant to look at\n\nAccounts this client's existing books use most, by number of bank transactions: Service Revenue (4100) x63, Vehicle Expense (6200) x59, Office Supplies (6450) x54, Cost of Goods Sold (5000) x47, Wages (6500) x19, Checking (1000) x18, Payroll Taxes (6510) x18, Repairs and Maintenance (6600) x18, Owner Draws (3100) x17, Telephone and Internet (6750) x17, Savings (1010) x9, Credit Card Payable (2100) x9\n\nAmounts are signed: negative is money leaving the account (or a card charge), positive is money coming in (or a card refund or payment).\n\nStatement lines with no ledger entry:\nL1\n  date: 2026-01-17\n  account: Visa (card)\n  description: AMAZON MKTPLACE CARD 4821\n  payee after cleanup: AMAZON MARKETPLACE\n  amount: -$210.30\n  this client's past bookings of this payee: Office Supplies (6450) x11, Equipment (1500) x2, Owner Draws (3100) x2\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: auto repair shop: Office Supplies (6450) x12, Owner Draws (3100) x5; dental practice: Office Supplies (6450) x14, Owner Draws (3100) x6; bakery: Office Supplies (6450) x9, Shop Supplies (6650) x7; general contractor: Office Supplies (6450) x8, Shop Supplies (6650) x6; textile studio: Office Supplies (6450) x16, Equipment (1500) x5; small manufacturer: Office Supplies (6450) x12, Equipment (1500) x4\nL2\n  date: 2026-10-01\n  account: Visa (card)\n  description: THE HOME DEPOT\n  payee after cleanup: HOME DEPOT\n  amount: -$127.68\n  this client's past bookings of this payee: Cost of Goods Sold (5000) x10, Office Supplies (6450) x10\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: general contractor: Cost of Goods Sold (5000) x25, Repairs and Maintenance (6600) x10\nL3\n  date: 2026-10-01\n  account: Visa (card)\n  description: RECURRING PAYMENT WOLVERINE UNIFORM #1366 DEXTER MI CARD 4821\n  payee after cleanup: WOLVERINE UNIFORM\n  amount: -$121.44\n  this client's past bookings of this payee: none\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: none\nL4\n  date: 2026-10-11\n  account: Visa (card)\n  description: RECURRING PAYMENT AMAZON MKTPLACE CARD 4821\n  payee after cleanup: AMAZON MARKETPLACE\n  amount: -$195.35\n  this client's past bookings of this payee: Office Supplies (6450) x11, Equipment (1500) x2, Owner Draws (3100) x2\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: auto repair shop: Office Supplies (6450) x12, Owner Draws (3100) x5; dental practice: Office Supplies (6450) x14, Owner Draws (3100) x6; bakery: Office Supplies (6450) x9, Shop Supplies (6650) x7; general contractor: Office Supplies (6450) x8, Shop Supplies (6650) x6; textile studio: Office Supplies (6450) x16, Equipment (1500) x5; small manufacturer: Office Supplies (6450) x12, Equipment (1500) x4\nL5\n  date: 2026-10-14\n  account: Visa (card)\n  description: RECURRING PAYMENT BLUE HERON CAFE ANN ARBOR MI\n  payee after cleanup: BLUE HERON CAFE ANN ARBOR\n  amount: -$80.00\n  this client's past bookings of this payee: none for this exact payee; the similar payee 'BLUE HERON CAFE': Meals (6400) x4\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: none\nL6\n  date: 2026-10-20\n  account: Checking (bank)\n  description: CHECK 3882\n  payee after cleanup: CHECK\n  amount: -$1,943.00\n  this client's past bookings of this payee: not applicable (no payee on the statement)\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: not applicable\nL7\n  date: 2026-10-20\n  account: Visa (card)\n  description: THE HOME DEPOT #7799\n  payee after cleanup: HOME DEPOT\n  amount: -$180.48\n  this client's past bookings of this payee: Cost of Goods Sold (5000) x10, Office Supplies (6450) x10\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: general contractor: Cost of Goods Sold (5000) x25, Repairs and Maintenance (6600) x10\nL8\n  date: 2026-10-24\n  account: Visa (card)\n  description: POS PURCHASE AMAZON MKTPLACE #6370 10/24\n  payee after cleanup: AMAZON MARKETPLACE\n  amount: -$188.36\n  this client's past bookings of this payee: Office Supplies (6450) x11, Equipment (1500) x2, Owner Draws (3100) x2\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: auto repair shop: Office Supplies (6450) x12, Owner Draws (3100) x5; dental practice: Office Supplies (6450) x14, Owner Draws (3100) x6; bakery: Office Supplies (6450) x9, Shop Supplies (6650) x7; general contractor: Office Supplies (6450) x8, Shop Supplies (6650) x6; textile studio: Office Supplies (6450) x16, Equipment (1500) x5; small manufacturer: Office Supplies (6450) x12, Equipment (1500) x4\nL9\n  date: 2026-10-28\n  account: Checking (bank)\n  description: CHECK 3883\n  payee after cleanup: CHECK\n  amount: -$1,136.00\n  this client's past bookings of this payee: not applicable (no payee on the statement)\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: not applicable\nL10\n  date: 2026-10-28\n  account: Visa (card)\n  description: POS PURCHASE THE HOME DEPOT #1886 DEXTER MI\n  payee after cleanup: HOME DEPOT\n  amount: -$346.87\n  this client's past bookings of this payee: Cost of Goods Sold (5000) x10, Office Supplies (6450) x10\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: general contractor: Cost of Goods Sold (5000) x25, Repairs and Maintenance (6600) x10\nL11\n  date: 2026-10-30\n  account: Visa (card)\n  description: POS PURCHASE J MILLER CONSULTING #7363 CHELSEA MI\n  payee after cleanup: J MILLER CONSULTING\n  amount: -$951.71\n  this client's past bookings of this payee: none\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: none\nL12\n  date: 2026-10-30\n  account: Visa (card)\n  description: LAKELAND TOWING #5727 YPSILANTI MI\n  payee after cleanup: LAKELAND TOWING\n  amount: -$258.28\n  this client's past bookings of this payee: none\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: none\nL13\n  date: 2026-10-31\n  account: Visa (card)\n  description: POS PURCHASE HURON POWER EQUIPMENT\n  payee after cleanup: HURON POWER EQUIPMENT\n  amount: -$939.92\n  this client's past bookings of this payee: Equipment (1500) x4, Repairs and Maintenance (6600) x4, Dues and Subscriptions (6150) x1, Office Supplies (6450) x1\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: none\nL14\n  date: 2026-11-03\n  account: Visa (card)\n  description: LAKELAND TOWING DEXTER MI 11/03\n  payee after cleanup: LAKELAND TOWING DEXTER\n  amount: -$235.78\n  this client's past bookings of this payee: none\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: none\nL15\n  date: 2026-11-06\n  account: Visa (card)\n  description: THE HOME DEPOT #0928 CARD 4821\n  payee after cleanup: HOME DEPOT\n  amount: -$36.84\n  this client's past bookings of this payee: Cost of Goods Sold (5000) x10, Office Supplies (6450) x10\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: general contractor: Cost of Goods Sold (5000) x25, Repairs and Maintenance (6600) x10\nL16\n  date: 2026-11-07\n  account: Checking (bank)\n  description: CHECK 3884\n  payee after cleanup: CHECK\n  amount: -$750.00\n  this client's past bookings of this payee: not applicable (no payee on the statement)\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: not applicable\nL17\n  date: 2026-11-07\n  account: Visa (card)\n  description: POS PURCHASE HURON POWER EQUIPMENT\n  payee after cleanup: HURON POWER EQUIPMENT\n  amount: -$225.67\n  this client's past bookings of this payee: Equipment (1500) x4, Repairs and Maintenance (6600) x4, Dues and Subscriptions (6150) x1, Office Supplies (6450) x1\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: none\nL18\n  date: 2026-11-10\n  account: Visa (card)\n  description: POS PURCHASE NORTHSIDE HARDWARE\n  payee after cleanup: NORTHSIDE HARDWARE\n  amount: -$30.01\n  this client's past bookings of this payee: none\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: none\nL19\n  date: 2026-11-14\n  account: Visa (card)\n  description: POS PURCHASE ACME FIRE PROTECTION\n  payee after cleanup: ACME FIRE PROTECTION\n  amount: -$153.18\n  this client's past bookings of this payee: none\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: none\nL20\n  date: 2026-11-15\n  account: Visa (card)\n  description: RECURRING PAYMENT THE HOME DEPOT #6083 ANN ARBOR MI CARD 4821\n  payee after cleanup: HOME DEPOT\n  amount: -$54.69\n  this client's past bookings of this payee: Cost of Goods Sold (5000) x10, Office Supplies (6450) x10\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: general contractor: Cost of Goods Sold (5000) x25, Repairs and Maintenance (6600) x10\nL21\n  date: 2026-11-17\n  account: Visa (card)\n  description: AMAZON MKTPLACE\n  payee after cleanup: AMAZON MARKETPLACE\n  amount: -$210.66\n  this client's past bookings of this payee: Office Supplies (6450) x11, Equipment (1500) x2, Owner Draws (3100) x2\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: auto repair shop: Office Supplies (6450) x12, Owner Draws (3100) x5; dental practice: Office Supplies (6450) x14, Owner Draws (3100) x6; bakery: Office Supplies (6450) x9, Shop Supplies (6650) x7; general contractor: Office Supplies (6450) x8, Shop Supplies (6650) x6; textile studio: Office Supplies (6450) x16, Equipment (1500) x5; small manufacturer: Office Supplies (6450) x12, Equipment (1500) x4\nL22\n  date: 2026-11-19\n  account: Visa (card)\n  description: TRI STATE SIGNS CARD 4821\n  payee after cleanup: TRI STATE SIGNS\n  amount: -$401.30\n  this client's past bookings of this payee: none\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: none\nL23\n  date: 2026-11-22\n  account: Visa (card)\n  description: THE HOME DEPOT #8766 YPSILANTI MI\n  payee after cleanup: HOME DEPOT\n  amount: -$125.69\n  this client's past bookings of this payee: Cost of Goods Sold (5000) x10, Office Supplies (6450) x10\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: general contractor: Cost of Goods Sold (5000) x25, Repairs and Maintenance (6600) x10\nL24\n  date: 2026-11-28\n  account: Visa (card)\n  description: RECURRING PAYMENT AMAZON MKTPLACE\n  payee after cleanup: AMAZON MARKETPLACE\n  amount: -$385.09\n  this client's past bookings of this payee: Office Supplies (6450) x11, Equipment (1500) x2, Owner Draws (3100) x2\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: auto repair shop: Office Supplies (6450) x12, Owner Draws (3100) x5; dental practice: Office Supplies (6450) x14, Owner Draws (3100) x6; bakery: Office Supplies (6450) x9, Shop Supplies (6650) x7; general contractor: Office Supplies (6450) x8, Shop Supplies (6650) x6; textile studio: Office Supplies (6450) x16, Equipment (1500) x5; small manufacturer: Office Supplies (6450) x12, Equipment (1500) x4\nL25\n  date: 2026-11-28\n  account: Visa (card)\n  description: POS PURCHASE KERRYTOWN CAFE #3539 ANN ARBOR MI 11/28\n  payee after cleanup: KERRYTOWN CAFE\n  amount: -$45.73\n  this client's past bookings of this payee: none\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: none\nL26\n  date: 2026-11-29\n  account: Visa (card)\n  description: RIVERBEND SUPPLY DEXTER MI\n  payee after cleanup: RIVERBEND SUPPLY DEXTER\n  amount: -$458.66\n  this client's past bookings of this payee: none\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: none\nL27\n  date: 2026-11-30\n  account: Visa (card)\n  description: PELOTON #1679\n  payee after cleanup: PELOTON\n  amount: -$44.00\n  this client's past bookings of this payee: none\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: none\nL28\n  date: 2026-12-03\n  account: Visa (card)\n  description: POS PURCHASE HURON POWER EQUIPMENT\n  payee after cleanup: HURON POWER EQUIPMENT\n  amount: -$143.36\n  this client's past bookings of this payee: Equipment (1500) x4, Repairs and Maintenance (6600) x4, Dues and Subscriptions (6150) x1, Office Supplies (6450) x1\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: none\nL29\n  date: 2026-12-05\n  account: Visa (card)\n  description: J MILLER CONSULTING #4694 PLYMOUTH MI\n  payee after cleanup: J MILLER CONSULTING\n  amount: -$1,004.32\n  this client's past bookings of this payee: none\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: none\nL30\n  date: 2026-12-07\n  account: Checking (bank)\n  description: CHECK 3885\n  payee after cleanup: CHECK\n  amount: -$260.00\n  this client's past bookings of this payee: not applicable (no payee on the statement)\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: not applicable\nL31\n  date: 2026-12-09\n  account: Visa (card)\n  description: RECURRING PAYMENT AMAZON MKTPLACE CARD 4821\n  payee after cleanup: AMAZON MARKETPLACE\n  amount: -$149.20\n  this client's past bookings of this payee: Office Supplies (6450) x11, Equipment (1500) x2, Owner Draws (3100) x2\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: auto repair shop: Office Supplies (6450) x12, Owner Draws (3100) x5; dental practice: Office Supplies (6450) x14, Owner Draws (3100) x6; bakery: Office Supplies (6450) x9, Shop Supplies (6650) x7; general contractor: Office Supplies (6450) x8, Shop Supplies (6650) x6; textile studio: Office Supplies (6450) x16, Equipment (1500) x5; small manufacturer: Office Supplies (6450) x12, Equipment (1500) x4\nL32\n  date: 2026-12-09\n  account: Visa (card)\n  description: RECURRING PAYMENT LAKELAND TOWING\n  payee after cleanup: LAKELAND TOWING\n  amount: -$91.66\n  this client's past bookings of this payee: none\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: none\nL33\n  date: 2026-12-11\n  account: Visa (card)\n  description: TRI STATE SIGNS CARD 4821\n  payee after cleanup: TRI STATE SIGNS\n  amount: -$610.51\n  this client's past bookings of this payee: none\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: none\nL34\n  date: 2026-12-12\n  account: Visa (card)\n  description: THE HOME DEPOT\n  payee after cleanup: HOME DEPOT\n  amount: -$480.75\n  this client's past bookings of this payee: Cost of Goods Sold (5000) x10, Office Supplies (6450) x10\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: general contractor: Cost of Goods Sold (5000) x25, Repairs and Maintenance (6600) x10\nL35\n  date: 2026-12-12\n  account: Visa (card)\n  description: POS PURCHASE TRI STATE SIGNS PLYMOUTH MI\n  payee after cleanup: TRI STATE SIGNS PLYMOUTH\n  amount: -$717.58\n  this client's past bookings of this payee: none\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: none\nL36\n  date: 2026-12-12\n  account: Visa (card)\n  description: RECURRING PAYMENT RIVERBEND SUPPLY\n  payee after cleanup: RIVERBEND SUPPLY\n  amount: -$427.45\n  this client's past bookings of this payee: none\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: none\nL37\n  date: 2026-12-14\n  account: Visa (card)\n  description: RECURRING PAYMENT KERRYTOWN CAFE\n  payee after cleanup: KERRYTOWN CAFE\n  amount: -$61.32\n  this client's past bookings of this payee: none\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: none\nL38\n  date: 2026-12-14\n  account: Visa (card)\n  description: NETFLIX.COM CHELSEA MI\n  payee after cleanup: NETFLIX CHELSEA\n  amount: -$18.18\n  this client's past bookings of this payee: none\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: none\nL39\n  date: 2026-12-20\n  account: Checking (bank)\n  description: CHECK 3886\n  payee after cleanup: CHECK\n  amount: -$692.00\n  this client's past bookings of this payee: not applicable (no payee on the statement)\n  this client's past bookings of exactly this amount: Repairs and Maintenance (6600) x1\n  other clients' bookings of this payee: not applicable\nL40\n  date: 2026-12-21\n  account: Visa (card)\n  description: RECURRING PAYMENT HURON POWER EQUIPMENT DEXTER MI\n  payee after cleanup: HURON POWER EQUIPMENT DEXTER\n  amount: -$953.56\n  this client's past bookings of this payee: none for this exact payee; the similar payee 'HURON POWER EQUIPMENT': Equipment (1500) x4, Repairs and Maintenance (6600) x4, Dues and Subscriptions (6150) x1, Office Supplies (6450) x1\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: none\nL41\n  date: 2026-12-22\n  account: Visa (card)\n  description: RECURRING PAYMENT AMAZON MKTPLACE #6297 YPSILANTI MI 12/22\n  payee after cleanup: AMAZON MARKETPLACE\n  amount: -$324.23\n  this client's past bookings of this payee: Office Supplies (6450) x11, Equipment (1500) x2, Owner Draws (3100) x2\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: auto repair shop: Office Supplies (6450) x12, Owner Draws (3100) x5; dental practice: Office Supplies (6450) x14, Owner Draws (3100) x6; bakery: Office Supplies (6450) x9, Shop Supplies (6650) x7; general contractor: Office Supplies (6450) x8, Shop Supplies (6650) x6; textile studio: Office Supplies (6450) x16, Equipment (1500) x5; small manufacturer: Office Supplies (6450) x12, Equipment (1500) x4\nL42\n  date: 2026-12-23\n  account: Visa (card)\n  description: THE HOME DEPOT PLYMOUTH MI 12/23\n  payee after cleanup: HOME DEPOT PLYMOUTH\n  amount: -$320.89\n  this client's past bookings of this payee: Office Supplies (6450) x1\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: general contractor: Cost of Goods Sold (5000) x1, Repairs and Maintenance (6600) x1\nL43\n  date: 2026-12-25\n  account: Visa (card)\n  description: THE HOME DEPOT CHELSEA MI CARD 4821 12/25\n  payee after cleanup: HOME DEPOT CHELSEA\n  amount: -$334.85\n  this client's past bookings of this payee: none for this exact payee; the similar payee 'HOME DEPOT': Cost of Goods Sold (5000) x10, Office Supplies (6450) x10\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: general contractor: Cost of Goods Sold (5000) x2, Dues and Subscriptions (6150) x1",
+  "response": {
+    "decisions": [
+      {
+        "line_id": "L1",
+        "account_code": 6450,
+        "confidence": 0.65,
+        "reason": "This client booked Amazon Marketplace to Office Supplies 11 of 15 times, with a few to Equipment and Owner Draws, so the item could vary."
+      },
+      {
+        "line_id": "L2",
+        "account_code": 5000,
+        "confidence": 0.45,
+        "reason": "This client split Home Depot evenly between Cost of Goods Sold and Office Supplies (10 each); job materials fit a landscaper, but the split makes this uncertain."
+      },
+      {
+        "line_id": "L3",
+        "account_code": 6650,
+        "confidence": 0.35,
+        "reason": "New payee that appears to be a work-uniform service; the chart has no uniform account and the client has no history with this payee, so Shop Supplies is a guess."
+      },
+      {
+        "line_id": "L4",
+        "account_code": 6450,
+        "confidence": 0.65,
+        "reason": "This client booked Amazon Marketplace to Office Supplies 11 of 15 times, with a few to Equipment and Owner Draws, so the item could vary."
+      },
+      {
+        "line_id": "L5",
+        "account_code": 6400,
+        "confidence": 0.72,
+        "reason": "This client booked 'Blue Heron Cafe' to Meals 4 times; a recurring $80 cafe charge is slightly unusual, though."
+      },
+      {
+        "line_id": "L6",
+        "account_code": null,
+        "confidence": 0.1,
+        "reason": "Paper check with no payee and no prior booking of this amount; the check image or register is needed."
+      },
+      {
+        "line_id": "L7",
+        "account_code": 5000,
+        "confidence": 0.45,
+        "reason": "This client split Home Depot evenly between Cost of Goods Sold and Office Supplies (10 each); job materials fit a landscaper, but the split makes this uncertain."
+      },
+      {
+        "line_id": "L8",
+        "account_code": 6450,
+        "confidence": 0.65,
+        "reason": "This client booked Amazon Marketplace to Office Supplies 11 of 15 times, with a few to Equipment and Owner Draws, so the item could vary."
+      },
+      {
+        "line_id": "L9",
+        "account_code": null,
+        "confidence": 0.1,
+        "reason": "Paper check with no payee and no prior booking of this amount; the check image or register is needed."
+      },
+      {
+        "line_id": "L10",
+        "account_code": 5000,
+        "confidence": 0.45,
+        "reason": "This client split Home Depot evenly between Cost of Goods Sold and Office Supplies (10 each); job materials fit a landscaper, but the split makes this uncertain."
+      },
+      {
+        "line_id": "L11",
+        "account_code": 6350,
+        "confidence": 0.4,
+        "reason": "New payee whose name suggests consulting or professional services, with no history; it could instead be a subcontractor."
+      },
+      {
+        "line_id": "L12",
+        "account_code": 6200,
+        "confidence": 0.6,
+        "reason": "New payee, but towing is a vehicle cost for a landscaping crew's trucks and trailers."
+      },
+      {
+        "line_id": "L13",
+        "account_code": 6600,
+        "confidence": 0.4,
+        "reason": "This client split Huron Power Equipment between Equipment (4) and Repairs and Maintenance (4); at about $940 this could be a new machine rather than a repair."
+      },
+      {
+        "line_id": "L14",
+        "account_code": 6200,
+        "confidence": 0.6,
+        "reason": "New payee, but towing is a vehicle cost for a landscaping crew's trucks and trailers."
+      },
+      {
+        "line_id": "L15",
+        "account_code": 5000,
+        "confidence": 0.45,
+        "reason": "This client split Home Depot evenly between Cost of Goods Sold and Office Supplies (10 each); job materials fit a landscaper, but the split makes this uncertain."
+      },
+      {
+        "line_id": "L16",
+        "account_code": null,
+        "confidence": 0.1,
+        "reason": "Paper check with no payee and no prior booking of this amount; the check image or register is needed."
+      },
+      {
+        "line_id": "L17",
+        "account_code": 6600,
+        "confidence": 0.5,
+        "reason": "This client split Huron Power Equipment between Equipment and Repairs and Maintenance (4 each); a smaller charge like this is more likely parts or service."
+      },
+      {
+        "line_id": "L18",
+        "account_code": 6650,
+        "confidence": 0.4,
+        "reason": "New payee; a small hardware-store purchase is likely shop supplies for a landscaper, but there is no history to confirm it."
+      },
+      {
+        "line_id": "L19",
+        "account_code": 6600,
+        "confidence": 0.45,
+        "reason": "New payee; fire protection vendors usually charge for extinguisher service or inspection, which is maintenance."
+      },
+      {
+        "line_id": "L20",
+        "account_code": 5000,
+        "confidence": 0.45,
+        "reason": "This client split Home Depot evenly between Cost of Goods Sold and Office Supplies (10 each); job materials fit a landscaper, but the split makes this uncertain."
+      },
+      {
+        "line_id": "L21",
+        "account_code": 6450,
+        "confidence": 0.65,
+        "reason": "This client booked Amazon Marketplace to Office Supplies 11 of 15 times, with a few to Equipment and Owner Draws, so the item could vary."
+      },
+      {
+        "line_id": "L22",
+        "account_code": 6000,
+        "confidence": 0.6,
+        "reason": "New payee; a sign shop most likely made signage such as truck or yard signs, which is advertising."
+      },
+      {
+        "line_id": "L23",
+        "account_code": 5000,
+        "confidence": 0.45,
+        "reason": "This client split Home Depot evenly between Cost of Goods Sold and Office Supplies (10 each); job materials fit a landscaper, but the split makes this uncertain."
+      },
+      {
+        "line_id": "L24",
+        "account_code": 6450,
+        "confidence": 0.6,
+        "reason": "This client booked Amazon Marketplace to Office Supplies 11 of 15 times; this larger $385 charge could also be equipment."
+      },
+      {
+        "line_id": "L25",
+        "account_code": 6400,
+        "confidence": 0.5,
+        "reason": "New cafe payee; it is likely a meal, but it could be personal and there is no history."
+      },
+      {
+        "line_id": "L26",
+        "account_code": 5000,
+        "confidence": 0.5,
+        "reason": "New payee; a 'supply' vendor near the client's area is likely a landscape materials supplier, which would be job materials, but this is unconfirmed."
+      },
+      {
+        "line_id": "L27",
+        "account_code": 3100,
+        "confidence": 0.65,
+        "reason": "Peloton is a personal fitness subscription with no business use for a landscaper, so it is likely an owner draw."
+      },
+      {
+        "line_id": "L28",
+        "account_code": 6600,
+        "confidence": 0.5,
+        "reason": "This client split Huron Power Equipment between Equipment and Repairs and Maintenance (4 each); a smaller charge like this is more likely parts or service."
+      },
+      {
+        "line_id": "L29",
+        "account_code": 6350,
+        "confidence": 0.4,
+        "reason": "New payee whose name suggests consulting or professional services, with no history; it could instead be a subcontractor."
+      },
+      {
+        "line_id": "L30",
+        "account_code": null,
+        "confidence": 0.1,
+        "reason": "Paper check with no payee and no prior booking of this amount; the check image or register is needed."
+      },
+      {
+        "line_id": "L31",
+        "account_code": 6450,
+        "confidence": 0.65,
+        "reason": "This client booked Amazon Marketplace to Office Supplies 11 of 15 times, with a few to Equipment and Owner Draws, so the item could vary."
+      },
+      {
+        "line_id": "L32",
+        "account_code": 6200,
+        "confidence": 0.55,
+        "reason": "New payee, but towing is a vehicle cost; the 'recurring' label is odd for towing."
+      },
+      {
+        "line_id": "L33",
+        "account_code": 6000,
+        "confidence": 0.6,
+        "reason": "New payee; a sign shop most likely made signage such as truck or yard signs, which is advertising."
+      },
+      {
+        "line_id": "L34",
+        "account_code": 5000,
+        "confidence": 0.45,
+        "reason": "This client split Home Depot evenly between Cost of Goods Sold and Office Supplies (10 each); job materials fit a landscaper, but the split makes this uncertain."
+      },
+      {
+        "line_id": "L35",
+        "account_code": 6000,
+        "confidence": 0.6,
+        "reason": "New payee; a sign shop most likely made signage such as truck or yard signs, which is advertising."
+      },
+      {
+        "line_id": "L36",
+        "account_code": 5000,
+        "confidence": 0.5,
+        "reason": "New payee; a 'supply' vendor is likely a landscape materials supplier, which would be job materials, but this is unconfirmed."
+      },
+      {
+        "line_id": "L37",
+        "account_code": 6400,
+        "confidence": 0.5,
+        "reason": "New cafe payee; it is likely a meal, but it could be personal and there is no history."
+      },
+      {
+        "line_id": "L38",
+        "account_code": 3100,
+        "confidence": 0.6,
+        "reason": "Netflix is a personal streaming subscription with no evident business purpose for a landscaper, so it is likely an owner draw."
+      },
+      {
+        "line_id": "L39",
+        "account_code": 6600,
+        "confidence": 0.3,
+        "reason": "Paper check with no payee; the only clue is one earlier $692 payment this client booked to Repairs and Maintenance."
+      },
+      {
+        "line_id": "L40",
+        "account_code": 6600,
+        "confidence": 0.4,
+        "reason": "This client split Huron Power Equipment between Equipment (4) and Repairs and Maintenance (4); at about $950 this could be a new machine."
+      },
+      {
+        "line_id": "L41",
+        "account_code": 6450,
+        "confidence": 0.6,
+        "reason": "This client booked Amazon Marketplace to Office Supplies 11 of 15 times; this larger $324 charge could also be equipment."
+      },
+      {
+        "line_id": "L42",
+        "account_code": 5000,
+        "confidence": 0.4,
+        "reason": "This client split Home Depot evenly between Cost of Goods Sold and Office Supplies, and the one booking at this store location was Office Supplies; job materials fit a landscaper."
+      },
+      {
+        "line_id": "L43",
+        "account_code": 5000,
+        "confidence": 0.4,
+        "reason": "This client split Home Depot evenly between Cost of Goods Sold and Office Supplies; a Christmas Day charge is unusual and could be personal."
+      }
+    ]
+  }
+}

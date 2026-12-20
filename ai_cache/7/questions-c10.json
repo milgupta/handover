@@ -1,0 +1,42 @@
+{
+  "kind": "questions",
+  "client": "c10",
+  "request_sha256": "81c9ea06cc4e608e48bb52a8ae8daf692cc6e863ca926a89cf34f385ffe78bb1",
+  "model": "claude-opus-5-5",
+  "seconds": 4.0,
+  "input_tokens": 1550,
+  "output_tokens": 288,
+  "request": "Client: Huron Valley Veterinary. Business: veterinary clinic.\n\nQuestions to word:\nQ1\n  payee as cleaned up: NORTHSIDE HARDWARE\n  transactions: 1, total -$117.69 (negative is money out)\n    2026-03-07 | NORTHSIDE HARDWARE #8752 CHELSEA MI | -$117.69\n  current template wording: On Mar 7 you paid $117.69 to 'NORTHSIDE HARDWARE'. Was this shop supplies?\n  buttons, in order:\n    1. books it to Shop Supplies (shop supplies). Template label: Yes\n    2. books it to Equipment (equipment). Template label: No, it was equipment\n    3. the owner cannot say or it is none of the other buttons; the accountant follows up. Template label: Something else\nQ2\n  payee as cleaned up: J MILLER CONSULTING\n  transactions: 1, total -$880.04 (negative is money out)\n    2026-10-02 | POS PURCHASE J MILLER CONSULTING #5921 DEXTER MI CARD 4821 | -$880.04\n  current template wording: On Oct 2 you paid $880.04 to 'J MILLER CONSULTING'. What was this for?\n  buttons, in order:\n    1. books it to Cost of Goods Sold (materials or goods for resale). Template label: Materials or goods for resale\n    2. books it to Office Supplies (office supplies). Template label: Office supplies\n    3. books it to Owner Draws (a personal purchase or owner draw). Template label: It was personal\n    4. the owner cannot say or it is none of the other buttons; the accountant follows up. Template label: Something else\nQ3\n  payee as cleaned up: LAKELAND TOWING\n  transactions: 1, total -$169.98 (negative is money out)\n    2026-11-20 | RECURRING PAYMENT LAKELAND TOWING #9907 | -$169.98\n  current template wording: On Nov 20 you paid $169.98 to 'LAKELAND TOWING'. Was this fuel or vehicle costs?\n  buttons, in order:\n    1. books it to Vehicle Expense (fuel or vehicle costs). Template label: Yes\n    2. books it to Owner Draws (a personal purchase or owner draw). Template label: No, it was a personal purchase or owner draw\n    3. the owner cannot say or it is none of the other buttons; the accountant follows up. Template label: Something else",
+  "response": {
+    "questions": [
+      {
+        "question_id": "Q1",
+        "text": "On Mar 7 you paid $117.69 to NORTHSIDE HARDWARE in Chelsea. Was this for supplies or for a piece of equipment?",
+        "option_labels": [
+          "Supplies",
+          "Equipment",
+          "Not sure / something else"
+        ]
+      },
+      {
+        "question_id": "Q2",
+        "text": "On Oct 2 you paid $880.04 to J MILLER CONSULTING in Dexter. What was this for?",
+        "option_labels": [
+          "Materials or goods for resale",
+          "Office supplies",
+          "Personal purchase",
+          "Not sure / something else"
+        ]
+      },
+      {
+        "question_id": "Q3",
+        "text": "On Nov 20 a recurring payment of $169.98 went to LAKELAND TOWING. Was this for a business vehicle, or personal?",
+        "option_labels": [
+          "Business vehicle costs",
+          "Personal",
+          "Not sure / something else"
+        ]
+      }
+    ]
+  }
+}

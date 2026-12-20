@@ -14,7 +14,7 @@ from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
-from . import audit, learn, readiness, reconcile, store
+from . import ai, audit, learn, readiness, reconcile, store
 from .coa import load_standard, name_of
 from .queues import REVIEW_ORDER
 
@@ -27,10 +27,14 @@ APPROVE_LABEL = {"duplicate": "Void duplicate", "unmatched_ledger": "Void entry"
                  "one_sided_transfer": "Record transfer"}
 
 
-def _review_item(row: sqlite3.Row) -> dict:
-    """Shape one review item for the page, including which buttons make sense for its kind."""
+def _review_item(conn: sqlite3.Connection, row: sqlite3.Row) -> dict:
+    """Shape one review item for the page, including which buttons make sense for its kind.
+
+    `ai` is Claude's suggestion for the same item when the AI stage made one, otherwise None.
+    """
     kind = row["kind"]
     return {
+        "ai": ai.proposal_for(conn, row),
         "id": row["id"], "kind": kind, "title": row["title"], "detail": row["detail"], "payee": row["payee"],
         "suggestion": row["suggestion"], "suggestion_name": ACTION_SUGGESTION.get(kind) or name_of(row["suggestion"]),
         "confidence": row["confidence"], "reason": row["reason"], "evidence": json.loads(row["evidence"]),
@@ -57,13 +61,13 @@ def client_payload(conn: sqlite3.Connection, client_id: str) -> dict | None:
         (client_id, REVIEW_PAGE)).fetchall()
     questions = [
         {"id": q["id"], "text": q["text"], "payee": q["payee"], "options": json.loads(q["options"]),
-         "transactions": len(json.loads(q["decision_ids"]))}
+         "transactions": len(json.loads(q["decision_ids"])), "ai_worded": bool(q["ai_worded"])}
         for q in conn.execute("SELECT * FROM questions WHERE client_id = ? AND status = 'open' ORDER BY id", (client_id,))]
     return {
         "client": {**dict(client), **readiness.client_readiness(conn, client_id)},
         "mappings": mappings,
         "reconciliation": reconcile.month_summary(conn, client_id),
-        "review": [_review_item(r) for r in review],
+        "review": [_review_item(conn, r) for r in review],
         "questions": questions,
     }
 
@@ -135,13 +139,18 @@ def make_handler(db_path: Path) -> type[BaseHTTPRequestHandler]:
                 return
             conn = store.connect(db_path)
             try:
-                if review:
+                if review and body.get("action") == "approve_ai":
+                    result = ai.approve_ai(conn, int(review.group(1)), "reviewer", body.get("scope"))
+                elif review:
                     code = body.get("code")
                     result = learn.resolve_review(conn, int(review.group(1)), str(body.get("action", "")),
                                                   int(code) if code is not None else None, "reviewer",
                                                   body.get("scope"))
                 else:
                     result = learn.answer_question(conn, int(question.group(1)), int(body.get("option", -1)))
+                # The question queue was just rebuilt from templates; put Claude's wording back where it still fits.
+                ai.apply_wordings(conn)
+                conn.commit()
                 readiness.write_reports(conn, db_path.parent)
                 self._json(result)
             except (ValueError, TypeError) as error:

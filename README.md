@@ -1,8 +1,9 @@
 # handover
 
-A migration kit for an acquired accounting practice. Legacy client books go in. A standardized ledger per client,
-a review queue for the accountant, plain-language questions for the client, a reconciliation and a cutover
-readiness report come out.
+A migration kit for an acquired accounting practice. Legacy client books go in, in any layout. A standardized
+ledger per client, a review queue for the accountant, plain-language questions for the client, a reconciliation
+and a cutover readiness report come out. An AI model reads unfamiliar files and proposes answers for what the
+rules cannot settle; code and people decide.
 
 **This is an independent student project that runs on synthetic data. It is not Numica's system, it uses no Numica
 code or data, and I am not affiliated with Numica.** It is my guess at one problem a company like that has, built
@@ -75,13 +76,23 @@ entry does not balance.
 
 ## Quickstart
 
-Python 3.11, standard library only. Nothing to install.
+Python 3.11. The pipeline, the review app and the tests use the standard library only.
 
 ```
 python3.11 -m handover demo        # generate the firm, run the pipeline, score it
 python3.11 -m handover serve       # review app at http://127.0.0.1:8765
 python3.11 -m unittest discover -s tests
 ```
+
+To include the AI stage from Claude's saved answers (no network, no credentials, no cost):
+
+```
+python3.11 -m handover demo --ai --offline
+```
+
+To call Claude live (for a new file layout or a changed run), install the SDK and sign in or set
+`ANTHROPIC_API_KEY`: `python3.11 -m venv .venv && .venv/bin/pip install -r requirements-ai.txt`, then use
+`.venv/bin/python` in place of `python3.11` and drop `--offline`.
 
 `demo` writes everything under `runs/demo/`: `input/` (what the pipeline reads), `truth/` (the answer key, read
 only by `evaluate`), and `out/` (the SQLite database, `report.html`, `report.json`, `eval.json`). Other commands:
@@ -198,29 +209,92 @@ able to show that the decision history has not been rewritten seemed worth one s
 
 **Money is integer cents.** No floats anywhere near an amount.
 
-## Where an LLM would slot in
+## Where the AI model is, and what it is allowed to do
 
-Two places, both at the edges:
+Claude (`claude-opus-5-5`) is used in two places. In both, it proposes and code or a person decides.
 
-1. **Payee understanding.** `normalize_payee` is regular expressions, and the rules stage is a keyword list. A
-   language model would be better at reading "SQ *RVRBND SPLY 0423" and saying it is probably a supply house.
-   It would enter the cascade as one more stage with its own confidence and a reason string, after client
-   history and firm memory, next to the keyword rules. It would not be allowed to outrank what the books say.
-2. **Question wording.** The questions are templates. A model could make them read more naturally and adapt to
-   what the client has already answered, with the options and their account codes still fixed by the code.
+### 1. Reading a file in a layout nobody wrote a parser for
 
-The deterministic core comes first because it is the part that has to be right and has to be checkable. The
-invariants, the reconciliation and the audit trail do not get better with a model, and I wanted a baseline that
-measures what the simple approach already achieves before adding anything that is harder to evaluate. This repo
-contains no model calls.
+Acquired firms export from whatever software they used. `handover/ai_layout.py` shows Claude the header and a
+sample of about 40 rows, never the whole file, and asks for a mapping: which column is the date and in what
+format, where the amount is and what its sign means, which column is the account, which rows are subtotals.
+Deterministic code then applies that mapping to every row and validates it: every row parses or is skipped by a
+stated rule, every date fits the stated format, and debits equal credits to the cent. The model never touches an
+amount.
+
+```bash
+.venv/bin/python -m handover.ai_layout examples/layout_d/ledger_layout_d.csv
+```
+
+| Layout | Rows | Matched the known answer |
+| --- | --- | --- |
+| A, B, C (the three hand-written parsers, full client ledgers) | 3,506 | 3,506 |
+| D (new: title rows, 31.01.2026 dates, DR/CR column, subtotals) | 192 | 192 |
+| E (new: one signed amount, 2-digit years, account names only) | 192 | 192 |
+
+On two 12-row excerpts where every date fell in the first week of January, validation refused the file: nothing
+in it could tell month-first from day-first. That refusal is the behaviour I wanted.
+
+### 2. Proposing answers for what the rules could not settle
+
+After the rule cascade runs, 79 bank lines and 17 account mappings are still open. `handover/ai.py` sends Claude
+what an accountant would look at (the client's industry, the standard chart, the bank line, how this client and
+other clients booked that payee) and gets back an account, a confidence and a one-sentence reason for each. It
+is not shown the rules' own guess, so that agreement between the two means something.
+
+Nothing Claude proposes is applied because Claude said so. A proposal is applied only when Claude and the rules
+independently pick the same account and Claude is at least 80% sure. Everything else goes on the accountant's
+card with both suggestions and both reasons side by side. Mapping proposals are never applied automatically,
+because one mapping moves many ledger lines. Every proposal is written to the audit log with actor `claude`.
+
+```bash
+.venv/bin/python -m handover demo --ai --offline
+```
+
+`--offline` uses Claude's saved answers in `ai_cache/`, so this costs nothing and needs no credentials.
+
+```
+CLAUDE CATEGORIZATION PROPOSALS                   n  correct  accuracy
+  all lines sent                                 79       59     74.7%
+  rules had a below-threshold guess              57       47     82.5%
+    the rules' guess on those same lines         57       45     79.0%
+  rules had no guess                             22       12     54.5%
+AGREEMENT GATE
+  applied: agree and Claude >= 0.80               3        3    100.0%
+  agree, Claude unsure (to accountant)           47       40     85.1%
+  disagree (to accountant)                        7   Claude right 4, rules right 2, neither 1
+MAPPINGS SENT TO REVIEW (none auto-applied)
+  Claude's proposal                              17       17    100.0%
+  rules' best guess                              17       13     76.5%
+CLIENT QUESTIONS   64 without AI, 33 with AI
+ACCOUNTANT QUEUE   130 open review items without AI, 161 with AI
+```
+
+What I take from these numbers:
+
+- **Account mapping is where the model clearly wins**: 17 of 17 against the rules' 13 of 17. Matching "Office
+  Stuff" to Office Supplies from a name and a few example transactions is a language problem.
+- **On bank lines it is only a little better than the rules** (82.5% against 79.0%) and poor where the rules had
+  nothing to go on (54.5%). A payee string and an amount are often not enough for anyone.
+- **It did not get more automated; it changed who is asked.** Only 3 more lines were applied automatically. The
+  real effect is that 31 questions no longer go to the client, and land on the accountant's card with a
+  suggestion instead. The accountant's queue grew from 130 to 161. Whether that is a good trade depends on whose
+  time is scarcer.
+- **Claude was cautious**: it gave only 3 answers at 80% or more, all correct. That is a small number to call a
+  gate safe on, and I did not tune the prompt to raise it after seeing the results.
+
+The deterministic core still comes first. The invariants, the reconciliation and the audit trail do not get
+better with a model, and having the rule-only baseline is what makes it possible to say what the model added.
 
 ## Limitations
 
 - The data is synthetic and I wrote both the generator and the pipeline. The answer key lives in `truth/`, the
   pipeline does not read it, and a test runs the pipeline with the folder deleted, but I still chose which
   problems to seed. Real books will have problems I did not think of.
-- The three layouts are invented. A real export would need its own parser. The normalized schema and everything
-  after it would not change.
+- All five layouts are invented. The layout reader inferred each one correctly, but if it swapped the debit and
+  credit columns wholesale the file would still balance, so no check here would catch it.
+- Claude's answers were scored on one synthetic firm with one seed. The saved answers in `ai_cache/` go stale if
+  the generator, the rules or the prompts change.
 - Bank descriptions here are noisier than a toy but cleaner than real ones. Payee matching is exact after
   normalization plus a word-prefix fallback. There is no fuzzy matching.
 - Each legacy entry has one bank side and one offset. Split transactions, accrual entries, payroll journals with
@@ -256,7 +330,8 @@ handover/            the package (synth, ingest, coa, reconcile, categorize, que
                      validate, readiness, audit, store, evaluate, server, cli, pipeline)
 handover/data/       standard_coa.json (47 typed accounts), rules.json (keyword rules)
 handover/web/        index.html, the single-file review app
-tests/               98 unittest tests
+tests/               163 unittest tests, none of which call the API
+ai_cache/            Claude's saved answers, so the AI stage reproduces offline
 examples/            a short excerpt of each invented layout
 runs/                generated data and output (gitignored)
 ```

@@ -1,0 +1,193 @@
+entry_id,date,account_number,account_name,description,amount_cents
+JE-00001,2026-01-01,1010,Operating Account,Packard Road Properties,-320000
+JE-00001,2026-01-01,6120,Rent Expense,Packard Road Properties,320000
+JE-00002,2026-01-01,1010,Operating Account,CardPoint deposit,752522
+JE-00002,2026-01-01,4010,Service Revenue,CardPoint deposit,-752522
+JE-00003,2026-01-01,1010,Operating Account,CardPoint deposit,686962
+JE-00003,2026-01-01,4010,Service Revenue,CardPoint deposit,-686962
+JE-00004,2026-01-02,2010,Corporate Card,Amazon,-26023
+JE-00004,2026-01-02,6090,Office Supplies,Amazon,26023
+JE-00005,2026-01-03,1010,Operating Account,CardPoint deposit,714173
+JE-00005,2026-01-03,4010,Service Revenue,CardPoint deposit,-714173
+JE-00006,2026-01-03,2010,Corporate Card,Google Ads,-10944
+JE-00006,2026-01-03,6010,Advertising & Promotion,Google Ads,10944
+JE-00007,2026-01-04,2010,Corporate Card,Amazon,-16612
+JE-00007,2026-01-04,6090,Office Supplies,Amazon,16612
+JE-00008,2026-01-04,2010,Corporate Card,Grainger,-36247
+JE-00008,2026-01-04,6140,General Expense,Grainger,36247
+JE-00009,2026-01-05,1010,Operating Account,Card payment,-185986
+JE-00009,2026-01-05,2010,Corporate Card,Card payment,185986
+JE-00010,2026-01-06,2010,Corporate Card,Speedway,-4706
+JE-00010,2026-01-06,6050,Auto Exp,Speedway,4706
+JE-00011,2026-01-07,1010,Operating Account,Hartland Mutual,-72575
+JE-00011,2026-01-07,6060,Insurance Expense,Hartland Mutual,72575
+JE-00012,2026-01-07,2010,Corporate Card,Staples,-13653
+JE-00012,2026-01-07,6090,Office Supplies,Staples,13653
+JE-00013,2026-01-07,1010,Operating Account,Great Lakes Parts Supply,-40151
+JE-00013,2026-01-07,5010,Cost of Goods Sold,Great Lakes Parts Supply,40151
+JE-00014,2026-01-07,1010,Operating Account,Great Lakes Parts Supply,-134155
+JE-00014,2026-01-07,5010,Cost of Goods Sold,Great Lakes Parts Supply,134155
+JE-00015,2026-01-09,1010,Operating Account,NAPA Auto Parts,-34750
+JE-00015,2026-01-09,5010,Cost of Goods Sold,NAPA Auto Parts,34750
+JE-00016,2026-01-09,1010,Operating Account,PayWell Payroll,-512184
+JE-00016,2026-01-09,6100,Salaries & Wages,PayWell Payroll,512184
+JE-00017,2026-01-09,1010,Operating Account,PayWell Tax,-112680
+JE-00017,2026-01-09,6110,Payroll Tax Expense,PayWell Tax,112680
+JE-00018,2026-01-10,1010,Operating Account,DTE Energy,-21633
+JE-00018,2026-01-10,6180,Utilities,DTE Energy,21633
+JE-00019,2026-01-10,1010,Operating Account,Owner draw,-480000
+JE-00019,2026-01-10,3020,Owner's Draw,Owner draw,480000
+JE-00020,2026-01-13,1010,Operating Account,CardPoint fees,-18871
+JE-00020,2026-01-13,6020,Merchant Account Fees,CardPoint fees,18871
+JE-00021,2026-01-13,1010,Operating Account,NAPA Auto Parts,-77898
+JE-00021,2026-01-13,5010,Cost of Goods Sold,NAPA Auto Parts,77898
+JE-00022,2026-01-13,2010,Corporate Card,Costco Wholesale,-39488
+JE-00022,2026-01-13,6150,Shop Supplies,Costco Wholesale,39488
+JE-00023,2026-01-15,2010,Corporate Card,USPS,-2609
+JE-00023,2026-01-15,6090,Office Supplies,USPS,2609
+JE-00024,2026-01-15,1010,Operating Account,First Lakes Bank,-51000
+JE-00024,2026-01-15,2020,Note Payable - Bank,First Lakes Bank,51000
+JE-00025,2026-01-15,1010,Operating Account,Owner draw,-370000
+JE-00025,2026-01-15,3020,Owner's Draw,Owner draw,370000
+JE-00026,2026-01-16,1010,Operating Account,R. Alvarez Handyman,-237500
+JE-00026,2026-01-16,6130,Repairs & Maintenance,R. Alvarez Handyman,237500
+JE-00027,2026-01-20,2010,Corporate Card,Snap-on Tools,-38365
+JE-00027,2026-01-20,6150,Shop Supplies,Snap-on Tools,38365
+JE-00028,2026-01-20,2010,Corporate Card,Shell,-4887
+JE-00028,2026-01-20,6050,Auto Exp,Shell,4887
+JE-00029,2026-01-21,1010,Operating Account,CardPoint deposit,656755
+JE-00029,2026-01-21,4010,Service Revenue,CardPoint deposit,-656755
+JE-00030,2026-01-23,1010,Operating Account,PayWell Payroll,-503842
+JE-00030,2026-01-23,6100,Salaries & Wages,PayWell Payroll,503842
+JE-00031,2026-01-23,1010,Operating Account,PayWell Tax,-110845
+JE-00031,2026-01-23,6110,Payroll Tax Expense,PayWell Tax,110845
+JE-00032,2026-01-23,1010,Operating Account,CardPoint deposit,600999
+JE-00032,2026-01-23,4010,Service Revenue,CardPoint deposit,-600999
+JE-00049,2026-02-01,1010,Operating Account,Great Lakes Parts Supply,-48143
+JE-00049,2026-02-01,5010,Cost of Goods Sold,Great Lakes Parts Supply,48143
+JE-00050,2026-02-01,1010,Operating Account,Packard Road Properties,-320000
+JE-00050,2026-02-01,6120,Rent Expense,Packard Road Properties,320000
+JE-00051,2026-02-01,1010,Operating Account,K. Brandt contract labor,-233700
+JE-00051,2026-02-01,5020,Subcontractor Expense,K. Brandt contract labor,233700
+JE-00052,2026-02-01,1010,Operating Account,CardPoint deposit,859417
+JE-00052,2026-02-01,4010,Service Revenue,CardPoint deposit,-859417
+JE-00053,2026-02-02,1010,Operating Account,NAPA Auto Parts,-89114
+JE-00053,2026-02-02,5010,Cost of Goods Sold,NAPA Auto Parts,89114
+JE-00054,2026-02-03,1010,Operating Account,Comcast Business,-17842
+JE-00054,2026-02-03,6170,Telephone & Internet,Comcast Business,17842
+JE-00055,2026-02-03,1010,Operating Account,NAPA Auto Parts,-12661
+JE-00055,2026-02-03,5010,Cost of Goods Sold,NAPA Auto Parts,12661
+JE-00056,2026-02-03,1010,Operating Account,CardPoint deposit,525686
+JE-00056,2026-02-03,4010,Service Revenue,CardPoint deposit,-525686
+JE-00057,2026-02-04,2010,Corporate Card,Blue Heron Cafe,-5760
+JE-00057,2026-02-04,6080,Meals & Entertainment,Blue Heron Cafe,5760
+JE-00058,2026-02-05,1010,Operating Account,Card payment,-240391
+JE-00058,2026-02-05,2010,Corporate Card,Card payment,240391
+JE-00059,2026-02-05,1010,Operating Account,CardPoint deposit,582711
+JE-00059,2026-02-05,4010,Service Revenue,CardPoint deposit,-582711
+JE-00060,2026-02-06,2010,Corporate Card,Costco Wholesale,-41350
+JE-00060,2026-02-06,6090,Office Supplies,Costco Wholesale,41350
+JE-00061,2026-02-06,1010,Operating Account,PayWell Payroll,-534349
+JE-00061,2026-02-06,6100,Salaries & Wages,PayWell Payroll,534349
+JE-00062,2026-02-06,1010,Operating Account,PayWell Tax,-117556
+JE-00062,2026-02-06,6110,Payroll Tax Expense,PayWell Tax,117556
+JE-00063,2026-02-07,2010,Corporate Card,Snap-on Tools,-21205
+JE-00063,2026-02-07,6150,Shop Supplies,Snap-on Tools,21205
+JE-00064,2026-02-09,1010,Operating Account,NAPA Auto Parts,-78669
+JE-00064,2026-02-09,5010,Cost of Goods Sold,NAPA Auto Parts,78669
+JE-00065,2026-02-09,1010,Operating Account,CardPoint deposit,671177
+JE-00065,2026-02-09,4010,Service Revenue,CardPoint deposit,-671177
+JE-00066,2026-02-09,2010,Corporate Card,Grainger,-36817
+JE-00066,2026-02-09,6140,General Expense,Grainger,36817
+JE-00067,2026-02-10,1010,Operating Account,Great Lakes Parts Supply,-115126
+JE-00067,2026-02-10,5010,Cost of Goods Sold,Great Lakes Parts Supply,115126
+JE-00068,2026-02-10,1010,Operating Account,CardPoint deposit,607760
+JE-00068,2026-02-10,4010,Service Revenue,CardPoint deposit,-607760
+JE-00069,2026-02-12,2010,Corporate Card,Google Workspace,-5799
+JE-00069,2026-02-12,6160,Computer & Software,Google Workspace,5799
+JE-00070,2026-02-12,1010,Operating Account,Owner draw,-260000
+JE-00070,2026-02-12,3020,Owner's Draw,Owner draw,260000
+JE-00071,2026-02-15,1010,Operating Account,First Lakes Bank,-51000
+JE-00071,2026-02-15,2020,Note Payable - Bank,First Lakes Bank,51000
+JE-00072,2026-02-16,1010,Operating Account,Hartland Mutual,-32708
+JE-00072,2026-02-16,6060,Insurance Expense,Hartland Mutual,32708
+JE-00073,2026-02-16,1010,Operating Account,Harbor & Pine CPAs,-35000
+JE-00073,2026-02-16,6070,Professional Fees,Harbor & Pine CPAs,35000
+JE-00074,2026-02-18,2010,Corporate Card,Staples,-14446
+JE-00074,2026-02-18,6090,Office Supplies,Staples,14446
+JE-00075,2026-02-18,2010,Corporate Card,Speedway,-3541
+JE-00075,2026-02-18,6050,Auto Exp,Speedway,3541
+JE-00076,2026-02-18,1010,Operating Account,Great Lakes Parts Supply,-109984
+JE-00076,2026-02-18,5010,Cost of Goods Sold,Great Lakes Parts Supply,109984
+JE-00077,2026-02-19,1010,Operating Account,Tom's Snow Removal,-223700
+JE-00077,2026-02-19,6130,Repairs & Maintenance,Tom's Snow Removal,223700
+JE-00078,2026-02-20,2010,Corporate Card,Amazon,-34743
+JE-00078,2026-02-20,3020,Owner's Draw,Amazon,34743
+JE-00079,2026-02-20,1010,Operating Account,PayWell Payroll,-534213
+JE-00079,2026-02-20,6100,Salaries & Wages,PayWell Payroll,534213
+JE-00080,2026-02-20,1010,Operating Account,PayWell Tax,-117526
+JE-00080,2026-02-20,6110,Payroll Tax Expense,PayWell Tax,117526
+JE-00095,2026-03-01,1010,Operating Account,Packard Road Properties,-320000
+JE-00095,2026-03-01,6120,Rent Expense,Packard Road Properties,320000
+JE-00096,2026-03-01,1010,Operating Account,CardPoint deposit,380803
+JE-00096,2026-03-01,4010,Service Revenue,CardPoint deposit,-380803
+JE-00097,2026-03-01,1010,Operating Account,CardPoint deposit,526509
+JE-00097,2026-03-01,4010,Service Revenue,CardPoint deposit,-526509
+JE-00098,2026-03-02,1010,Operating Account,CardPoint deposit,740233
+JE-00098,2026-03-02,4010,Service Revenue,CardPoint deposit,-740233
+JE-00099,2026-03-04,1010,Operating Account,Comcast Business,-22976
+JE-00099,2026-03-04,6170,Telephone & Internet,Comcast Business,22976
+JE-00100,2026-03-04,2010,Corporate Card,Speedway,-7327
+JE-00100,2026-03-04,6050,Auto Exp,Speedway,7327
+JE-00101,2026-03-05,1010,Operating Account,Hartland Mutual,-71813
+JE-00101,2026-03-05,6060,Insurance Expense,Hartland Mutual,71813
+JE-00102,2026-03-05,1010,Operating Account,Card payment,-245306
+JE-00102,2026-03-05,2010,Corporate Card,Card payment,245306
+JE-00103,2026-03-06,1010,Operating Account,PayWell Payroll,-509026
+JE-00103,2026-03-06,6100,Salaries & Wages,PayWell Payroll,509026
+JE-00104,2026-03-06,1010,Operating Account,PayWell Tax,-111985
+JE-00104,2026-03-06,6110,Payroll Tax Expense,PayWell Tax,111985
+JE-00105,2026-03-07,1010,Operating Account,DTE Energy,-35330
+JE-00105,2026-03-07,6180,Utilities,DTE Energy,35330
+JE-00106,2026-03-07,1010,Operating Account,NAPA Auto Parts,-25852
+JE-00106,2026-03-07,5010,Cost of Goods Sold,NAPA Auto Parts,25852
+JE-00107,2026-03-08,1010,Operating Account,NAPA Auto Parts,-75399
+JE-00107,2026-03-08,5010,Cost of Goods Sold,NAPA Auto Parts,75399
+JE-00108,2026-03-08,2010,Corporate Card,Grainger,-8893
+JE-00108,2026-03-08,6140,General Expense,Grainger,8893
+JE-00109,2026-03-09,2010,Corporate Card,Amazon,-23929
+JE-00109,2026-03-09,3020,Owner's Draw,Amazon,23929
+JE-00110,2026-03-10,1010,Operating Account,NAPA Auto Parts,-32019
+JE-00110,2026-03-10,5010,Cost of Goods Sold,NAPA Auto Parts,32019
+JE-00111,2026-03-10,1010,Operating Account,NAPA Auto Parts,-88589
+JE-00111,2026-03-10,5010,Cost of Goods Sold,NAPA Auto Parts,88589
+JE-00112,2026-03-11,1010,Operating Account,CardPoint fees,-27364
+JE-00112,2026-03-11,6020,Merchant Account Fees,CardPoint fees,27364
+JE-00113,2026-03-11,2010,Corporate Card,Costco Wholesale,-44555
+JE-00113,2026-03-11,6090,Office Supplies,Costco Wholesale,44555
+JE-00114,2026-03-12,1010,Operating Account,Owner draw,-240000
+JE-00114,2026-03-12,3020,Owner's Draw,Owner draw,240000
+JE-00115,2026-03-12,1010,Operating Account,CardPoint deposit,362338
+JE-00115,2026-03-12,4010,Service Revenue,CardPoint deposit,-362338
+JE-00116,2026-03-13,2010,Corporate Card,Google Ads,-28849
+JE-00116,2026-03-13,6010,Advertising & Promotion,Google Ads,28849
+JE-00117,2026-03-14,1010,Operating Account,Great Lakes Parts Supply,-35349
+JE-00117,2026-03-14,5010,Cost of Goods Sold,Great Lakes Parts Supply,35349
+JE-00118,2026-03-15,1010,Operating Account,Great Lakes Parts Supply,-114845
+JE-00118,2026-03-15,5010,Cost of Goods Sold,Great Lakes Parts Supply,114845
+JE-00119,2026-03-15,1010,Operating Account,First Lakes Bank,-51000
+JE-00119,2026-03-15,2020,Note Payable - Bank,First Lakes Bank,51000
+JE-00120,2026-03-16,2010,Corporate Card,Google Workspace,-9956
+JE-00120,2026-03-16,6160,Computer & Software,Google Workspace,9956
+JE-00121,2026-03-18,1010,Operating Account,CardPoint deposit,433467
+JE-00121,2026-03-18,4010,Service Revenue,CardPoint deposit,-433467
+JE-00122,2026-03-18,1010,Operating Account,K. Brandt contract labor,-187600
+JE-00122,2026-03-18,5020,Subcontractor Expense,K. Brandt contract labor,187600
+JE-00123,2026-03-19,1010,Operating Account,Great Lakes Parts Supply,-124327
+JE-00123,2026-03-19,5010,Cost of Goods Sold,Great Lakes Parts Supply,124327
+JE-00124,2026-03-20,1010,Operating Account,PayWell Payroll,-506766
+JE-00124,2026-03-20,6100,Salaries & Wages,PayWell Payroll,506766
+JE-00125,2026-03-20,1010,Operating Account,PayWell Tax,-111488
+JE-00125,2026-03-20,6110,Payroll Tax Expense,PayWell Tax,111488
+JE-00126,2026-03-22,2010,Corporate Card,USPS,-5019
+JE-00126,2026-03-22,6090,Office Supplies,USPS,5019

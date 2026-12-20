@@ -1,0 +1,38 @@
+{
+  "kind": "categorize",
+  "client": "c05",
+  "request_sha256": "3aeddf12e585985285eec4230603aaa0fb5eddced392498b2cc669c4a104e56c",
+  "model": "claude-opus-5-5",
+  "seconds": 4.0,
+  "input_tokens": 2966,
+  "output_tokens": 377,
+  "request": "Client: Indigo Thread Studio. Business: textile studio.\n\nStandard chart of accounts (code | name | type | in plain words):\n  1000 | Checking | asset | a transfer from your checking account\n  1010 | Savings | asset | a transfer to or from savings\n  1100 | Accounts Receivable | asset | a customer invoice\n  1200 | Inventory | asset | inventory\n  1300 | Prepaid Expenses | asset | a prepayment\n  1500 | Equipment | asset | equipment\n  1510 | Vehicles | asset | a vehicle purchase\n  1590 | Accumulated Depreciation | asset | depreciation\n  2000 | Accounts Payable | liability | a vendor bill\n  2100 | Credit Card Payable | liability | a credit card payment\n  2200 | Payroll Liabilities | liability | payroll withholding\n  2300 | Sales Tax Payable | liability | a sales tax payment\n  2400 | Customer Deposits | liability | a customer deposit\n  2500 | Loan Payable | liability | a loan payment\n  3000 | Owner Equity | equity | money you put into the business\n  3100 | Owner Draws | equity | a personal purchase or owner draw\n  3200 | Retained Earnings | equity | retained earnings\n  3900 | Opening Balance Equity | equity | an opening balance\n  4000 | Sales Revenue | income | sales income\n  4100 | Service Revenue | income | income for services\n  4900 | Other Income | income | other income\n  4910 | Interest Income | income | bank interest\n  5000 | Cost of Goods Sold | cogs | materials or goods for resale\n  5100 | Subcontractors | cogs | subcontracted work\n  6000 | Advertising | expense | advertising\n  6050 | Merchant Fees | expense | card processing fees\n  6100 | Bank Fees | expense | a bank fee\n  6150 | Dues and Subscriptions | expense | a membership or subscription\n  6200 | Vehicle Expense | expense | fuel or vehicle costs\n  6250 | Insurance | expense | insurance\n  6300 | Interest Expense | expense | loan interest\n  6350 | Professional Fees | expense | accounting or legal fees\n  6400 | Meals | expense | a business meal\n  6450 | Office Supplies | expense | office supplies\n  6500 | Wages | expense | payroll\n  6510 | Payroll Taxes | expense | payroll taxes\n  6550 | Rent | expense | rent\n  6600 | Repairs and Maintenance | expense | repairs or maintenance\n  6650 | Shop Supplies | expense | shop supplies\n  6700 | Software | expense | software\n  6750 | Telephone and Internet | expense | phone or internet service\n  6800 | Travel | expense | business travel\n  6850 | Utilities | expense | utilities\n  6900 | Taxes and Licenses | expense | a license, permit or tax\n  6990 | Miscellaneous Expense | expense | a miscellaneous expense\n  7000 | Depreciation Expense | expense | depreciation\n  9000 | Ask My Accountant | expense | something for your accountant to look at\n\nAccounts this client's existing books use most, by number of bank transactions: Sales Revenue (4000) x94, Cost of Goods Sold (5000) x69, Office Supplies (6450) x53, Vehicle Expense (6200) x26, Payroll Taxes (6510) x26, Checking (1000) x24, Merchant Fees (6050) x24, Wages (6500) x24, Software (6700) x24, Telephone and Internet (6750) x24, Owner Draws (3100) x21, Repairs and Maintenance (6600) x18\n\nAmounts are signed: negative is money leaving the account (or a card charge), positive is money coming in (or a card refund or payment).\n\nStatement lines with no ledger entry:\nL1\n  date: 2026-05-09\n  account: Checking (bank)\n  description: CHECK 2638\n  payee after cleanup: CHECK\n  amount: -$1,273.00\n  this client's past bookings of this payee: not applicable (no payee on the statement)\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: not applicable\nL2\n  date: 2026-05-26\n  account: Visa (card)\n  description: TRI STATE SIGNS YPSILANTI MI CARD 4821 05/26\n  payee after cleanup: TRI STATE SIGNS YPSILANTI\n  amount: -$394.63\n  this client's past bookings of this payee: none\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: none\nL3\n  date: 2026-06-18\n  account: Visa (card)\n  description: KERRYTOWN CAFE #9935 PLYMOUTH MI\n  payee after cleanup: KERRYTOWN CAFE\n  amount: -$30.39\n  this client's past bookings of this payee: none\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: none\nL4\n  date: 2026-08-30\n  account: Visa (card)\n  description: RECURRING PAYMENT LAKELAND TOWING #5282 SALINE MI\n  payee after cleanup: LAKELAND TOWING\n  amount: -$110.04\n  this client's past bookings of this payee: none\n  this client's past bookings of exactly this amount: none\n  other clients' bookings of this payee: none",
+  "response": {
+    "decisions": [
+      {
+        "line_id": "L1",
+        "account_code": null,
+        "confidence": 0.1,
+        "reason": "Paper check 2638 for $1,273.00 has no payee on the statement, and the client has never booked this amount before, so there is nothing to tie it to an account; the check image or stub is needed."
+      },
+      {
+        "line_id": "L2",
+        "account_code": 6000,
+        "confidence": 0.55,
+        "reason": "Tri State Signs is a sign maker, and signage for a textile studio is usually advertising, but neither this client nor the firm's other clients have booked this payee before, so it should be checked."
+      },
+      {
+        "line_id": "L3",
+        "account_code": 6400,
+        "confidence": 0.45,
+        "reason": "Kerrytown Cafe is a caf\u00e9, and a $30 charge there is most likely a meal, but there is no booking history for it and it could just as easily be personal."
+      },
+      {
+        "line_id": "L4",
+        "account_code": 6200,
+        "confidence": 0.5,
+        "reason": "Lakeland Towing is a towing company, which points to a vehicle cost, but a recurring monthly charge is unusual for towing (it might be a storage or roadside plan), and there is no booking history to confirm it."
+      }
+    ]
+  }
+}

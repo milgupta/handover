@@ -90,6 +90,7 @@ def firm_summary(conn: sqlite3.Connection) -> dict:
         "ledger_lines": conn.execute("SELECT COUNT(*) FROM ledger_lines").fetchone()[0],
         "bank_lines": conn.execute("SELECT COUNT(*) FROM bank_lines").fetchone()[0],
         "audit": audit.verify(conn),
+        "ai": store.ai_summary(conn),
     }
 
 

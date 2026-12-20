@@ -69,7 +69,7 @@ CREATE INDEX IF NOT EXISTS ix_review_client ON review_items (client_id, status);
 CREATE TABLE IF NOT EXISTS questions (
     id INTEGER PRIMARY KEY, client_id TEXT NOT NULL, payee TEXT NOT NULL, text TEXT NOT NULL,
     suggested_code INTEGER, options TEXT NOT NULL, decision_ids TEXT NOT NULL,
-    status TEXT NOT NULL DEFAULT 'open', answer TEXT);
+    status TEXT NOT NULL DEFAULT 'open', answer TEXT, ai_worded INTEGER NOT NULL DEFAULT 0);
 CREATE TABLE IF NOT EXISTS flags (
     id INTEGER PRIMARY KEY, client_id TEXT NOT NULL, kind TEXT NOT NULL, key TEXT NOT NULL,
     detail TEXT NOT NULL, UNIQUE (client_id, kind, key));
@@ -83,7 +83,17 @@ CREATE TABLE IF NOT EXISTS audit_log (
     seq INTEGER PRIMARY KEY, ts TEXT NOT NULL, actor TEXT NOT NULL, action TEXT NOT NULL,
     subject TEXT NOT NULL, before TEXT NOT NULL, after TEXT NOT NULL, reason TEXT NOT NULL,
     prev_hash TEXT NOT NULL, hash TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS ai_proposals (
+    id INTEGER PRIMARY KEY, client_id TEXT NOT NULL, kind TEXT NOT NULL, ref_id INTEGER NOT NULL DEFAULT 0,
+    ref_key TEXT NOT NULL DEFAULT '', code INTEGER, confidence REAL NOT NULL, reason TEXT NOT NULL,
+    model TEXT NOT NULL, rules_code INTEGER, rules_status TEXT NOT NULL DEFAULT '', gate TEXT NOT NULL,
+    UNIQUE (client_id, kind, ref_id, ref_key));
+CREATE TABLE IF NOT EXISTS ai_wordings (
+    client_id TEXT NOT NULL, decision_ids TEXT NOT NULL, option_codes TEXT NOT NULL, text TEXT NOT NULL,
+    labels TEXT NOT NULL, model TEXT NOT NULL, PRIMARY KEY (client_id, decision_ids));
 """
+# Columns added after the first release; `connect` adds them to run databases created before that.
+_LATER_COLUMNS = (("questions", "ai_worded", "INTEGER NOT NULL DEFAULT 0"),)
 
 SETTLED = ("auto", "approved", "overridden", "answered")
 
@@ -93,6 +103,9 @@ def connect(path: Path | str) -> sqlite3.Connection:
     conn = sqlite3.connect(str(path))
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA)
+    for table, column, definition in _LATER_COLUMNS:
+        if column not in {r["name"] for r in conn.execute(f"PRAGMA table_info({table})")}:
+            conn.execute(f"ALTER TABLE {table} ADD COLUMN {column} {definition}")
     return conn
 
 
@@ -119,3 +132,18 @@ def bank_refs(conn: sqlite3.Connection, client_id: str) -> dict[str, str]:
         (client_id,),
     )
     return {r["ref"]: r["bank_kind"] for r in rows}
+
+
+def ai_summary(conn: sqlite3.Connection) -> dict:
+    """What the optional AI stage did in this run. All zeros when it has not run."""
+    count = lambda where: conn.execute(f"SELECT COUNT(*) FROM ai_proposals WHERE {where}").fetchone()[0]  # noqa: E731
+    proposals = count("1 = 1")
+    before, after = get_meta(conn, "ai_questions_before"), get_meta(conn, "ai_questions_after")
+    return {
+        "enabled": proposals > 0,
+        "model": get_meta(conn, "ai_model") or None,
+        "proposals": proposals,
+        "auto_applied_by_agreement": count("gate = 'auto'"),
+        "sent_to_review_with_suggestion": count("gate = 'review' AND code IS NOT NULL"),
+        "questions_removed": int(before) - int(after) if before and after else 0,
+    }
