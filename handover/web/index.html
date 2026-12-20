@@ -118,15 +118,28 @@
     main.quiet > * { animation: none; }
     @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
   }
+  /* Plain-language layer */
+  .explain { font-family: var(--serif); font-size: 17px; line-height: 1.6; color: var(--muted); max-width: 62ch; margin: 0 0 26px; }
+  .cards { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+  .card .l { font-size: 14px; } .card .s { color: var(--muted); font-size: 12.5px; margin-top: 6px; }
+  .card.good .n { color: var(--ok); } .card.wait .n { color: var(--warn); } .card.stop .n { color: var(--err); }
+  .sure { font-size: 13px; color: var(--muted); }
+  details.more { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); margin-top: 14px; overflow: hidden; }
+  details.more > summary { cursor: pointer; padding: 16px 20px; font-weight: 500; }
+  details.more > summary small { color: var(--muted); font-weight: 400; margin-left: 8px; }
+  details.more[open] > summary { border-bottom: 1px solid var(--line); }
+  details.more .panel { border: 0; border-radius: 0; box-shadow: none; }
+  details.ev { margin-top: 6px; } details.ev summary { cursor: pointer; font: 500 12px var(--sans); color: var(--accent); }
+  .todo { list-style: none; margin: 0; padding: 8px 20px; } .todo li { padding: 9px 0; border-bottom: 1px solid var(--line); } .todo li:last-child { border-bottom: 0; }
 </style>
 </head>
 <body>
 <header><div class="bar">
-  <div class="brand">handover<small>migration review, demo on synthetic data</small></div>
-  <nav aria-label="Main"><a href="#/">Firm</a><a href="#/audit">Audit log</a></nav>
+  <div class="brand">handover<small>moving a bought firm&rsquo;s clients onto one system</small></div>
+  <nav aria-label="Main"><a href="#/">All clients</a><a href="#/audit">History of changes</a></nav>
 </div></header>
 <main id="app" aria-live="polite"><p class="empty">Loading.</p></main>
-<footer>Independent student project on synthetic data. Not affiliated with any company. Every decision shown here has a reason, its evidence and a confidence; nothing below the threshold is applied without a person.</footer>
+<footer>Independent student project on made-up data. Not affiliated with any company. The tool only acts by itself when it is very sure. Everything else waits for a person.</footer>
 <div id="toast" role="status"></div>
 <script>
 "use strict";
@@ -165,11 +178,21 @@ function toast(message) {
   clearTimeout(toast.timer);
   toast.timer = setTimeout(() => node.classList.remove("show"), 3500);
 }
+const KIND = {miscategorized: "Probably filed under the wrong category", duplicate: "Looks like it was entered twice", personal_expense: "Looks like a personal expense",
+  one_sided_transfer: "A transfer recorded on only one side", unrecorded_fee: "A bank fee nobody recorded", categorization: "Needs a category",
+  mapping: "Old account name needs matching", unmatched_ledger: "Recorded, but the bank never saw it", opening_imbalance: "Starting balances do not add up"};
+const kindLabel = kind => KIND[kind] || (kind.charAt(0).toUpperCase() + kind.slice(1)).replaceAll("_", " ");
+function plainStatus(c) {
+  if (c.status === "Ready") return "Ready to move";
+  if (c.status === "Blocked") return "Blocked: books do not add up";
+  if (c.status === "Needs client") return "Waiting on the client";
+  return "Accountant needs to check";
+}
 function leave(node) { node.classList.add("leaving"); return new Promise(done => setTimeout(done, 230)); }
 function jump(id) { return event => { event.preventDefault(); const t = document.getElementById(id); if (t) t.scrollIntoView({behavior: "smooth", block: "start"}); }; }
-function card(number, label) { return h("div", {class: "card"}, h("div", {class: "n"}, number), h("div", {class: "l"}, label)); }
+function card(number, label, sub, tone) { return h("div", {class: "card " + (tone || "")}, h("div", {class: "n"}, number), h("div", {class: "l"}, label), sub ? h("div", {class: "s"}, sub) : null); }
 function confidence(value) {
-  return h("span", {class: "conf", title: "Confidence"}, h("span", {class: "meter"}, h("i", {style: `width:${Math.round(value * 100)}%`})), pct(value));
+  return h("span", {class: "conf", title: "How sure the tool is"}, h("span", {class: "meter"}, h("i", {style: `width:${Math.round(value * 100)}%`})), pct(value) + " sure");
 }
 
 async function renderFirm() {
@@ -179,24 +202,23 @@ async function renderFirm() {
   show(
     h("h1", null, "Day one after the deal, ", h("span", {class: "em"}, "client by client.")),
     h("p", {class: "muted", style: "margin:0 0 6px;font-weight:500"}, firm.firm),
-    h("p", {class: "lede"}, `${firm.clients.length} clients, ${firm.ledger_lines.toLocaleString()} legacy ledger lines, ${firm.bank_lines.toLocaleString()} bank lines. Decisions at or above ${firm.threshold.toFixed(2)} confidence were applied; everything else is waiting below.`),
+    h("p", {class: "explain"}, "When one accounting firm buys another, every client\u2019s books have to move to the new system without a single mistake. This tool moves them, finishes the safe parts by itself, and hands a person only what needs a human decision."),
     h("div", {class: "cards"},
-      card(counts["Ready"], "Ready to cut over"), card(counts["Needs accountant"], "Need the accountant"),
-      card(counts["Needs client"], "Need the client"), card(counts["Blocked"], "Blocked by an invariant"),
-      card(firm.open_review, "Open review items"), card(firm.open_questions, "Open client questions"),
-      card(autoShare, "Unbooked lines auto-categorized")),
+      card(autoShare, "of the backlog handled automatically", "Unrecorded bank transactions the tool filed by itself, because it was very sure."),
+      card(counts["Ready"], "clients ready to move", "Nothing left to check.", "good"),
+      card(counts["Needs accountant"] + counts["Needs client"], "clients waiting on a person", `${firm.open_review} things for an accountant, ${firm.open_questions} quick questions for clients.`, "wait"),
+      card(counts["Blocked"], "blocked for safety", "Their books do not add up, so the tool refuses to move them.", "stop")),
     h("h2", null, "Clients"),
     h("div", {class: "panel"}, h("table", null,
-      h("thead", null, h("tr", null, ["Client", "Industry", "Legacy layout", "Status"].map(t => h("th", null, t)),
-        ["Score", "Review", "Client Qs", "Reconciled"].map(t => h("th", {class: "num"}, t)))),
+      h("thead", null, h("tr", null, ["Client", "Kind of business", "Where it stands"].map(t => h("th", null, t)),
+        ["For the accountant", "For the client"].map(t => h("th", {class: "num"}, t)))),
       h("tbody", null, firm.clients.map(c => h("tr", {class: "go", onclick: () => { location.hash = `#/client/${c.id}`; }},
         h("td", null, h("a", {href: `#/client/${c.id}`}, c.name)), h("td", null, c.industry),
-        h("td", null, h("span", {class: "chip"}, "Layout " + c.layout)),
-        h("td", null, h("span", {class: statusClass(c.status)}, c.status)),
-        h("td", {class: "num"}, c.score), h("td", {class: "num"}, c.open_review),
-        h("td", {class: "num"}, c.open_questions), h("td", {class: "num"}, `${c.months_reconciled}/${c.months_total}`)))))),
+        h("td", null, h("span", {class: statusClass(c.status)}, plainStatus(c))),
+        h("td", {class: "num"}, c.open_review ? c.open_review + " to check" : "\u2713"),
+        h("td", {class: "num"}, c.open_questions ? c.open_questions + " to ask" : "\u2713")))))),
     h("p", {class: "muted", style: "margin-top:16px"}, firm.audit.ok
-      ? `Audit chain verified: ${firm.audit.entries} entries.` : `Audit chain BROKEN at entry ${firm.audit.broken_at}.`));
+      ? `Every change is logged and the log is tamper-proof (${firm.audit.entries} entries verified).` : `The change log was tampered with at entry ${firm.audit.broken_at}.`));
 }
 
 function reviewCard(item, clientId) {
@@ -214,18 +236,18 @@ function reviewCard(item, clientId) {
     } catch (error) { toast(error.message); }
   };
   const box = h("div", {class: "item"},
-    h("span", {class: "chip"}, item.kind.replaceAll("_", " ")),
-    item.siblings > 1 ? h("span", {class: "chip", style: "margin-left:6px"}, `${item.siblings} lines from this payee`) : null,
+    h("span", {class: "chip"}, kindLabel(item.kind)),
+    item.siblings > 1 ? h("span", {class: "chip", style: "margin-left:6px"}, `${item.siblings} transactions from this payee`) : null,
     h("h3", null, item.title), h("p", {class: "detail"}, item.detail),
-    h("div", null, h("strong", null, "Suggested: "), item.suggestion_name, " ", confidence(item.confidence)),
+    h("div", null, h("strong", null, "The tool suggests: "), item.suggestion_name, " ", confidence(item.confidence)),
     h("div", {class: "why"}, h("div", {class: "label"}, "Why"), item.reason,
-      h("div", {class: "evidence"}, "Evidence: " + item.evidence.join("  |  "))),
+      h("details", {class: "ev"}, h("summary", null, "Show where this comes from"), h("div", {class: "evidence"}, item.evidence.join("  |  ")))),
     h("div", {class: "actions"},
       item.can_approve ? h("button", {class: "primary", onclick: () => act("approve", null)}, item.approve_label) : null,
       item.can_change ? picker : null,
       item.can_change ? h("button", {onclick: () => picker.value ? act("change", Number(picker.value)) : toast("Pick a category first.")}, "Apply change") : null,
       item.can_dismiss ? h("button", {onclick: () => act("dismiss", null)}, "Dismiss") : null,
-      scope ? h("label", {class: "scope"}, scope, "Apply to everything from this payee") : null));
+      scope ? h("label", {class: "scope"}, scope, "Do the same for everything from this payee") : null));
   return box;
 }
 
@@ -239,7 +261,7 @@ function questionCard(question, clientId) {
     } catch (error) { toast(error.message); }
   };
   const box = h("div", {class: "item"},
-    question.transactions > 1 ? h("span", {class: "chip"}, `${question.transactions} transactions`) : null,
+    question.transactions > 1 ? h("span", {class: "chip"}, `One answer settles ${question.transactions} transactions`) : null,
     h("h3", null, question.text),
     h("div", {class: "actions"}, question.options.map((option, index) =>
       h("button", {class: index === 0 ? "primary" : "", onclick: () => answer(index)}, option.label))));
@@ -272,30 +294,30 @@ async function renderClient(id, keepScroll) {
     h("td", null, h("span", {class: "chip"}, m.status)), h("td", {class: "muted"}, m.reason)));
   show(
     h("p", null, h("a", {class: "back", href: "#/"}, "\u2190 All clients")),
-    h("h1", null, c.name, " ", h("span", {class: statusClass(c.status), style: "font-size:16px;margin-left:8px"}, c.status)),
-    h("p", {class: "lede"}, `${c.industry}. Legacy layout ${c.layout}. Readiness score ${c.score}. ${c.auto_handled} of ${c.decisions_total} unbooked bank lines were categorized automatically.`),
+    h("h1", null, c.name, " ", h("span", {class: statusClass(c.status), style: "font-size:13px;margin-left:8px"}, plainStatus(c))),
+    h("p", {class: "lede"}, `A ${c.industry}. ` + (c.decisions_total ? `The tool filed ${c.auto_handled} of ${c.decisions_total} unrecorded bank transactions by itself. ` : "") + `What is left: ${c.open_review} for the accountant and ${data.questions.length} for the client.`),
     h("div", {class: "tabs", role: "navigation", "aria-label": "Sections"},
-      h("a", {href: "#", onclick: jump("s-review")}, "Review", h("b", null, c.open_review)),
-      h("a", {href: "#", onclick: jump("s-questions")}, "Client questions", h("b", null, data.questions.length)),
-      h("a", {href: "#", onclick: jump("s-recon")}, "Reconciliation"),
-      h("a", {href: "#", onclick: jump("s-inv")}, "Invariants"),
-      h("a", {href: "#", onclick: jump("s-map")}, "Account mapping")),
-    h("h2", null, "What is in the way"),
-    h("div", {class: "panel"}, c.blockers.length ? h("ul", {class: "blockers"}, c.blockers.map(b => h("li", null, b)))
-      : h("p", {class: "empty"}, "Nothing. This client is ready to cut over.")),
-    h("h2", {id: "s-review"}, "Review queue", h("span", {class: "count"}, `${c.open_review} open` + (c.open_review > data.review.length ? `, showing the first ${data.review.length}` : ""))),
-    data.review.length ? data.review.map(item => reviewCard(item, id)) : h("div", {class: "panel"}, h("p", {class: "empty"}, "No review items.")),
-    h("h2", {id: "s-questions"}, "Questions for the client", h("span", {class: "count"}, `${data.questions.length} open`)),
+      h("a", {href: "#", onclick: jump("s-review")}, "For the accountant", h("b", null, c.open_review)),
+      h("a", {href: "#", onclick: jump("s-questions")}, "For the client", h("b", null, data.questions.length)),
+      h("a", {href: "#", onclick: jump("s-more")}, "The details")),
+    h("h2", null, "What is left before this client can move"),
+    h("div", {class: "panel"}, c.blockers.length ? h("ul", {class: "todo"}, c.blockers.map(b => h("li", null, b)))
+      : h("p", {class: "empty"}, "Nothing. This client is ready to move.")),
+    h("h2", {id: "s-review"}, "For the accountant to check", h("span", {class: "count"}, `${c.open_review} open` + (c.open_review > data.review.length ? `, showing the first ${data.review.length}` : ""))),
+    data.review.length ? data.review.map(item => reviewCard(item, id)) : h("div", {class: "panel"}, h("p", {class: "empty"}, "Nothing to check.")),
+    h("h2", {id: "s-questions"}, "Quick questions for the client", h("span", {class: "count"}, `${data.questions.length} open`)),
     data.questions.length ? data.questions.map(q => questionCard(q, id)) : h("div", {class: "panel"}, h("p", {class: "empty"}, "No open questions.")),
-    h("h2", {id: "s-recon"}, "Reconciliation by month"), reconciliationGrid(data.reconciliation),
-    h("h2", {id: "s-inv"}, "Migration invariants"),
-    h("div", {class: "panel"}, h("table", null, h("tbody", null, c.invariants.map(i => h("tr", null,
-      h("td", null, i.name.replaceAll("_", " ")), h("td", null, i.passed ? h("span", {class: "ok"}, "holds") : h("span", {class: "open"}, "FAILED")),
-      h("td", {class: "muted"}, i.detail)))))),
-    h("h2", {id: "s-map"}, "Account mapping", h("span", {class: "count"}, `${data.mappings.length} legacy accounts, lowest confidence first`)),
-    h("div", {class: "panel"}, h("table", null,
-      h("thead", null, h("tr", null, ["Legacy account", "Legacy type", "Standard account", "Confidence", "Status", "Reason"].map(t => h("th", null, t)))),
-      h("tbody", null, mappingRows))));
+    h("h2", {id: "s-more"}, "The details", h("span", {class: "count"}, "for anyone who wants to check the work")),
+    h("details", {class: "more"}, h("summary", null, "Do the books match the bank, month by month?", h("small", null, "ok means every transaction is accounted for")),
+      reconciliationGrid(data.reconciliation)),
+    h("details", {class: "more"}, h("summary", null, "Safety checks", h("small", null, "if any of these fail, the client cannot be moved")),
+      h("div", {class: "panel"}, h("table", null, h("tbody", null, c.invariants.map(i => h("tr", null,
+        h("td", null, i.name.replaceAll("_", " ")), h("td", null, i.passed ? h("span", {class: "ok"}, "passed") : h("span", {class: "open"}, "FAILED")),
+        h("td", {class: "muted"}, i.detail))))))),
+    h("details", {class: "more"}, h("summary", null, "How the old account names were matched", h("small", null, `${data.mappings.length} accounts, least sure first`)),
+      h("div", {class: "panel"}, h("table", null,
+        h("thead", null, h("tr", null, ["Old account", "Old type", "Matched to", "How sure", "Status", "Why"].map(t => h("th", null, t)))),
+        h("tbody", null, mappingRows)))));
   if (keepScroll) window.scrollTo(0, y);
 }
 
@@ -303,11 +325,11 @@ async function renderAudit() {
   const data = await api("/api/audit");
   const verify = data.verify;
   show(
-    h("h1", null, "Audit log"),
-    h("p", {class: "lede"}, "Append-only. Each entry stores the SHA-256 hash of the entry before it, so editing or deleting history breaks the chain."),
-    h("div", {class: "cards"}, card(verify.entries, "Entries verified"),
-      h("div", {class: "card"}, h("div", {class: "n " + (verify.ok ? "ok" : "open")}, verify.ok ? "Intact" : "Broken"),
-        h("div", {class: "l"}, verify.ok ? "Hash chain status" : `First bad entry: ${verify.broken_at}`))),
+    h("h1", null, "History of ", h("span", {class: "em"}, "every change.")),
+    h("p", {class: "lede"}, "Every decision, by the tool or by a person, is written down here. Each entry is locked to the one before it, so nobody can quietly edit or delete the past."),
+    h("div", {class: "cards"}, card(verify.entries, "changes on record"),
+      h("div", {class: "card"}, h("div", {class: "n " + (verify.ok ? "ok" : "open")}, verify.ok ? "Untouched" : "Tampered"),
+        h("div", {class: "l"}, verify.ok ? "The record has not been altered" : `First altered entry: ${verify.broken_at}`))),
     h("h2", null, "Most recent entries"),
     h("div", {class: "panel"}, h("table", null,
       h("thead", null, h("tr", null, ["#", "When (UTC)", "Who", "Action", "Subject", "Before", "After", "Reason", "Hash"].map(t => h("th", null, t)))),

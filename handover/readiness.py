@@ -19,10 +19,12 @@ from . import audit, reconcile, store
 
 STATUSES = ("Ready", "Needs client", "Needs accountant", "Blocked")
 KIND_LABELS = {
-    "mapping": "account mappings to confirm", "categorization": "bank lines to categorize",
-    "duplicate": "possible duplicate entries", "unmatched_ledger": "ledger entries with no bank line",
-    "one_sided_transfer": "transfers recorded on one side", "miscategorized": "entries booked unlike the rest",
-    "personal_expense": "possible personal expenses",
+    "mapping": "old account names to confirm", "categorization": "bank transactions that need a category",
+    "duplicate": "entries that look like they were entered twice",
+    "unmatched_ledger": "recorded entries the bank never saw",
+    "one_sided_transfer": "transfers recorded on only one side",
+    "miscategorized": "entries probably filed under the wrong category",
+    "personal_expense": "expenses that look personal",
 }
 
 
@@ -41,12 +43,12 @@ def client_readiness(conn: sqlite3.Connection, client_id: str) -> dict:
     open_months = [m for m in months if m["status"] != "reconciled"]
     decisions = Counter({r["status"]: r["n"] for r in conn.execute(
         "SELECT status, COUNT(*) AS n FROM decisions WHERE client_id = ? GROUP BY status", (client_id,))})
-    blockers = [f"Invariant failed ({i['name']}): {i['detail']}" for i in failed]
+    blockers = [f"Safety check failed: {i['detail']}" for i in failed]
     blockers += [f"{n} {KIND_LABELS[kind]}" for kind, n in sorted(kinds.items())]
     if open_questions:
-        blockers.append(f"{open_questions} questions waiting on the client")
+        blockers.append(f"{open_questions} quick questions waiting on the client")
     if open_months:
-        blockers.append(f"{len(open_months)} of {len(months)} account-months not reconciled")
+        blockers.append(f"{len(open_months)} of {len(months)} monthly bank statements do not fully match the books yet")
     if failed:
         status = "Blocked"
     elif open_review or (open_months and not open_questions):

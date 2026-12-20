@@ -178,7 +178,7 @@ class ReadinessTests(unittest.TestCase):
     def test_statuses_follow_precedence(self):
         summary = {c["id"]: c for c in readiness.firm_summary(self.conn)["clients"]}
         self.assertEqual(summary["c06"]["status"], "Blocked")
-        self.assertTrue(any("opening_balanced" in b for b in summary["c06"]["blockers"]))
+        self.assertTrue(any(b.startswith("Safety check failed") for b in summary["c06"]["blockers"]))
         self.assertEqual(summary["c02"]["status"], "Needs accountant")
         self.assertTrue(all(0 <= c["score"] <= 100 for c in summary.values()))
 
