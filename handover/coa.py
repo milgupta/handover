@@ -163,6 +163,36 @@ def allowed_types(account: Account, chart_has_cogs_type: bool) -> tuple[set[str]
     return types, f"legacy type '{account.legacy_type}'"
 
 
+_SIDES = {"income": "credit", "cogs": "debit", "expense": "debit"}
+_INCOME_ENDINGS = {"income", "revenue", "revenues", "sales"}
+_NOT_INCOME = {"cost", "costs", "cogs", "deferred", "unearned", "accrued", "net", "retained"}
+
+
+def side_of_type(legacy_type: str) -> str | None:
+    """The side an account of this legacy type normally nets to over a period, for income and expense types.
+
+    Balance sheet accounts go both ways in ordinary months, so they say nothing and return None.
+    """
+    sides = {_SIDES.get(t) for t in _TYPE_WORDS.get(legacy_type.strip().lower(), set())}
+    return sides.pop() if len(sides) == 1 else None
+
+
+def side_of_ref(ref: str) -> str | None:
+    """The same, for an account known only by its number (from the number range) or its name.
+
+    A name counts only when every standard account it clearly matches is on the same side, so
+    "Interest", which could be earned or paid, returns None.
+    """
+    if ref[:1].isdigit():
+        return _SIDES.get(_DIGIT_TYPE.get(ref[0], ""))
+    words = re.findall(r"[a-z]+", ref.lower())
+    if words and words[-1] in _INCOME_ENDINGS:
+        return None if _NOT_INCOME & set(words) else "credit"
+    sides = {_SIDES.get(std["type"]) for code, std in load_standard().items()
+             if name_score(ref, code) >= ANCHOR_SCORE}
+    return sides.pop() if len(sides) == 1 else None
+
+
 def _rank(scores: dict[int, float]) -> tuple[int, float, float]:
     """Best code, its score and the margin over the runner-up. Ties break toward the lower code."""
     ordered = sorted(scores.items(), key=lambda item: (-item[1], item[0]))

@@ -15,13 +15,15 @@ The split of work here is deliberate:
    reads or writes an amount that ends up in the books.
 3. The spec is then validated without trusting the model: every row parses or
    is skipped by a named rule, every date parses with the stated format, total
-   debits equal total credits to the cent, and the row counts add up. If a
-   check fails the result says which one. Nothing is repaired by guessing.
+   debits equal total credits to the cent, the row counts add up, and income
+   and expense accounts sit on the sides they should, which a swap of debits
+   and credits would turn around. If a check fails the result says which one.
+   Nothing is repaired by guessing.
 
 Every raw model response is saved under `ai_cache/layout/<sha256 of the
 sampled text>.json` and reused, so tests and repeat runs need no network.
 
-    python -m handover.ai_layout <file.csv> [--explain]
+    python -m handover.ai_layout <file.csv> [--coa coa.csv] [--explain]
 
 Needs the optional `anthropic` package and credentials only when a file's
 sample is not in the cache yet.
@@ -44,7 +46,8 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from .ingest import Line, normalize_payee
+from . import coa
+from .ingest import LegacyAccount, Line, normalize_payee, parse_coa
 from .money import fmt, to_cents
 
 MODEL = "claude-opus-5-5"
@@ -564,8 +567,11 @@ def _parse_row(row: dict[str, str], spec: dict, number: int, client: str, source
 
 
 def apply_spec(records: list[tuple[int, list[str]]], spec: dict, client: str = "",
-               source_file: str = "ledger.csv") -> tuple[list[Line], Report]:
+               source_file: str = "ledger.csv", chart: list[LegacyAccount] | None = None) -> tuple[list[Line], Report]:
     """Apply a mapping spec to every row and validate the outcome.
+
+    `chart` is the client's chart of accounts, if there is one. Its account types are the best
+    evidence of which side is debit; without it, account numbers and names are used.
 
     Returns the normalized lines and a report. The lines are only safe to use
     when `report.ok` is true; when it is not, `report.failed` names the checks.
@@ -654,6 +660,7 @@ def apply_spec(records: list[tuple[int, list[str]]], spec: dict, client: str = "
                                f"{len(report.unparsed)} unparsed"))
 
     _date_order_check(spec, lines, by_number, names, report)
+    _direction_check(lines, chart, report)
     if spec["entry_style"] == "double_entry" and spec["entry_id"]["column"]:
         sums: Counter = Counter()
         for l in lines:
@@ -689,6 +696,38 @@ def _date_order_check(spec: dict, lines: list[Line], by_number: dict[int, list[s
                                             "shows which part is the day; a person has to confirm it"))
 
 
+def _direction_check(lines: list[Line], chart: list[LegacyAccount] | None, report: Report) -> None:
+    """Fail when debits and credits look swapped.
+
+    Swapping them everywhere keeps the file in balance, so the balance check cannot see it. But over
+    a period income accounts net to a credit and expense accounts to a debit, and a swap turns every
+    one of them around. Each account gets one vote, so a refund-heavy month or one large correction
+    cannot decide it. A tie fails too: the evidence is there and does not support the mapping.
+    """
+    nets: Counter = Counter()
+    for line in lines:
+        nets[line.account_ref] += line.amount_cents
+    if chart:
+        types = {ref: a.legacy_type for a in chart for ref in (a.ref, a.name)}
+        sides = {ref: coa.side_of_type(types.get(ref, "")) for ref in nets}
+        source = "the chart of accounts"
+    else:
+        sides = {ref: coa.side_of_ref(ref) for ref in nets}
+        source = "account numbers and names"
+    right = [ref for ref, net in nets.items() if net and sides[ref] == ("debit" if net > 0 else "credit")]
+    wrong = [ref for ref, net in nets.items() if net and sides[ref] == ("credit" if net > 0 else "debit")]
+    voted = len(right) + len(wrong)
+    if not voted:
+        report.warnings.append("No income or expense account could be recognized, so nothing here tests whether "
+                               "debits and credits are swapped." + ("" if chart else " A chart of accounts would."))
+        return
+    detail = f"{len(right)} of {voted} income and expense accounts net to their normal side, going by {source}"
+    if len(right) <= len(wrong):
+        detail += (f"; e.g. {wrong[0]!r} nets to a {'debit' if nets[wrong[0]] > 0 else 'credit'}. "
+                   "Debits and credits may be swapped")
+    report.checks.append(Check("debits and credits are not swapped", len(right) > len(wrong), detail))
+
+
 # --------------------------------------------------------------------------- putting it together
 
 @dataclass
@@ -702,11 +741,11 @@ class Result:
 
 
 def read_unknown_ledger(path: Path, client: str = "", cache_dir: Path | None = None,
-                        offline: bool | None = None) -> Result:
+                        offline: bool | None = None, chart: list[LegacyAccount] | None = None) -> Result:
     """Infer the layout of a ledger export, apply it to every row and validate it."""
     path = Path(path)
     spec, info = infer_spec(path, cache_dir, offline)
-    lines, report = apply_spec(read_records(path), spec, client, path.name)
+    lines, report = apply_spec(read_records(path), spec, client, path.name, chart)
     return Result(spec, lines, report, info)
 
 
@@ -887,6 +926,8 @@ def main(argv: list[str] | None = None) -> int:
         description="Read a legacy ledger CSV in an unknown layout: the model proposes a column mapping "
                     "from a sample, code applies it to every row and checks the result.")
     parser.add_argument("file", nargs="?", type=Path, help="ledger CSV to read")
+    parser.add_argument("--coa", type=Path, help="the client's chart of accounts CSV, used to check that debits "
+                                                 "and credits are not swapped")
     parser.add_argument("--explain", action="store_true", help="print the model's reason for each field")
     parser.add_argument("--client", default="", help="client id to stamp on the normalized rows")
     parser.add_argument("--offline", action="store_true", help="use the cache only; never call the model")
@@ -901,8 +942,15 @@ def main(argv: list[str] | None = None) -> int:
     if not args.file.is_file():
         print(f"error: {args.file} is not a file", file=sys.stderr)
         return 1
+    chart = None
+    if args.coa:
+        try:
+            chart = parse_coa(args.coa)
+        except (OSError, ValueError, csv.Error) as exc:
+            print(f"error: could not read the chart of accounts {args.coa}: {exc}", file=sys.stderr)
+            return 1
     try:
-        result = read_unknown_ledger(args.file, args.client, offline=True if args.offline else None)
+        result = read_unknown_ledger(args.file, args.client, offline=True if args.offline else None, chart=chart)
     except LayoutError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1

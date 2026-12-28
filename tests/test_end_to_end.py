@@ -4,6 +4,7 @@ import contextlib
 import hashlib
 import io
 import json
+import re
 import shutil
 import threading
 import unittest
@@ -148,7 +149,9 @@ class ServerTests(unittest.TestCase):
         with urllib.request.urlopen(self.base + "/") as response:
             page = response.read().decode()
         self.assertIn("<title>handover review</title>", page)
-        self.assertNotIn("https://", page, "the page must not load anything from a CDN")
+        links = re.findall(r"https?://[^\"'\s)]+", page)
+        self.assertEqual(links, ["https://github.com/milgupta/handover"],
+                         "the only outside address is the footer link; the page must not load anything from a CDN")
 
     def test_read_endpoints(self):
         firm = self.get("/api/firm")

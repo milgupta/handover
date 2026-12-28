@@ -222,8 +222,10 @@ Acquired firms export from whatever software they used. `handover/ai_layout.py` 
 sample of about 40 rows, never the whole file, and asks for a mapping: which column is the date and in what
 format, where the amount is and what its sign means, which column is the account, which rows are subtotals.
 Deterministic code then applies that mapping to every row and validates it: every row parses or is skipped by a
-stated rule, every date fits the stated format, and debits equal credits to the cent. The model never touches an
-amount.
+stated rule, every date fits the stated format, and debits equal credits to the cent. A file with debits and credits
+swapped still balances, so one more check looks at which side each account lands on: income should net to a credit and
+expenses to a debit, and a swap turns all of them around. It uses the client's chart of accounts if you pass one with
+`--coa`, and account numbers and names if not. The model never touches an amount.
 
 ```bash
 .venv/bin/python -m handover.ai_layout examples/layout_d/ledger_layout_d.csv
@@ -294,8 +296,10 @@ better with a model, and having the rule-only baseline is what makes it possible
 - The data is synthetic and I wrote both the generator and the pipeline. The answer key lives in `truth/`, the
   pipeline does not read it, and a test runs the pipeline with the folder deleted, but I still chose which
   problems to seed. Real books will have problems I did not think of.
-- All five layouts are invented. The layout reader inferred each one correctly, but if it swapped the debit and
-  credit columns wholesale the file would still balance, so no check here would catch it.
+- All five layouts are invented. The layout reader inferred each one correctly. If it ever swapped debits and
+  credits, the direction check would stop the file, and it catches a forced swap on all 12 synthetic clients. But it
+  needs income or expense accounts it can recognize. Without any it says so and passes the file. Without a chart it
+  also assumes 4000s are income and 5000s and up are expenses, which some charts do not follow.
 - Claude's answers were scored on one synthetic firm with one seed. The saved answers in `ai_cache/` go stale if
   the generator, the rules or the prompts change.
 - Bank descriptions here are noisier than a toy but cleaner than real ones. Payee matching is exact after
@@ -333,7 +337,7 @@ handover/            the package (synth, ingest, coa, reconcile, categorize, que
                      validate, readiness, audit, store, evaluate, server, cli, pipeline)
 handover/data/       standard_coa.json (47 typed accounts), rules.json (keyword rules)
 handover/web/        index.html, the single-file review app
-tests/               163 unittest tests, none of which call the API
+tests/               171 unittest tests, none of which call the API
 ai_cache/            Claude's saved answers, so the AI stage reproduces offline
 examples/            a short excerpt of each invented layout
 runs/                generated data and output (gitignored)

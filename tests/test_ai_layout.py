@@ -16,7 +16,7 @@ from pathlib import Path
 from unittest import mock
 
 from handover import ai_layout as al
-from handover import ingest, synth
+from handover import coa, ingest, synth
 
 from helpers import scratch, write
 
@@ -239,6 +239,86 @@ class ValidationTests(unittest.TestCase):
     def test_extra_cells_are_not_ignored(self):
         _, report = apply(DC + "31.01.2026,600,Rent,5.00,,oops\n", make_spec())
         self.assertEqual([(u[0], u[1]) for u in report.unparsed], [(4, "shape")])
+
+
+def swap(spec):
+    """The same spec with debits and credits the wrong way round."""
+    spec = copy.deepcopy(spec)
+    a = spec["amount"]
+    a["debit_column"], a["credit_column"] = a["credit_column"], a["debit_column"]
+    a["debit_indicators"], a["credit_indicators"] = a["credit_indicators"], a["debit_indicators"]
+    a["positive_means"] = {"debit": "credit", "credit": "debit"}.get(a["positive_means"], a["positive_means"])
+    return spec
+
+
+class DirectionTests(unittest.TestCase):
+    CHECK = "debits and credits are not swapped"
+
+    def test_swap_is_caught_in_every_amount_style(self):
+        for text, amount in ((DC, {}), (SIGNED, SIGNED_AMOUNT), (INDICATOR, INDICATOR_AMOUNT)):
+            spec = make_spec(amount=amount)
+            self.assertEqual(failed(apply(text, spec)[1]), [])
+            self.assertEqual(failed(apply(text, swap(spec))[1]), [self.CHECK])
+
+    def test_swap_is_caught_from_account_names(self):
+        text = DC.replace(",100,", ",Checking,").replace(",600,", ",Rent Expense,")
+        spec = make_spec(account={"format": "name"})
+        self.assertEqual(failed(apply(text, spec)[1]), [])
+        self.assertEqual(failed(apply(text, swap(spec))[1]), [self.CHECK])
+
+    def test_chart_types_win_over_the_number_range(self):
+        # Some charts put income in the 600s. The chart knows; the number range would get it backwards.
+        chart = [ingest.LegacyAccount("100", "100", "Bank", "Asset"),
+                 ingest.LegacyAccount("600", "600", "Umsatz", "Income")]
+        lines, wrong = al.apply_spec(records(DC), make_spec(), "t1", "x.csv", chart)
+        self.assertEqual(failed(wrong), [self.CHECK])
+        _, right = al.apply_spec(records(DC), swap(make_spec()), "t1", "x.csv", chart)
+        self.assertEqual(failed(right), [])
+
+    def test_one_account_on_the_wrong_side_is_not_a_swap(self):
+        # A supplier refund leaves 610 with a net credit; 600 and 620 still outvote it.
+        text = DC + ("31.01.2026,100,Refund,90000.00,\n31.01.2026,610,Refund,,90000.00\n"
+                     "31.01.2026,100,Phone,,5.00\n31.01.2026,620,Phone,5.00,\n")
+        self.assertEqual(failed(apply(text, make_spec())[1]), [])
+
+    def test_no_evidence_is_said_out_loud_and_not_failed(self):
+        _, report = apply(DC.replace(",600,", ",200,"), make_spec())
+        self.assertTrue(report.ok, report.checks)
+        self.assertNotIn(self.CHECK, [c.name for c in report.checks])
+        self.assertTrue(any("swapped" in w for w in report.warnings), report.warnings)
+
+    def test_names_that_could_be_either_side_do_not_vote(self):
+        for name in ("Interest", "Checking", "Sales Tax", "Cost of Sales", "Deferred Revenue"):
+            self.assertIsNone(coa.side_of_ref(name), name)
+        self.assertEqual(coa.side_of_ref("Service Revenue"), "credit")
+        self.assertEqual(coa.side_of_ref("Sales Income"), "credit")
+        self.assertEqual(coa.side_of_ref("Rent"), "debit")
+
+    def test_swap_is_caught_on_every_synthetic_client_with_and_without_the_chart(self):
+        firm = scratch()
+        synth.generate(firm, 7)
+        specs = {}
+        for client, layout in (("c01", "A"), ("c02", "B"), ("c03", "C")):
+            specs[layout] = al.infer_spec(firm / "input" / client / "ledger.csv")[0]
+        folders = sorted(p for p in (firm / "input").iterdir() if (p / "ledger.csv").exists())
+        self.assertEqual(len(folders), 12)
+        for folder in folders:
+            rows = al.read_records(folder / "ledger.csv")
+            spec = specs[ingest.detect_layout(rows[0][1])]
+            for chart in (ingest.parse_coa(folder / "coa.csv"), None):
+                label = (folder.name, "chart" if chart else "no chart")
+                self.assertNotIn(self.CHECK, failed(al.apply_spec(rows, spec, chart=chart)[1]), label)
+                self.assertIn(self.CHECK, failed(al.apply_spec(rows, swap(spec), chart=chart)[1]), label)
+
+    def test_command_line_takes_a_chart_and_reports_an_unreadable_one(self):
+        ledger = str(EXAMPLES / "layout_d" / "ledger_layout_d.csv")
+        out, err = io.StringIO(), io.StringIO()
+        with mock.patch("sys.stdout", out), mock.patch("sys.stderr", err):
+            good = al.main([ledger, "--offline", "--coa", str(EXAMPLES / "layout_a" / "coa.csv")])
+            bad = al.main([ledger, "--offline", "--coa", str(EXAMPLES / "nope.csv")])
+        self.assertEqual((good, bad), (0, 1))
+        self.assertIn("going by the chart of accounts", out.getvalue())
+        self.assertIn("could not read the chart of accounts", err.getvalue())
 
 
 class SamplingAndCacheTests(unittest.TestCase):
