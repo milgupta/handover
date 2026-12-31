@@ -338,10 +338,10 @@ function reconciliationGrid(rows) {
   const names = [...new Set(rows.map(r => r.account))];
   const cell = (name, month) => {
     const r = rows.find(x => x.account === name && x.month === month);
-    if (!r) return h("td", null, "");
+    if (!r) return h("td", {title: "There is no statement for this month", class: "muted"}, "none");
     const open = r.unmatched_bank + r.unmatched_ledger;
     const tip = `Statement ending ${money(r.end_cents)}; explained ${money(r.reconciled_balance_cents)}; unexplained ${money(r.difference_cents)}`;
-    return h("td", {title: tip}, r.status === "reconciled" ? h("span", {class: "ok"}, "ok") : h("span", {class: "open"}, open + " open"));
+    return h("td", {title: tip}, r.status === "reconciled" ? h("span", {class: "ok"}, "ok") : h("span", {class: "open"}, r.statement_adds_up ? open + " open" : "incomplete"));
   };
   return h("div", {class: "panel"}, h("table", {class: "grid"},
     h("thead", null, h("tr", null, h("th", null, "Account"), months.map(m => h("th", null, m.slice(5))))),

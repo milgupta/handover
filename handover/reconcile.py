@@ -14,7 +14,7 @@ import itertools
 import sqlite3
 from collections import defaultdict
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
 
 from . import store
 from .coa import name_of
@@ -129,6 +129,58 @@ def find_transfer_pairs(unmatched: list[tuple[Item, str]], everything: list[tupl
     return pairs
 
 
+def _next_month(month: str) -> str:
+    year, number = int(month[:4]), int(month[5:7])
+    return f"{year + number // 12}-{number % 12 + 1:02d}"
+
+
+def statement_problems(conn: sqlite3.Connection, client_id: str) -> list[dict]:
+    """Statements that are missing or incomplete, so the bank side cannot be trusted for that month.
+
+    missing      no statement between two others, or for a month the books have entries in
+    incomplete   beginning balance plus transactions is not the ending balance
+    jump         opens at a different balance than the previous month closed at
+    """
+    names = {r["ref"]: r["name"] for r in conn.execute(
+        "SELECT ref, name FROM legacy_accounts WHERE client_id = ?", (client_id,))}
+    problems = []
+    for ref in store.bank_refs(conn, client_id):
+        statements = {r["month"]: r for r in conn.execute(
+            "SELECT * FROM statements WHERE client_id = ? AND account_ref = ? ORDER BY month", (client_id, ref))}
+        activity = {r["month"]: r["cents"] for r in conn.execute(
+            "SELECT month, SUM(amount_cents) AS cents FROM bank_lines WHERE client_id = ? AND account_ref = ?"
+            " GROUP BY month", (client_id, ref))}
+        expected = {r["month"] for r in conn.execute(
+            "SELECT DISTINCT substr(date, 1, 7) AS month FROM ledger_lines"
+            " WHERE client_id = ? AND legacy_ref = ? AND is_opening = 0", (client_id, ref))}
+        month, last = min(statements, default=""), max(statements, default="")
+        while month < last:
+            expected.add(month)
+            month = _next_month(month)
+
+        def add(kind: str, month: str, text: str) -> None:
+            problems.append({"account_ref": ref, "month": month, "kind": kind, "text": f"{names[ref]} {text}"})
+
+        for month in sorted(expected - set(statements)):
+            add("missing", month, f"has no statement for {month}")
+        for month, s in statements.items():
+            off = s["end_cents"] - s["begin_cents"] - activity.get(month, 0)
+            if off:
+                add("incomplete", month, f"statement for {month} is off by {fmt(abs(off))} from its own ending "
+                                         "balance, so transactions are missing or wrong")
+            following = statements.get(_next_month(month))
+            if following is not None and following["begin_cents"] != s["end_cents"]:
+                add("jump", following["month"], f"ends {month} at {fmt(s['end_cents'])} but starts "
+                                                f"{following['month']} at {fmt(following['begin_cents'])}")
+    return problems
+
+
+def _could_have_cleared(iso: str) -> set[str]:
+    """The months whose statement could show a ledger entry of this date, given the matching windows."""
+    day = date.fromisoformat(iso)
+    return {(day + timedelta(days=n)).isoformat()[:7] for n in (-WINDOW_DAYS, 0, BATCH_LOOKBACK_DAYS)}
+
+
 def _items(rows: list[sqlite3.Row]) -> list[Item]:
     return [Item(r["id"], ordinal(r["date"]), r["amount_cents"], r["payee"]) for r in rows]
 
@@ -159,12 +211,20 @@ def reconcile_client(conn: sqlite3.Connection, client_id: str) -> dict[str, int]
         matched_ledger += [r for r in ledger_rows if r["id"] in claimed]
         unmatched_ledger += [r for r in ledger_rows if r["id"] not in claimed]
     duplicates = find_duplicates(_items(unmatched_ledger), _items(matched_ledger))
+    # "The bank never saw this" is only known when the bank's side is all there. Without the statement,
+    # suggesting to void the entry would throw away good books, so it waits until the file arrives.
+    gaps = {(p["account_ref"], p["month"]) for p in statement_problems(conn, client_id) if p["kind"] != "jump"}
+    waiting = 0
     for row in unmatched_ledger:
+        if any((row["legacy_ref"], month) in gaps for month in _could_have_cleared(row["date"])):
+            waiting += 1
+            duplicates.pop(row["id"], None)
+            continue
         _flag_unmatched_ledger(conn, row, duplicates.get(row["id"]))
     pairs = _pair_transfers(conn, client_id)
     behind = _flag_behind_months(conn, client_id)
-    return {"duplicates": len(duplicates), "unmatched_ledger": len(unmatched_ledger) - len(duplicates),
-            "transfer_pairs": pairs, "behind_months": behind}
+    return {"duplicates": len(duplicates), "unmatched_ledger": len(unmatched_ledger) - len(duplicates) - waiting,
+            "waiting_for_statement": waiting, "transfer_pairs": pairs, "behind_months": behind}
 
 
 def _flag_unmatched_ledger(conn: sqlite3.Connection, row: sqlite3.Row, twin: int | None) -> None:

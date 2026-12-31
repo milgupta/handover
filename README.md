@@ -187,12 +187,18 @@ the failure modes legible: I can see in the table above exactly which stage prod
 person. It goes to the accountant when it rests on booking history, and to the client when the payee is unknown
 or the purchase looks personal. The threshold is one number (`--threshold`, default 0.80).
 
-**Invariants gate cutover.** Review quality does not matter if the migration itself lost something. Four checks
+**Invariants gate cutover.** Review quality does not matter if the migration itself lost something. Five checks
 run per client: every entry balances, the migrated trial balance equals the legacy trial balance rolled up
 through the mapping to the cent, every source row is in the store exactly once with matching control totals,
-and opening balances sum to zero and agree with the first bank statements. A failed invariant marks the client
+opening balances sum to zero and agree with the first bank statements, and every bank
+statement is there, adds up and carries on from the one before. A failed invariant marks the client
 Blocked no matter how empty its queues are. The row check re-reads the source files with its own small parser so
 it does not inherit a bug from the ingest code.
+
+**A missing statement is not evidence.** Old firms leave files out. When a month's statement is missing, or its
+transactions do not add up to its own ending balance, the entries booked around it are held back instead of being
+listed as "the bank never saw this", because approving those would void good entries. The client is Blocked, and the
+report names the account and month to ask for. Only that client stops; the rest of the firm runs as usual.
 
 **Client-scoped memory before firm-wide memory.** In the synthetic firm Costco is ingredients for the bakery,
 meals for the law office and office supplies for most others. A correction is remembered for that client first.
@@ -337,7 +343,7 @@ handover/            the package (synth, ingest, coa, reconcile, categorize, que
                      validate, readiness, audit, store, evaluate, server, cli, pipeline)
 handover/data/       standard_coa.json (47 typed accounts), rules.json (keyword rules)
 handover/web/        index.html, the single-file review app
-tests/               171 unittest tests, none of which call the API
+tests/               178 unittest tests, none of which call the API
 ai_cache/            Claude's saved answers, so the AI stage reproduces offline
 examples/            a short excerpt of each invented layout
 runs/                generated data and output (gitignored)

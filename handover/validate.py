@@ -12,11 +12,11 @@ import hashlib
 import sqlite3
 from pathlib import Path
 
-from . import store
+from . import reconcile, store
 from .money import fmt, to_cents
 
 AMOUNT_COLUMNS = ("Debit", "Credit", "Amount", "Payment", "Deposit", "Balance")
-INVARIANTS = ("balanced_entries", "trial_balance_preserved", "no_rows_lost", "opening_balanced")
+INVARIANTS = ("balanced_entries", "trial_balance_preserved", "no_rows_lost", "opening_balanced", "statements_complete")
 
 
 def check_balanced_entries(conn: sqlite3.Connection, client_id: str) -> tuple[bool, str]:
@@ -106,17 +106,32 @@ def check_opening(conn: sqlite3.Connection, client_id: str) -> tuple[bool, str]:
     if total != 0:
         return False, (f"opening balances are out of balance by {fmt(total)}; needs a corrected opening "
                        "trial balance from the prior accountant")
+    missing = {(p["account_ref"], p["month"]) for p in reconcile.statement_problems(conn, client_id)
+               if p["kind"] == "missing"}
     for ref in store.bank_refs(conn, client_id):
         ledger = conn.execute(
             "SELECT COALESCE(SUM(amount_cents), 0) FROM ledger_lines WHERE client_id = ? AND legacy_ref = ?"
             " AND is_opening = 1", (client_id, ref)).fetchone()[0]
         first = conn.execute(
-            "SELECT begin_cents FROM statements WHERE client_id = ? AND account_ref = ? ORDER BY month LIMIT 1",
+            "SELECT month, begin_cents FROM statements WHERE client_id = ? AND account_ref = ? ORDER BY month LIMIT 1",
             (client_id, ref)).fetchone()
+        if first is not None and any(r == ref and month < first["month"] for r, month in missing):
+            continue  # the statement that would show the opening balance is the one that is missing
         if first is not None and first["begin_cents"] != ledger:
             return False, (f"account {ref} opens at {fmt(ledger)} in the books but {fmt(first['begin_cents'])} "
                            "on the first statement")
     return True, "opening balances sum to zero and agree with the first bank statements"
+
+
+def check_statements(conn: sqlite3.Connection, client_id: str) -> tuple[bool, str]:
+    """Every bank statement must be there, add up, and carry on from the one before."""
+    problems = reconcile.statement_problems(conn, client_id)
+    if problems:
+        more = f"; and {len(problems) - 3} more" if len(problems) > 3 else ""
+        return False, ("; ".join(p["text"] for p in problems[:3]) + more
+                       + ". Get the full statements and run again; entries from then cannot be checked until that is done")
+    count = conn.execute("SELECT COUNT(*) FROM statements WHERE client_id = ?", (client_id,)).fetchone()[0]
+    return True, f"all {count} statements are there, add up and carry on from each other"
 
 
 def validate_client(conn: sqlite3.Connection, client_id: str) -> list[dict]:
@@ -127,6 +142,7 @@ def validate_client(conn: sqlite3.Connection, client_id: str) -> list[dict]:
         "trial_balance_preserved": check_trial_balance(conn, client_id),
         "no_rows_lost": check_no_rows_lost(conn, client_id, client_dir),
         "opening_balanced": check_opening(conn, client_id),
+        "statements_complete": check_statements(conn, client_id),
     }
     conn.execute("DELETE FROM invariants WHERE client_id = ?", (client_id,))
     conn.executemany("INSERT INTO invariants (client_id, name, passed, detail) VALUES (?, ?, ?, ?)",

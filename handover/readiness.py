@@ -160,9 +160,15 @@ def _client_section(conn: sqlite3.Connection, client: dict) -> str:
     for account in accounts:
         out.append(f"<tr><td>{e(account)}</td>")
         for label in labels:
-            m = cell[(account, label)]
-            text = "<span class='ok'>ok</span>" if m["status"] == "reconciled" else (
-                f"<span class='open'>{m['unmatched_bank'] + m['unmatched_ledger']} open</span>")
+            m = cell.get((account, label))
+            if m is None:
+                text = "none"
+            elif not m["statement_adds_up"]:
+                text = "<span class='open'>incomplete</span>"
+            elif m["status"] == "reconciled":
+                text = "<span class='ok'>ok</span>"
+            else:
+                text = f"<span class='open'>{m['unmatched_bank'] + m['unmatched_ledger']} open</span>"
             out.append(f"<td>{text}</td>")
         out.append("</tr>")
     out.append("</tbody></table>")
